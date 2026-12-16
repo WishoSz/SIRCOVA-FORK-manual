@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exportar los indicadores a Excel · diagrama</title>
+  <!-- Fuente del diagrama de la guía guias/exportar-indicadores.html. Colores de SIRCOVA (PLAN.md, sección 9).
+       Sin fuentes externas: IBM Plex Sans la pone la página del manual (aquí cae a la del sistema).
+       Para actualizar la guía: node _herramientas/insertar-diagramas.js -->
+  <style>
+    body { margin: 0; padding: 32px; background: #f5f8fb; font-family: "IBM Plex Sans", system-ui, sans-serif; }
+    .lienzo { max-width: 920px; margin: 0 auto; background: #fff; border: 1px solid #e0e7ef; border-radius: 12px; padding: 16px; }
+    svg { display: block; width: 100%; height: auto; }
+  </style>
+</head>
+<body>
+<div class="lienzo">
+<!-- diagrama:svg -->
+<svg viewBox="0 0 856 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="exportar-indicadores-title exportar-indicadores-desc" font-family="'IBM Plex Sans', system-ui, sans-serif">
+  <title id="exportar-indicadores-title">Exportar los indicadores a Excel</title>
+  <desc id="exportar-indicadores-desc">Usted abre Indicadores y deja en pantalla la tabla que quiere guardar: el mes, la vacuna, la pestaña y los municipios. Presiona Exportar Excel, arriba a la derecha. El archivo se descarga con lo mismo que se ve en pantalla y queda en la carpeta de descargas de su computadora.</desc>
+  <defs>
+    <marker id="exportar-indicadores-flecha" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5f6e7d"/></marker>
+    <marker id="exportar-indicadores-flecha-acento" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6fa6"/></marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#ffffff"/>
+
+  <!-- Flechas (antes que los nodos) -->
+  <path d="M186 88 L214 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#exportar-indicadores-flecha)"/>
+  <path d="M404 88 L432 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#exportar-indicadores-flecha)"/>
+  <path d="M612 88 L640 88" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#exportar-indicadores-flecha-acento)"/>
+
+  <!-- Etiquetas de flechas y notas -->
+  
+  
+
+  <!-- Nodos -->
+  <rect x="16" y="52" width="170" height="72" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="101" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Abra</text>
+  <text x="101" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Indicadores</text>
+  <text x="101" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">guía 19</text>
+
+  <rect x="214" y="52" width="190" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="309" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Deje la tabla</text>
+  <text x="309" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">como la quiere</text>
+  <text x="309" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">mes, pestaña, municipios</text>
+
+  <rect x="432" y="52" width="180" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="522" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Presione</text>
+  <text x="522" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">«Exportar Excel»</text>
+  <text x="522" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">arriba a la derecha</text>
+
+  <rect x="640" y="52" width="200" height="72" rx="20" fill="rgba(90,160,208,0.12)" stroke="#2f6fa6" stroke-width="1.4"/>
+  <text x="740" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">El archivo queda</text>
+  <text x="740" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">en Descargas</text>
+  <text x="740" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">lo mismo que ve en pantalla</text>
+
+  <!-- Leyenda -->
+  <line x1="16" y1="170" x2="840" y2="170" stroke="rgba(44,70,96,0.12)" stroke-width="1"/>
+  <rect x="16" y="184" width="28" height="14" rx="7" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="52" y="195" fill="#5f6e7d" font-size="12">Inicio o fin</text>
+  <rect x="148.8" y="184" width="28" height="14" rx="2" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="184.8" y="195" fill="#5f6e7d" font-size="12">Lo que usted hace</text>
+  <line x1="311.1" y1="191" x2="339.1" y2="191" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#exportar-indicadores-flecha-acento)"/>
+  <text x="347.1" y="195" fill="#5f6e7d" font-size="12">Camino esperado</text>
+</svg>
+<!-- /diagrama:svg -->
+</div>
+</body>
+</html>

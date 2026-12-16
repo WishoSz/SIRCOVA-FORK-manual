@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La bandeja de revisión · diagrama</title>
+  <!-- Fuente del diagrama de la guía guias/bandeja-revision.html. Colores de SIRCOVA (PLAN.md, sección 9).
+       Sin fuentes externas: IBM Plex Sans la pone la página del manual (aquí cae a la del sistema).
+       Para actualizar la guía: node _herramientas/insertar-diagramas.js -->
+  <style>
+    body { margin: 0; padding: 32px; background: #f5f8fb; font-family: "IBM Plex Sans", system-ui, sans-serif; }
+    .lienzo { max-width: 920px; margin: 0 auto; background: #fff; border: 1px solid #e0e7ef; border-radius: 12px; padding: 16px; }
+    svg { display: block; width: 100%; height: auto; }
+  </style>
+</head>
+<body>
+<div class="lienzo">
+<!-- diagrama:svg -->
+<svg viewBox="0 0 856 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="bandeja-revision-title bandeja-revision-desc" font-family="'IBM Plex Sans', system-ui, sans-serif">
+  <title id="bandeja-revision-title">La bandeja de revisión</title>
+  <desc id="bandeja-revision-desc">Usted abre Revisión y cierre, elige el mes y busca el reporte en el grupo Por atender. En la fila del reporte presiona Asignar. Con Asignármelo, el reporte queda En revisión a su cargo y ya puede revisarlo. Si lo revisará otra persona, la elige en la lista y presiona Asignar.</desc>
+  <defs>
+    <marker id="bandeja-revision-flecha" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5f6e7d"/></marker>
+    <marker id="bandeja-revision-flecha-acento" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6fa6"/></marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#ffffff"/>
+
+  <!-- Flechas (antes que los nodos) -->
+  <path d="M166 88 L190 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#bandeja-revision-flecha)"/>
+  <path d="M330 88 L354 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#bandeja-revision-flecha)"/>
+  <path d="M504 88 L528 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#bandeja-revision-flecha)"/>
+  <path d="M678 88 L702 88" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#bandeja-revision-flecha-acento)"/>
+  <path d="M603 120 L603 192" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#bandeja-revision-flecha)"/>
+
+  <!-- Etiquetas de flechas y notas -->
+  
+  <text x="595" y="154" fill="#5f6e7d" font-size="12" font-style="italic" text-anchor="end">si lo revisará</text>
+  <text x="595" y="169" fill="#5f6e7d" font-size="12" font-style="italic" text-anchor="end">otra persona</text>
+  <text x="16" y="210" fill="#5f6e7d" font-size="12" font-style="italic" text-anchor="start">Si el reporte ya es suyo:</text>
+  <text x="16" y="225" fill="#5f6e7d" font-size="12" font-style="italic" text-anchor="start">«Revisar» (guía 15) o «Reasignar»</text>
+
+  <!-- Nodos -->
+  <rect x="16" y="52" width="150" height="72" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="91" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Abra Revisión</text>
+  <text x="91" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">y cierre</text>
+  <text x="91" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">menú de la izquierda</text>
+
+  <rect x="190" y="56" width="140" height="64" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="260" y="84" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Elija el mes</text>
+  <text x="260" y="102" fill="#5f6e7d" font-size="12" text-anchor="middle">lista Mes</text>
+
+  <rect x="354" y="56" width="150" height="64" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="429" y="84" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Busque el reporte</text>
+  <text x="429" y="102" fill="#5f6e7d" font-size="12" text-anchor="middle">grupo Por atender</text>
+
+  <rect x="528" y="56" width="150" height="64" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="603" y="85" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Presione</text>
+  <text x="603" y="102" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">«Asignar»</text>
+
+  <rect x="702" y="52" width="138" height="72" rx="20" fill="rgba(90,160,208,0.12)" stroke="#2f6fa6" stroke-width="1.4"/>
+  <text x="771" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">«Asignármelo»</text>
+  <text x="771" y="94" fill="#5f6e7d" font-size="12" text-anchor="middle">En revisión,</text>
+  <text x="771" y="110" fill="#5f6e7d" font-size="12" text-anchor="middle">a su cargo</text>
+
+  <rect x="518" y="192" width="170" height="64" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="603" y="220" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Elija otro revisor</text>
+  <text x="603" y="238" fill="#5f6e7d" font-size="12" text-anchor="middle">y presione «Asignar»</text>
+
+  <!-- Leyenda -->
+  <line x1="16" y1="290" x2="840" y2="290" stroke="rgba(44,70,96,0.12)" stroke-width="1"/>
+  <rect x="16" y="304" width="28" height="14" rx="7" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="52" y="315" fill="#5f6e7d" font-size="12">Inicio o fin</text>
+  <rect x="148.8" y="304" width="28" height="14" rx="2" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="184.8" y="315" fill="#5f6e7d" font-size="12">Lo que usted hace</text>
+  <line x1="311.1" y1="311" x2="339.1" y2="311" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#bandeja-revision-flecha-acento)"/>
+  <text x="347.1" y="315" fill="#5f6e7d" font-size="12">Camino esperado</text>
+</svg>
+<!-- /diagrama:svg -->
+</div>
+</body>
+</html>

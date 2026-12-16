@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar sesión · diagrama</title>
+  <!-- Fuente del diagrama de la guía guias/iniciar-sesion.html. Colores de SIRCOVA (PLAN.md, sección 9).
+       Sin fuentes externas: IBM Plex Sans la pone la página del manual (aquí cae a la del sistema).
+       Para actualizar la guía: node _herramientas/insertar-diagramas.js -->
+  <style>
+    body { margin: 0; padding: 32px; background: #f5f8fb; font-family: "IBM Plex Sans", system-ui, sans-serif; }
+    .lienzo { max-width: 920px; margin: 0 auto; background: #fff; border: 1px solid #e0e7ef; border-radius: 12px; padding: 16px; }
+    svg { display: block; width: 100%; height: auto; }
+  </style>
+</head>
+<body>
+<div class="lienzo">
+<!-- diagrama:svg -->
+<svg viewBox="0 0 856 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="iniciar-sesion-title iniciar-sesion-desc" font-family="'IBM Plex Sans', system-ui, sans-serif">
+  <title id="iniciar-sesion-title">Iniciar sesión</title>
+  <desc id="iniciar-sesion-desc">Usted abre SIRCOVA, escribe su usuario y su contraseña y presiona Ingresar. Si los datos son correctos y su cuenta está habilitada, entra a la pantalla de Inicio con el menú de su rol. Si los datos no son correctos, los revisa y vuelve a intentar. Si su cuenta está bloqueada o desactivada, habla con el administrador del sistema.</desc>
+  <defs>
+    <marker id="is-flecha" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5f6e7d"/></marker>
+    <marker id="is-flecha-acento" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6fa6"/></marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#ffffff"/>
+
+  <!-- Flechas (antes que los nodos) -->
+  <line x1="144" y1="88" x2="172" y2="88" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#is-flecha)"/>
+  <line x1="340" y1="88" x2="368" y2="88" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#is-flecha)"/>
+  <line x1="496" y1="88" x2="532" y2="88" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#is-flecha)"/>
+  <line x1="660" y1="88" x2="696" y2="88" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#is-flecha-acento)"/>
+  <line x1="432" y1="136" x2="432" y2="192" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#is-flecha)"/>
+  <line x1="596" y1="136" x2="596" y2="192" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#is-flecha)"/>
+  <!-- Revise sus datos → vuelve a escribir (regreso) -->
+  <path d="M360 224 H264 Q256 224 256 216 V124" fill="none" stroke="#5f6e7d" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#is-flecha)"/>
+
+  <!-- Etiquetas de flechas -->
+  <rect x="502" y="64" width="24" height="16" rx="2" fill="#ffffff"/>
+  <text x="514" y="76" fill="#5f6e7d" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SÍ</text>
+  <rect x="666" y="64" width="24" height="16" rx="2" fill="#ffffff"/>
+  <text x="678" y="76" fill="#2f6fa6" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SÍ</text>
+  <rect x="440" y="156" width="28" height="16" rx="2" fill="#ffffff"/>
+  <text x="454" y="168" fill="#5f6e7d" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">NO</text>
+  <rect x="604" y="156" width="28" height="16" rx="2" fill="#ffffff"/>
+  <text x="618" y="168" fill="#5f6e7d" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">NO</text>
+
+  <!-- Inicio -->
+  <rect x="16" y="60" width="128" height="56" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="80" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Abra SIRCOVA</text>
+
+  <!-- Paso: escribir datos -->
+  <rect x="172" y="52" width="168" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="256" y="80" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Escriba su usuario</text>
+  <text x="256" y="97" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">y su contraseña</text>
+  <text x="256" y="115" fill="#5f6e7d" font-size="12" text-anchor="middle">botón Ingresar</text>
+
+  <!-- Pregunta 1 -->
+  <polygon points="432,40 496,88 432,136 368,88" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="432" y="85" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">¿Datos</text>
+  <text x="432" y="102" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">correctos?</text>
+
+  <!-- Pregunta 2 -->
+  <polygon points="596,40 660,88 596,136 532,88" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="596" y="85" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">¿Cuenta</text>
+  <text x="596" y="102" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">habilitada?</text>
+
+  <!-- Fin: dentro del sistema (foco) -->
+  <rect x="696" y="52" width="144" height="72" rx="20" fill="rgba(90,160,208,0.12)" stroke="#2f6fa6" stroke-width="1.4"/>
+  <text x="768" y="80" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Entra a la</text>
+  <text x="768" y="97" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">pantalla Inicio</text>
+  <text x="768" y="115" fill="#5f6e7d" font-size="12" text-anchor="middle">menú de su rol</text>
+
+  <!-- Paso: revisar datos -->
+  <rect x="360" y="192" width="144" height="64" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="432" y="219" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Revise sus datos</text>
+  <text x="432" y="238" fill="#5f6e7d" font-size="12" text-anchor="middle">y vuelva a intentar</text>
+
+  <!-- Fin: hablar con el administrador -->
+  <rect x="512" y="192" width="168" height="64" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="596" y="214" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Hable con el</text>
+  <text x="596" y="231" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">administrador</text>
+  <text x="596" y="248" fill="#5f6e7d" font-size="12" text-anchor="middle">bloqueada o desactivada</text>
+
+  <!-- Leyenda -->
+  <line x1="16" y1="280" x2="840" y2="280" stroke="rgba(44,70,96,0.12)" stroke-width="1"/>
+  <rect x="16" y="294" width="28" height="14" rx="7" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="52" y="305" fill="#5f6e7d" font-size="12">Inicio o fin</text>
+  <rect x="150" y="294" width="28" height="14" rx="2" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="186" y="305" fill="#5f6e7d" font-size="12">Lo que usted hace</text>
+  <polygon points="320,301 334,294 348,301 334,308" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="356" y="305" fill="#5f6e7d" font-size="12">Lo que revisa el sistema</text>
+  <line x1="532" y1="301" x2="560" y2="301" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#is-flecha-acento)"/>
+  <text x="568" y="305" fill="#5f6e7d" font-size="12">Camino esperado</text>
+  <line x1="696" y1="301" x2="724" y2="301" stroke="#5f6e7d" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#is-flecha)"/>
+  <text x="732" y="305" fill="#5f6e7d" font-size="12">Volver a intentar</text>
+</svg>
+<!-- /diagrama:svg -->
+</div>
+</body>
+</html>

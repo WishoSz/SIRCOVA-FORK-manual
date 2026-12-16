@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corregir y reenviar un reporte devuelto · Manual de SIRCOVA</title>
+<link rel="icon" href="../assets/img/sircova.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/manual.css">
+</head>
+<body data-raiz="../" data-tipo="tarea" data-id="corregir-reporte-devuelto">
+<main>
+<!-- Capturas: node _herramientas/guiones/10-reporte-devuelto.mjs (desde manual/) -->
+<h2>El proceso de un vistazo</h2>
+<figure class="diagrama">
+  <div class="lienzo">
+<!-- diagrama:svg -->
+<svg viewBox="0 0 856 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="corregir-reporte-devuelto-title corregir-reporte-devuelto-desc" font-family="'IBM Plex Sans', system-ui, sans-serif">
+  <title id="corregir-reporte-devuelto-title">Corregir y reenviar un reporte devuelto</title>
+  <desc id="corregir-reporte-devuelto-desc">Cuando la DDRISS devuelve el reporte, usted lo ve como Corrección solicitada en Mis reportes o en Inicio. Abre el reporte, lee las observaciones del revisor y presiona Corregir reporte. Corrige las cantidades, guarda y valida. Después lo envía de nuevo y el reporte vuelve a Enviado.</desc>
+  <defs>
+    <marker id="corregir-reporte-devuelto-flecha" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5f6e7d"/></marker>
+    <marker id="corregir-reporte-devuelto-flecha-acento" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6fa6"/></marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#ffffff"/>
+
+  <!-- Flechas (antes que los nodos) -->
+  <path d="M186 88 L210 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#corregir-reporte-devuelto-flecha)"/>
+  <path d="M360 88 L384 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#corregir-reporte-devuelto-flecha)"/>
+  <path d="M574 88 L598 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#corregir-reporte-devuelto-flecha)"/>
+  <path d="M678 120 L678 188" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#corregir-reporte-devuelto-flecha)"/>
+  <path d="M598 224 L574 224" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#corregir-reporte-devuelto-flecha)"/>
+  <path d="M384 224 L360 224" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#corregir-reporte-devuelto-flecha-acento)"/>
+
+  <!-- Etiquetas de flechas y notas -->
+  
+  
+
+  <!-- Nodos -->
+  <rect x="16" y="52" width="170" height="72" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="101" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Ve «Corrección</text>
+  <text x="101" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">solicitada»</text>
+  <text x="101" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">Mis reportes o Inicio</text>
+
+  <rect x="210" y="56" width="150" height="64" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="285" y="84" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Abra el reporte</text>
+  <text x="285" y="102" fill="#5f6e7d" font-size="12" text-anchor="middle">botón «Abrir»</text>
+
+  <rect x="384" y="56" width="190" height="64" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="479" y="84" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Lea las observaciones</text>
+  <text x="479" y="102" fill="#5f6e7d" font-size="12" text-anchor="middle">general y por vacuna</text>
+
+  <rect x="598" y="56" width="160" height="64" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="678" y="85" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Presione «Corregir</text>
+  <text x="678" y="102" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">reporte»</text>
+
+  <rect x="598" y="188" width="160" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="678" y="212" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Corrija, guarde</text>
+  <text x="678" y="229" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">y valide</text>
+  <text x="678" y="247" fill="#5f6e7d" font-size="12" text-anchor="middle">«Validar reporte»</text>
+
+  <rect x="384" y="192" width="190" height="64" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="479" y="220" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Envíe de nuevo</text>
+  <text x="479" y="238" fill="#5f6e7d" font-size="12" text-anchor="middle">«Enviar a revisión»</text>
+
+  <rect x="210" y="192" width="150" height="64" rx="20" fill="rgba(90,160,208,0.12)" stroke="#2f6fa6" stroke-width="1.4"/>
+  <text x="285" y="221" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Vuelve a</text>
+  <text x="285" y="238" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Enviado</text>
+
+  <!-- Leyenda -->
+  <line x1="16" y1="290" x2="840" y2="290" stroke="rgba(44,70,96,0.12)" stroke-width="1"/>
+  <rect x="16" y="304" width="28" height="14" rx="7" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="52" y="315" fill="#5f6e7d" font-size="12">Inicio o fin</text>
+  <rect x="148.8" y="304" width="28" height="14" rx="2" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="184.8" y="315" fill="#5f6e7d" font-size="12">Lo que usted hace</text>
+  <line x1="311.1" y1="311" x2="339.1" y2="311" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#corregir-reporte-devuelto-flecha-acento)"/>
+  <text x="347.1" y="315" fill="#5f6e7d" font-size="12">Camino esperado</text>
+</svg>
+<!-- /diagrama:svg -->
+  </div>
+  <span class="deslizar">Deslice el diagrama hacia los lados para verlo completo.</span>
+  <figcaption>La DDRISS le devuelve el reporte con observaciones. Usted lo abre para corregir, lo arregla y lo envía otra vez, como la primera vez.</figcaption>
+</figure>
+
+<h2>Antes de empezar</h2>
+<ul class="requisitos">
+  <li>Un reporte <strong>devuelto para corrección</strong>: en <span class="ui">Mis reportes</span> su estado dice <em>Corrección solicitada</em>.</li>
+  <li>Su <strong>registro de vacunación</strong> a mano, para revisar lo que le piden.</li>
+  <li>Que la DDRISS <strong>no haya cerrado el mes</strong>. Corrija y envíe cuanto antes.</li>
+</ul>
+
+<h2>Paso a paso</h2>
+<ol class="pasos">
+  <li>
+    <strong>Busque el reporte devuelto en <span class="ui">Mis reportes</span></strong>
+    <p>En el menú de la izquierda, entre a <span class="ui">Mis reportes</span>. El reporte devuelto se ve con fondo amarillo, el estado <em>Corrección solicitada</em> y, debajo del mes, el comentario de la DDRISS.</p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/registro/20-mis-reportes-devuelto.png" alt="Lista Reportes mensuales. La fila de diciembre de 2026 tiene fondo amarillo, el texto Devuelto para corrección: Revise la observación de Hexavalente. El resto del reporte está bien, el estado Corrección solicitada en naranja y los botones Historial y Abrir">
+        <span class="marca" style="left:61%;top:50.5%">1</span>
+        <span class="marca" style="left:96.4%;top:48.9%">2</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span>El comentario de la DDRISS y el estado <em>Corrección solicitada</em>.</span></li>
+      <li><span class="n">2</span><span><span class="ui">Abrir</span>: abre el reporte.</span></li>
+    </ol>
+    <p>Presione <span class="ui">Abrir</span>. También puede entrar a <span class="ui">Registro de producción</span> y elegir el mes en la lista <span class="ui">Mes</span>.</p>
+  </li>
+  <li>
+    <strong>Lea las observaciones</strong>
+    <p>Arriba del reporte, un aviso amarillo dice quién lo devolvió y cuándo. Debajo está la observación general de la DDRISS. Las vacunas con una observación propia tienen un icono de mensaje en su botón. El icono es pequeño y de color café oscuro: revise con calma cada botón. Al elegir esa vacuna, el icono casi no se ve sobre el fondo azul.</p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/registro/21-reporte-devuelto.png" alt="Reporte de diciembre de 2026 devuelto. Arriba a la derecha, los pasos Borrador y Enviado marcados como hechos, En revisión resaltado y al final Corrección solicitada. Un aviso amarillo Devuelto para corrección: María José Ramírez Orozco devolvió el reporte el 15/12/2026. Revise las observaciones y corríjalo, con el botón Corregir reporte. Debajo, otro aviso amarillo Observación del revisor: Revise la observación de Hexavalente. El resto del reporte está bien. El botón de Hexavalente tiene un icono de mensaje. Las casillas de BCG se ven grises porque todavía no se pueden editar">
+        <span class="marca" style="left:68.2%;top:29.3%">1</span>
+        <span class="marca" style="left:85.2%;top:30.5%">2</span>
+        <span class="marca" style="left:53.7%;top:39.7%">3</span>
+        <span class="marca" style="left:49.6%;top:45.3%">4</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span><em>Devuelto para corrección</em>: quién lo devolvió y la fecha.</span></li>
+      <li><span class="n">2</span><span><span class="ui">Corregir reporte</span>: lo abre para editar (paso 4).</span></li>
+      <li><span class="n">3</span><span>La observación general.</span></li>
+      <li><span class="n">4</span><span>Una vacuna con observación: tiene el icono de mensaje.</span></li>
+    </ol>
+    <p>Por ahora las casillas se ven grises: el reporte todavía no se puede editar.</p>
+  </li>
+  <li>
+    <strong>Lea la observación de cada vacuna marcada</strong>
+    <p>Haga clic en el botón de la vacuna con el icono. Su observación aparece arriba de sus tarjetas y dice qué revisar:</p>
+    <figure class="captura">
+      <img src="../capturas/registro/22-observacion-hexavalente.png" alt="Aviso amarillo Observación del revisor sobre Hexavalente: En la 1.ª dosis de 1 a menor de 6 años anotaron 9, pero el registro diario del centro dice 12. Corrija esa cantidad y también el total de la tarjeta C. Debajo, el nombre de quien la escribió y la fecha 15/12/2026 00:07">
+      <figcaption>En este ejemplo, la DDRISS pide cambiar un 9 por un 12 y corregir también el total de la tarjeta C.</figcaption>
+    </figure>
+    <p>Compare con su registro de vacunación lo que le piden.</p>
+  </li>
+  <li>
+    <strong>Presione <span class="ui">Corregir reporte</span></strong>
+    <p>Está en el aviso amarillo de arriba. Mientras se abre, el botón dice <em>«Abriendo…»</em>. Luego aparece arriba a la derecha <em>«El reporte volvió a Borrador. Ya puede corregirlo.»</em></p>
+    <figure class="captura">
+      <img src="../capturas/registro/23-corrigiendo.png" alt="El mismo reporte, ahora en Borrador. Sigue arriba la Observación del revisor. Hexavalente está abierta y, arriba de su tarjeta A, la Observación del revisor sobre Hexavalente. Volvió el botón Agregar vacuna y, a la derecha, el panel Validación automática con el botón Validar reporte. Abajo, la barra dice Valide el reporte antes de enviar y Último cambio: 15/12/2026 00:07">
+      <figcaption>El reporte vuelve a <em>Borrador</em>. Las observaciones siguen a la vista mientras corrige.</figcaption>
+    </figure>
+  </li>
+  <li>
+    <strong>Corrija las cantidades</strong>
+    <p>Escriba las cantidades correctas, como en la guía <a href="capturar-produccion.html">6</a>. En el ejemplo, en Hexavalente, la primera dosis de 1 a &lt; 6 años pasa de 9 a 12:</p>
+    <figure class="captura" style="max-width:774px">
+      <span class="anotada">
+        <img src="../capturas/registro/24-correccion.png" alt="Tabla de la tarjeta A de Hexavalente. Primera dosis: 44 en menor de 1 año y 12 en de 1 a menor de 6 años, total 56. Segunda dosis: 41 y 8. Tercera dosis: 38 y 7. Total general 150">
+        <span class="marca" style="left:81.1%;top:30.3%">1</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span>La cantidad corregida. El total de la tabla pasa a 150.</span></li>
+    </ol>
+    <p>Si la vacuna tiene tarjeta C, revise también su total. En el ejemplo hay que cambiarlo de 147 a 150, para que sea igual a la suma.</p>
+  </li>
+  <li>
+    <strong>Guarde, valide y envíe otra vez</strong>
+    <p>Haga lo mismo que la primera vez (guías <a href="guardar-borrador.html">8</a> y <a href="enviar-reporte.html">9</a>):</p>
+    <ol>
+      <li>Presione <span class="ui">Guardar borrador</span>.</li>
+      <li>Suba hasta arriba de la página y presione <span class="ui">Validar reporte</span>.</li>
+      <li>Si aparecen errores, corríjalos y guarde.</li>
+      <li>Presione <span class="ui">Enviar a revisión</span> y luego <span class="ui">Enviar</span>.</li>
+    </ol>
+    <p>El reporte vuelve a quedar <em>Enviado</em> y la DDRISS lo revisa de nuevo.</p>
+  </li>
+</ol>
+<div class="aviso nota">
+  <span class="t">Si no está de acuerdo con una observación</span>
+  <p>Comuníquese con la estadígrafa de la DDRISS antes de enviar. Si después de hablarlo la cantidad está bien, puede presionar <span class="ui">Corregir reporte</span> y enviarlo otra vez sin cambiarla.</p>
+</div>
+
+<h2>Si algo sale mal</h2>
+<div class="problemas">
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">Usted</span><p>Entra a <span class="ui">Registro de producción</span> y se abre otro mes.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>El registro abre primero el mes pendiente más antiguo. Elija el mes devuelto en la lista <span class="ui">Mes</span>, o ábralo desde <span class="ui">Mis reportes</span> (paso 1).</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">Usted</span><p>Ve el aviso <em>Devuelto para corrección</em>, pero no el botón <span class="ui">Corregir reporte</span>.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Su cuenta no tiene permiso para editar reportes. Comuníquese con la DDRISS.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>No se pudieron cargar las observaciones del revisor: … (con el botón <span class="ui">Reintentar</span>)</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Presione <span class="ui">Reintentar</span>. Si el mensaje sigue, revise su conexión a internet y recargue la página.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>El reporte cambió desde que lo abrió; recárguelo. (con el botón <span class="ui">Recargar reporte</span>)</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>El reporte se cambió desde otra pestaña o desde otra cuenta. Presione <span class="ui">Recargar reporte</span> y vuelva a intentarlo.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>El mes ya está cerrado.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>La DDRISS cerró el mes antes de que usted corrigiera o enviara. Comuníquese con la DDRISS.</p></div>
+  </div>
+</div>
+</main>
+<script src="../assets/js/indice.js"></script>
+<script src="../assets/js/manual.js"></script>
+</body>
+</html>

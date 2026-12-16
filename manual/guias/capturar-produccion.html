@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capturar la producción por vacuna · Manual de SIRCOVA</title>
+<link rel="icon" href="../assets/img/sircova.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/manual.css">
+</head>
+<body data-raiz="../" data-tipo="tarea" data-id="capturar-produccion">
+<main>
+<!-- Capturas: node _herramientas/guiones/05-09-reporte-del-mes.mjs (desde manual/) -->
+<h2>El proceso de un vistazo</h2>
+<figure class="diagrama">
+  <div class="lienzo">
+<!-- diagrama:svg -->
+<svg viewBox="0 0 856 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="capturar-produccion-title capturar-produccion-desc" font-family="'IBM Plex Sans', system-ui, sans-serif">
+  <title id="capturar-produccion-title">Capturar la producción por vacuna</title>
+  <desc id="capturar-produccion-desc">Con el reporte abierto, usted elige una vacuna con los botones de arriba y escribe las dosis aplicadas en las tarjetas A, B y C, con 0 donde no hubo. Repite con cada vacuna. Cuando no quedan vacunas, guarda el borrador.</desc>
+  <defs>
+    <marker id="capturar-produccion-flecha" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5f6e7d"/></marker>
+    <marker id="capturar-produccion-flecha-acento" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6fa6"/></marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#ffffff"/>
+
+  <!-- Flechas (antes que los nodos) -->
+  <path d="M152 88 L176 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#capturar-produccion-flecha)"/>
+  <path d="M326 88 L350 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#capturar-produccion-flecha)"/>
+  <path d="M514 88 L538 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#capturar-produccion-flecha)"/>
+  <path d="M666 88 L690 88" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#capturar-produccion-flecha-acento)"/>
+  <path d="M602 136 L602 168 Q602 176 594 176 L259 176 Q251 176 251 168 L251 120" fill="none" stroke="#5f6e7d" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#capturar-produccion-flecha)"/>
+
+  <!-- Etiquetas de flechas y notas -->
+  <rect x="665.6" y="64" width="24.8" height="16" rx="2" fill="#ffffff"/>
+  <text x="678" y="76" fill="#2f6fa6" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">NO</text>
+  <rect x="605.6" y="150" width="24.8" height="16" rx="2" fill="#ffffff"/>
+  <text x="618" y="162" fill="#5f6e7d" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SÍ</text>
+  
+
+  <!-- Nodos -->
+  <rect x="16" y="52" width="136" height="72" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="84" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Abra el</text>
+  <text x="84" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">reporte</text>
+  <text x="84" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">del mes</text>
+
+  <rect x="176" y="56" width="150" height="64" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="251" y="84" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Elija una vacuna</text>
+  <text x="251" y="102" fill="#5f6e7d" font-size="12" text-anchor="middle">botones de arriba</text>
+
+  <rect x="350" y="52" width="164" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="432" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Escriba las dosis</text>
+  <text x="432" y="94" fill="#5f6e7d" font-size="12" text-anchor="middle">tarjetas A, B y C</text>
+  <text x="432" y="110" fill="#5f6e7d" font-size="12" text-anchor="middle">0 si no hubo</text>
+
+  <polygon points="602,40 666,88 602,136 538,88" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="602" y="85" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">¿Quedan</text>
+  <text x="602" y="102" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">vacunas?</text>
+
+  <rect x="690" y="52" width="150" height="72" rx="20" fill="rgba(90,160,208,0.12)" stroke="#2f6fa6" stroke-width="1.4"/>
+  <text x="765" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Guarde el</text>
+  <text x="765" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">borrador</text>
+  <text x="765" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">guía 8</text>
+
+  <!-- Leyenda -->
+  <line x1="16" y1="220" x2="840" y2="220" stroke="rgba(44,70,96,0.12)" stroke-width="1"/>
+  <rect x="16" y="234" width="28" height="14" rx="7" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="52" y="245" fill="#5f6e7d" font-size="12">Inicio o fin</text>
+  <rect x="148.8" y="234" width="28" height="14" rx="2" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="184.8" y="245" fill="#5f6e7d" font-size="12">Lo que usted hace</text>
+  <polygon points="315.1,241 329.1,234 343.1,241 329.1,248" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="351.1" y="245" fill="#5f6e7d" font-size="12">Lo que revisa el sistema</text>
+  <line x1="518.7" y1="241" x2="546.7" y2="241" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#capturar-produccion-flecha-acento)"/>
+  <text x="554.7" y="245" fill="#5f6e7d" font-size="12">Camino esperado</text>
+  <line x1="669.2" y1="241" x2="697.2" y2="241" stroke="#5f6e7d" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#capturar-produccion-flecha)"/>
+  <text x="705.2" y="245" fill="#5f6e7d" font-size="12">Siguiente vacuna</text>
+</svg>
+<!-- /diagrama:svg -->
+  </div>
+  <span class="deslizar">Deslice el diagrama hacia los lados para verlo completo.</span>
+  <figcaption>Se llena una vacuna a la vez. Guarde seguido: no hace falta terminar todas las vacunas para guardar.</figcaption>
+</figure>
+
+<h2>Antes de empezar</h2>
+<ul class="requisitos">
+  <li>El <strong>reporte del mes creado</strong> y en <em>Borrador</em> (guía <a href="crear-reporte.html">5</a>).</li>
+  <li>El <strong>registro de vacunación del mes</strong>, con las dosis de cada vacuna por dosis y grupo de edad, y el <strong>municipio donde vive</strong> cada persona vacunada.</li>
+</ul>
+<div class="aviso importante">
+  <span class="t">Escriba 0 donde no hubo vacunados</span>
+  <p>En la tarjeta A no deje casillas vacías. Si en una casilla no hubo dosis, escriba <strong>0</strong>. Con casillas vacías, el sistema no deja enviar el reporte.</p>
+</div>
+
+<h2>Paso a paso</h2>
+<ol class="pasos">
+  <li>
+    <strong>Elija una vacuna</strong>
+    <p>Arriba del formulario hay un botón por cada vacuna del reporte: <span class="ui">BCG</span>, <span class="ui">Polio (IPV u OPV por dosis)</span>, <span class="ui">Hexavalente</span> y las demás. Presione una para ver su formulario. La vacuna abierta se ve en azul oscuro.</p>
+    <p>Cada botón le avisa cómo va esa vacuna: un <strong>visto (✓)</strong> cuando todas sus casillas de la tarjeta A tienen dato, un <strong>punto amarillo</strong> cuando tiene cambios sin guardar y un <strong>punto rojo</strong> cuando la validación encontró un error en ella.</p>
+  </li>
+  <li>
+    <strong>Escriba las dosis en la tarjeta A</strong>
+    <p>La tarjeta A, <em>«Dosis aplicadas a residentes de San Marcos»</em> (dice el nombre de su municipio), es para las personas que <strong>viven en su municipio</strong>. Haga clic en cada casilla y escriba la cantidad de dosis aplicadas en el mes.</p>
+    <figure class="captura" style="max-width:808px">
+      <span class="anotada">
+        <img src="../capturas/registro/04-bcg-escrita.png" alt="Tarjeta A de BCG: Dosis aplicadas a residentes de San Marcos. Debajo del título, Casillas con dato 1 de 1 con una barra llena y Dosis escritas 22. Un recuadro de ayuda dice: Escriba en cada casilla las dosis aplicadas en el mes; si no hubo, escriba 0. Las casillas con rayas no aplican. A la derecha del recuadro, las teclas Enter baja, flechas en la fila, Ctrl + S guarda. Abajo, una tabla con la fila Dosis única, la casilla con 22 y el total 22">
+        <span class="marca" style="left:70.9%;top:80.5%">1</span>
+        <span class="marca" style="left:33.5%;top:27.6%">2</span>
+        <span class="marca" style="left:50%;top:41.6%">3</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span>La casilla, con la cantidad escrita. La columna <em>Total</em> se suma sola.</span></li>
+      <li><span class="n">2</span><span><em>Casillas con dato</em>: cuántas casillas ya tienen un número, de todas las que hay. Debajo, <em>Dosis escritas</em> suma todo lo que lleva.</span></li>
+      <li><span class="n">3</span><span>La ayuda, con las teclas que ahorran tiempo: <span class="ui">Enter</span> baja a la casilla de abajo, las flechas <span class="ui">←</span> <span class="ui">→</span> se mueven en la fila y <span class="ui">Ctrl</span> + <span class="ui">S</span> guarda.</span></li>
+    </ol>
+    <p>Escriba solo números enteros: 0, 1, 2… Sin puntos, comas, letras ni espacios.</p>
+  </li>
+  <li>
+    <strong>En las tablas grandes, siga las filas y las columnas</strong>
+    <p>Algunas vacunas tienen muchas casillas. Cada <strong>fila</strong> es una dosis (primera, segunda, refuerzo…) y cada <strong>columna</strong> es un grupo de edad u otra división, como la presentación de la vacuna. Las casillas con <strong>rayas</strong> no aplican: no se escribe en ellas.</p>
+    <figure class="captura" style="max-width:808px">
+      <img src="../capturas/registro/06-polio.png" alt="Tarjeta A de Polio, con las dimensiones Dosis, Grupo de edad y Presentación. Casillas con dato 20 de 20. La tabla tiene filas Primera dosis, Segunda dosis, Tercera dosis, Primer refuerzo y Segundo refuerzo, y columnas por grupo de edad (menor de 1 año, de 1 a menor de 2 años, 4 años, de 1 a menor de 6 años), cada una dividida en IPV inyectada y OPV oral. Varias casillas tienen rayas porque no aplican. La tabla sigue a la derecha, donde se corta la columna Total">
+    </figure>
+    <p>Si la tabla no cabe en la pantalla, deslícela hacia los lados para ver las columnas de la derecha y el total.</p>
+  </li>
+  <li>
+    <strong>Llene la tarjeta B si vacunó a personas de otros municipios</strong>
+    <p>Debajo de la tarjeta A está la tarjeta B, <em>«Dosis aplicadas a personas de otros municipios»</em>. Se explica en la guía <a href="municipio-procedencia.html">7. Registrar el municipio de procedencia</a>.</p>
+  </li>
+  <li>
+    <strong>Llene la tarjeta C si la vacuna la tiene</strong>
+    <p>Algunas vacunas, como Hexavalente, tienen además la tarjeta C, <em>«Datos adicionales»</em>. Ahí se escribe el <span class="ui">Total de dosis aplicadas (según registro del establecimiento)</span>, que es obligatorio.</p>
+    <figure class="captura" style="max-width:808px">
+      <span class="anotada">
+        <img src="../capturas/registro/07-total-hexavalente.png" alt="Tarjeta C Datos adicionales con el campo Total de dosis aplicadas (según registro del establecimiento) (obligatorio) con el número 147, y debajo el texto Se contrasta con la suma del detalle mediante la regla TOTAL_CUADRA">
+        <span class="marca" style="left:29.2%;top:61.4%">1</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span>El total de dosis de esa vacuna según el registro de su establecimiento.</span></li>
+    </ol>
+    <p>El sistema compara este total con la suma de todas las casillas de esa vacuna, <strong>las de la tarjeta A más las de la tarjeta B</strong>. Si no son iguales, la validación lo marca como error. Así se detecta una cantidad mal escrita.</p>
+  </li>
+  <li>
+    <strong>Repita con las demás vacunas y guarde</strong>
+    <p>Pase a la siguiente vacuna con los botones de arriba. Las cantidades de una vacuna no se pierden al cambiar a otra, pero <strong>no quedan guardadas</strong> hasta que presione <span class="ui">Guardar borrador</span> (guía <a href="guardar-borrador.html">8</a>). Guarde seguido.</p>
+    <p>En la barra de abajo, <em>«Vacunas con todas las casillas llenas»</em> le dice cuántas vacunas ya terminó, por ejemplo <em>9 de 9</em>.</p>
+  </li>
+  <li>
+    <strong>Si aplicó una vacuna que no está en el reporte, agréguela</strong>
+    <p>Presione <span class="ui">Agregar vacuna</span>, junto a los botones de las vacunas. Se abre una lista con las vacunas que tienen formulario ese mes y que el reporte no tiene. Presione <span class="ui">Agregar</span> en la que necesita.</p>
+    <figure class="captura" style="max-width:432px">
+      <img src="../capturas/registro/08-agregar-vacuna.png" alt="Ventana Agregar vacuna al reporte, con el texto Las vacunas con formulario de captura para este mes que el reporte no tiene. En la lista, Varicela versión 1 con el botón Agregar. Arriba a la derecha, una X para cerrar">
+    </figure>
+    <p>La vacuna aparece como un botón más, con el aviso <em>«Varicela agregada al reporte.»</em>. Una vacuna que usted agregó se puede quitar con el botón <span class="ui">Quitar vacuna</span> de su tarjeta A; las que venían en el reporte no se pueden quitar.</p>
+  </li>
+</ol>
+
+<h2>Si algo sale mal</h2>
+<p>Si escribe algo que no es un número entero, la casilla se pone roja y aparece un aviso arriba de la tarjeta:</p>
+<figure class="captura" style="max-width:808px">
+  <img src="../capturas/registro/05-valor-no-valido.png" alt="Arriba, un aviso rojo: Hay cantidades de BCG que no son números enteros (0 en adelante); están marcadas en rojo. Debajo, la tarjeta A de BCG con la casilla de Dosis única con el texto 2w y el borde rojo">
+</figure>
+<div class="problemas">
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Hay cantidades de BCG que no son números enteros (0 en adelante); están marcadas en rojo. (En la barra de abajo: <em>«Corrija las cantidades marcadas para guardar.»</em>)</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Busque la casilla con borde rojo. Borre lo que tiene y escriba solo el número, sin letras, puntos, comas ni espacios. Mientras haya una casilla en rojo, no se puede guardar.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Faltan valores en Rotavirus: 1 combinaciones sin registrar.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Esa vacuna tiene casillas vacías. Ábrala y escriba la cantidad o 0 en cada casilla vacía. En la guía <a href="enviar-reporte.html">9</a> se explica cómo el sistema lo lleva a la casilla.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>El total declarado de Hexavalente (147) no coincide con la suma del detalle (150).</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>El total de la tarjeta C no es igual a la suma de las tarjetas A y B. Revise con su registro cuál está mal: el total o alguna casilla.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">Usted</span><p>No puede escribir en una casilla.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Si tiene rayas, esa combinación no aplica. Si todas las casillas están grises, el reporte ya no está en <em>Borrador</em>: revise el estado arriba a la derecha.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>No hay más vacunas con formulario para este mes.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>El reporte ya tiene todas las vacunas que se pueden reportar ese mes. Si falta una, avise a la DDRISS.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Esta vacuna es parte del reporte del mes y no se puede quitar. · La vacuna tiene observaciones del revisor y no se puede quitar.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Esa vacuna debe quedarse. Si no aplicó ninguna dosis, escriba 0 en sus casillas.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>No se pudo cargar el formulario: … · No se encontró el formulario de esta vacuna.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Revise la conexión a internet y presione <span class="ui">Reintentar</span>, o recargue la página. Si sigue igual, avise a la DDRISS.</p></div>
+  </div>
+</div>
+</main>
+<script src="../assets/js/indice.js"></script>
+<script src="../assets/js/manual.js"></script>
+</body>
+</html>

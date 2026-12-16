@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Desbloquear una cuenta o restablecer su contraseña · diagrama</title>
+  <!-- Fuente del diagrama de la guía guias/desbloquear-cuenta.html. Colores de SIRCOVA (PLAN.md, sección 9).
+       Sin fuentes externas: IBM Plex Sans la pone la página del manual (aquí cae a la del sistema).
+       Para actualizar la guía: node _herramientas/insertar-diagramas.js -->
+  <style>
+    body { margin: 0; padding: 32px; background: #f5f8fb; font-family: "IBM Plex Sans", system-ui, sans-serif; }
+    .lienzo { max-width: 920px; margin: 0 auto; background: #fff; border: 1px solid #e0e7ef; border-radius: 12px; padding: 16px; }
+    svg { display: block; width: 100%; height: auto; }
+  </style>
+</head>
+<body>
+<div class="lienzo">
+<!-- diagrama:svg -->
+<svg viewBox="0 0 856 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="desbloquear-cuenta-title desbloquear-cuenta-desc" font-family="'IBM Plex Sans', system-ui, sans-serif">
+  <title id="desbloquear-cuenta-title">Desbloquear una cuenta o restablecer su contraseña</title>
+  <desc id="desbloquear-cuenta-desc">Una persona no puede entrar. Usted la busca en Administración, Usuarios. Si recuerda su contraseña y su cuenta dice Bloqueada, presiona los tres puntos y Desbloquear: la persona entra de nuevo con su contraseña. Si no la recuerda, presiona los tres puntos y Restablecer contraseña: el sistema muestra una contraseña temporal que usted le entrega; al entrar, la persona escoge una nueva.</desc>
+  <defs>
+    <marker id="desbloquear-cuenta-flecha" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5f6e7d"/></marker>
+    <marker id="desbloquear-cuenta-flecha-acento" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6fa6"/></marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#ffffff"/>
+
+  <!-- Flechas (antes que los nodos) -->
+  <path d="M166 88 L192 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#desbloquear-cuenta-flecha)"/>
+  <path d="M368 88 L400 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#desbloquear-cuenta-flecha)"/>
+  <path d="M280 136 L280 208 Q280 216 288 216 L400 216" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#desbloquear-cuenta-flecha)"/>
+  <path d="M590 88 L614 88" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#desbloquear-cuenta-flecha-acento)"/>
+  <path d="M590 216 L614 216" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#desbloquear-cuenta-flecha-acento)"/>
+
+  <!-- Etiquetas de flechas y notas -->
+  <rect x="371.6" y="64" width="24.8" height="16" rx="2" fill="#ffffff"/>
+  <text x="384" y="76" fill="#5f6e7d" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SÍ</text>
+  <rect x="303.6" y="192" width="24.8" height="16" rx="2" fill="#ffffff"/>
+  <text x="316" y="204" fill="#5f6e7d" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">NO</text>
+  
+
+  <!-- Nodos -->
+  <rect x="16" y="52" width="150" height="72" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="91" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">No puede</text>
+  <text x="91" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">entrar</text>
+  <text x="91" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">búsquela en Usuarios</text>
+
+  <polygon points="280,40 368,88 280,136 192,88" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="280" y="85" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">¿Recuerda su</text>
+  <text x="280" y="102" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">contraseña?</text>
+
+  <rect x="400" y="52" width="190" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="495" y="84" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">⋮ › «Desbloquear»</text>
+  <text x="495" y="102" fill="#5f6e7d" font-size="12" text-anchor="middle">si dice Bloqueada</text>
+
+  <rect x="614" y="52" width="226" height="72" rx="20" fill="rgba(90,160,208,0.12)" stroke="#2f6fa6" stroke-width="1.4"/>
+  <text x="727" y="85" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Entra con</text>
+  <text x="727" y="102" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">su contraseña</text>
+
+  <rect x="400" y="180" width="190" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="495" y="213" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">⋮ › «Restablecer</text>
+  <text x="495" y="230" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">contraseña»</text>
+
+  <rect x="614" y="180" width="226" height="72" rx="20" fill="rgba(90,160,208,0.12)" stroke="#2f6fa6" stroke-width="1.4"/>
+  <text x="727" y="204" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Entréguele la temporal</text>
+  <text x="727" y="222" fill="#5f6e7d" font-size="12" text-anchor="middle">al entrar escoge</text>
+  <text x="727" y="238" fill="#5f6e7d" font-size="12" text-anchor="middle">una nueva</text>
+
+  <!-- Leyenda -->
+  <line x1="16" y1="290" x2="840" y2="290" stroke="rgba(44,70,96,0.12)" stroke-width="1"/>
+  <rect x="16" y="304" width="28" height="14" rx="7" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="52" y="315" fill="#5f6e7d" font-size="12">Inicio o fin</text>
+  <rect x="148.8" y="304" width="28" height="14" rx="2" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="184.8" y="315" fill="#5f6e7d" font-size="12">Lo que usted hace</text>
+  <polygon points="315.1,311 329.1,304 343.1,311 329.1,318" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="351.1" y="315" fill="#5f6e7d" font-size="12">Lo que decide usted</text>
+  <line x1="489.20000000000005" y1="311" x2="517.2" y2="311" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#desbloquear-cuenta-flecha-acento)"/>
+  <text x="525.2" y="315" fill="#5f6e7d" font-size="12">Camino esperado</text>
+</svg>
+<!-- /diagrama:svg -->
+</div>
+</body>
+</html>

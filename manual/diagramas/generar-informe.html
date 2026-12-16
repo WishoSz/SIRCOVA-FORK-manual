@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generar un informe · diagrama</title>
+  <!-- Fuente del diagrama de la guía guias/generar-informe.html. Colores de SIRCOVA (PLAN.md, sección 9).
+       Sin fuentes externas: IBM Plex Sans la pone la página del manual (aquí cae a la del sistema).
+       Para actualizar la guía: node _herramientas/insertar-diagramas.js -->
+  <style>
+    body { margin: 0; padding: 32px; background: #f5f8fb; font-family: "IBM Plex Sans", system-ui, sans-serif; }
+    .lienzo { max-width: 920px; margin: 0 auto; background: #fff; border: 1px solid #e0e7ef; border-radius: 12px; padding: 16px; }
+    svg { display: block; width: 100%; height: auto; }
+  </style>
+</head>
+<body>
+<div class="lienzo">
+<!-- diagrama:svg -->
+<svg viewBox="0 0 856 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="generar-informe-title generar-informe-desc" font-family="'IBM Plex Sans', system-ui, sans-serif">
+  <title id="generar-informe-title">Generar un informe</title>
+  <desc id="generar-informe-desc">Usted abre Informes, elige el tipo de informe y el periodo, desde un mes hasta otro. Después elige el nivel, las vacunas y, si quiere, una red o algunos municipios. Presiona Generar y el informe aparece debajo. Con Agrupar por puede ver las mismas dosis separadas de otra forma, por ejemplo por sexo, sin volver a generar. Los meses que no están cerrados no suman, salvo que marque Incluir aprobados sin cerrar.</desc>
+  <defs>
+    <marker id="generar-informe-flecha" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5f6e7d"/></marker>
+    <marker id="generar-informe-flecha-acento" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6fa6"/></marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#ffffff"/>
+
+  <!-- Flechas (antes que los nodos) -->
+  <path d="M146 88 L168 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#generar-informe-flecha)"/>
+  <path d="M338 88 L360 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#generar-informe-flecha)"/>
+  <path d="M530 88 L552 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#generar-informe-flecha)"/>
+  <path d="M682 88 L704 88" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#generar-informe-flecha-acento)"/>
+  <path d="M772 124 L772 192" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#generar-informe-flecha)"/>
+
+  <!-- Etiquetas de flechas y notas -->
+  
+  <text x="16" y="206" fill="#5f6e7d" font-size="12" font-style="italic" text-anchor="start">Los meses sin cerrar no suman, salvo que marque</text>
+  <text x="16" y="221" fill="#5f6e7d" font-size="12" font-style="italic" text-anchor="start">«Incluir aprobados sin cerrar»</text>
+
+  <!-- Nodos -->
+  <rect x="16" y="52" width="130" height="72" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="81" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Abra</text>
+  <text x="81" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Informes</text>
+  <text x="81" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">menú de la izquierda</text>
+
+  <rect x="168" y="52" width="170" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="253" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Elija el informe</text>
+  <text x="253" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">y el periodo</text>
+  <text x="253" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">Desde y Hasta</text>
+
+  <rect x="360" y="52" width="170" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="445" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Elija nivel,</text>
+  <text x="445" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">vacunas y lugar</text>
+  <text x="445" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">red o municipios</text>
+
+  <rect x="552" y="56" width="130" height="64" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="617" y="85" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Presione</text>
+  <text x="617" y="102" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">«Generar»</text>
+
+  <rect x="704" y="52" width="136" height="72" rx="20" fill="rgba(90,160,208,0.12)" stroke="#2f6fa6" stroke-width="1.4"/>
+  <text x="772" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Lea el</text>
+  <text x="772" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">informe</text>
+  <text x="772" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">debajo de los filtros</text>
+
+  <rect x="640" y="192" width="200" height="64" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="740" y="220" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">«Agrupar por»</text>
+  <text x="740" y="238" fill="#5f6e7d" font-size="12" text-anchor="middle">otra forma de separar</text>
+
+  <!-- Leyenda -->
+  <line x1="16" y1="290" x2="840" y2="290" stroke="rgba(44,70,96,0.12)" stroke-width="1"/>
+  <rect x="16" y="304" width="28" height="14" rx="7" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="52" y="315" fill="#5f6e7d" font-size="12">Inicio o fin</text>
+  <rect x="148.8" y="304" width="28" height="14" rx="2" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="184.8" y="315" fill="#5f6e7d" font-size="12">Lo que usted hace</text>
+  <line x1="311.1" y1="311" x2="339.1" y2="311" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#generar-informe-flecha-acento)"/>
+  <text x="347.1" y="315" fill="#5f6e7d" font-size="12">Camino esperado</text>
+</svg>
+<!-- /diagrama:svg -->
+</div>
+</body>
+</html>

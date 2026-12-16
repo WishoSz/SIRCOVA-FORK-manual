@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guardar el borrador y continuar después · Manual de SIRCOVA</title>
+<link rel="icon" href="../assets/img/sircova.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/manual.css">
+</head>
+<body data-raiz="../" data-tipo="tarea" data-id="guardar-borrador">
+<main>
+<!-- Capturas: node _herramientas/guiones/05-09-reporte-del-mes.mjs (desde manual/) -->
+<h2>El proceso de un vistazo</h2>
+<figure class="diagrama">
+  <div class="lienzo">
+<!-- diagrama:svg -->
+<svg viewBox="0 0 856 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="guardar-borrador-title guardar-borrador-desc" font-family="'IBM Plex Sans', system-ui, sans-serif">
+  <title id="guardar-borrador-title">Guardar el borrador y continuar después</title>
+  <desc id="guardar-borrador-desc">Al escribir cantidades, la barra de abajo dice Cambios sin guardar. Usted presiona Guardar borrador o las teclas Ctrl y S. Si todas las cantidades son números válidos, el sistema guarda y la barra dice Guardado a las y la hora. Si hay casillas en rojo, las corrige y vuelve a guardar. Otro día, entra a Registro de producción o a Mis reportes y sigue donde se quedó.</desc>
+  <defs>
+    <marker id="guardar-borrador-flecha" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5f6e7d"/></marker>
+    <marker id="guardar-borrador-flecha-acento" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6fa6"/></marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#ffffff"/>
+
+  <!-- Flechas (antes que los nodos) -->
+  <path d="M156 88 L180 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#guardar-borrador-flecha)"/>
+  <path d="M350 88 L374 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#guardar-borrador-flecha)"/>
+  <path d="M544 88 L568 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#guardar-borrador-flecha)"/>
+  <path d="M696 88 L720 88" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#guardar-borrador-flecha-acento)"/>
+  <path d="M632 136 L632 192" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#guardar-borrador-flecha)"/>
+  <path d="M552 224 L467 224 Q459 224 459 216 L459 124" fill="none" stroke="#5f6e7d" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#guardar-borrador-flecha)"/>
+  <path d="M236 348 L284 348" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#guardar-borrador-flecha-acento)"/>
+
+  <!-- Etiquetas de flechas y notas -->
+  <rect x="695.6" y="64" width="24.8" height="16" rx="2" fill="#ffffff"/>
+  <text x="708" y="76" fill="#2f6fa6" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SÍ</text>
+  <rect x="635.6" y="156" width="24.8" height="16" rx="2" fill="#ffffff"/>
+  <text x="648" y="168" fill="#5f6e7d" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">NO</text>
+  <text x="16" y="296" fill="#5f6e7d" font-size="12" font-style="italic" text-anchor="start">Para seguir otro día</text>
+
+  <!-- Nodos -->
+  <rect x="16" y="56" width="140" height="64" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="86" y="85" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Escriba</text>
+  <text x="86" y="102" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">cantidades</text>
+
+  <rect x="180" y="56" width="170" height="64" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="265" y="84" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">La barra dice</text>
+  <text x="265" y="102" fill="#5f6e7d" font-size="12" text-anchor="middle">«Cambios sin guardar»</text>
+
+  <rect x="374" y="52" width="170" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="459" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Presione «Guardar</text>
+  <text x="459" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">borrador»</text>
+  <text x="459" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">o las teclas Ctrl + S</text>
+
+  <polygon points="632,40 696,88 632,136 568,88" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="632" y="85" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">¿Cantidades</text>
+  <text x="632" y="102" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">válidas?</text>
+
+  <rect x="720" y="52" width="120" height="72" rx="20" fill="rgba(90,160,208,0.12)" stroke="#2f6fa6" stroke-width="1.4"/>
+  <text x="780" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Queda</text>
+  <text x="780" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">guardado</text>
+  <text x="780" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">la barra lo dice</text>
+
+  <rect x="552" y="192" width="160" height="64" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="632" y="221" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Corrija las</text>
+  <text x="632" y="238" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">casillas en rojo</text>
+
+  <rect x="16" y="312" width="220" height="72" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="126" y="336" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Otro día: Registro de</text>
+  <text x="126" y="353" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">producción</text>
+  <text x="126" y="371" fill="#5f6e7d" font-size="12" text-anchor="middle">o Mis reportes › Abrir</text>
+
+  <rect x="284" y="316" width="180" height="64" rx="20" fill="rgba(90,160,208,0.12)" stroke="#2f6fa6" stroke-width="1.4"/>
+  <text x="374" y="345" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Siga donde</text>
+  <text x="374" y="362" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">se quedó</text>
+
+  <!-- Leyenda -->
+  <line x1="16" y1="400" x2="840" y2="400" stroke="rgba(44,70,96,0.12)" stroke-width="1"/>
+  <rect x="16" y="414" width="28" height="14" rx="7" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="52" y="425" fill="#5f6e7d" font-size="12">Inicio o fin</text>
+  <rect x="148.8" y="414" width="28" height="14" rx="2" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="184.8" y="425" fill="#5f6e7d" font-size="12">Lo que usted hace</text>
+  <polygon points="315.1,421 329.1,414 343.1,421 329.1,428" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="351.1" y="425" fill="#5f6e7d" font-size="12">Lo que revisa el sistema</text>
+  <line x1="518.7" y1="421" x2="546.7" y2="421" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#guardar-borrador-flecha-acento)"/>
+  <text x="554.7" y="425" fill="#5f6e7d" font-size="12">Camino esperado</text>
+  <line x1="669.2" y1="421" x2="697.2" y2="421" stroke="#5f6e7d" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#guardar-borrador-flecha)"/>
+  <text x="705.2" y="425" fill="#5f6e7d" font-size="12">Volver a intentar</text>
+</svg>
+<!-- /diagrama:svg -->
+  </div>
+  <span class="deslizar">Deslice el diagrama hacia los lados para verlo completo.</span>
+  <figcaption>Guardar no envía el reporte: lo deja en Borrador para seguir otro día.</figcaption>
+</figure>
+
+<h2>Antes de empezar</h2>
+<ul class="requisitos">
+  <li>El reporte del mes abierto en <em>Borrador</em>, con algunas cantidades escritas (guía <a href="capturar-produccion.html">6</a>).</li>
+</ul>
+<div class="aviso importante">
+  <span class="t">Lo que no guarda, se pierde</span>
+  <p>Si cierra la ventana, se va la luz o la sesión se cierra por 30 minutos sin uso, las cantidades que no guardó se pierden. Guarde cada vez que termine una vacuna.</p>
+</div>
+
+<h2>Paso a paso</h2>
+<ol class="pasos">
+  <li>
+    <strong>Fíjese en la barra de abajo</strong>
+    <p>Apenas escribe una cantidad, la barra de abajo de la pantalla muestra la etiqueta amarilla <em>«Cambios sin guardar»</em>, y el botón de esa vacuna, arriba, muestra un punto amarillo.</p>
+    <figure class="captura" style="max-width:721px">
+      <img src="../capturas/registro/10-barra-sin-guardar.png" alt="Barra de abajo del reporte: el texto Guarde los cambios antes de enviar, la etiqueta amarilla Cambios sin guardar, el botón Guardar borrador y el botón Enviar a revisión, gris porque todavía no se puede usar">
+    </figure>
+  </li>
+  <li>
+    <strong>Presione <span class="ui">Guardar borrador</span></strong>
+    <p>El botón está en la barra de abajo. También puede guardar con el teclado: mantenga presionada la tecla <span class="ui">Ctrl</span> y presione <span class="ui">S</span>. Se guardan todas las vacunas que tienen cambios, de una vez.</p>
+  </li>
+  <li>
+    <strong>Compruebe que se guardó</strong>
+    <p>Arriba a la derecha aparece por unos segundos el aviso <em>«Borrador guardado.»</em> y en la barra la etiqueta cambia a <em>«Guardado a las»</em> y la hora:</p>
+    <figure class="captura" style="max-width:705px">
+      <img src="../capturas/registro/12-guardado.png" alt="Barra de abajo después de guardar: el texto Valide el reporte antes de enviar, la etiqueta Guardado a las 23:58, el botón Guardar borrador gris porque no hay cambios nuevos y el botón Enviar a revisión, también gris">
+    </figure>
+    <p>El botón <span class="ui">Guardar borrador</span> queda gris hasta que vuelva a cambiar algo. Si ya había validado el reporte, al guardar el sistema lo valida otra vez solo (guía <a href="enviar-reporte.html">9</a>).</p>
+  </li>
+  <li>
+    <strong>Si sale sin guardar, el sistema le avisa</strong>
+    <p>Si tiene cambios sin guardar y presiona otra opción del menú, aparece esta ventana:</p>
+    <figure class="captura" style="max-width:440px">
+      <img src="../capturas/registro/11-aviso-salir.png" alt="Ventana Hay cambios sin guardar con el texto Si sale ahora, se pierden los cambios de BCG. Para conservarlos, quédese y use «Guardar borrador». Botones Seguir editando y Salir sin guardar">
+    </figure>
+    <ul>
+      <li><span class="ui">Seguir editando</span>: se queda en el reporte. Después presione <span class="ui">Guardar borrador</span>.</li>
+      <li><span class="ui">Salir sin guardar</span>: sale y <strong>pierde</strong> los cambios de las vacunas que nombra el mensaje.</li>
+    </ul>
+    <p>Si cierra la pestaña o recarga la página con cambios sin guardar, el navegador muestra su propio aviso. Elija quedarse y guarde.</p>
+  </li>
+  <li>
+    <strong>Para seguir otro día, abra el mismo reporte</strong>
+    <p>Entre a <span class="ui">Registro de producción</span>. Si ese mes es el pendiente más antiguo, el reporte se abre solo; si no, elíjalo en la lista <span class="ui">Mes</span>. También puede abrirlo desde <span class="ui">Mis reportes</span> con el botón <span class="ui">Abrir</span> (guía <a href="mis-reportes.html">11</a>).</p>
+    <p>Todo lo guardado está donde lo dejó. La barra dice <em>«Último cambio:»</em> con la fecha y la hora del último guardado.</p>
+  </li>
+</ol>
+
+<h2>Si algo sale mal</h2>
+<div class="problemas">
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">Usted</span><p>El botón <span class="ui">Guardar borrador</span> está gris y no responde.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Si la barra dice <em>«Guardado a las…»</em>, no hay nada nuevo que guardar. Si dice <em>«Corrija las cantidades marcadas para guardar.»</em>, hay una casilla en rojo: corríjala (guía <a href="capturar-produccion.html">6</a>).</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>No se guardó BCG: El reporte cambió desde que lo abrió; recárguelo. (con el botón <span class="ui">Recargar reporte</span>)</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Otra persona de su establecimiento, o usted en otra pestaña, guardó cambios en el mismo reporte. Presione <span class="ui">Recargar reporte</span>: verá lo último guardado. Revise y vuelva a escribir lo que no se guardó.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>No se guardó BCG: El reporte ya no está en borrador y no se puede editar.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>El reporte ya se envió. Revise su estado en <span class="ui">Mis reportes</span> (guía <a href="mis-reportes.html">11</a>).</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>No se pudo conectar con el servidor. Revise su conexión e intente de nuevo. · El servidor tardó demasiado en responder. Intente de nuevo.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>No cierre la página: las cantidades siguen en la pantalla. Revise la conexión a internet y presione otra vez <span class="ui">Guardar borrador</span>.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Ocurrió un error inesperado. Intente de nuevo.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Espere un momento y guarde otra vez. Si se repite, anote la hora y avise a la DDRISS.</p></div>
+  </div>
+</div>
+</main>
+<script src="../assets/js/indice.js"></script>
+<script src="../assets/js/manual.js"></script>
+</body>
+</html>

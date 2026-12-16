@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cerrar el periodo · diagrama</title>
+  <!-- Fuente del diagrama de la guía guias/cerrar-periodo.html. Colores de SIRCOVA (PLAN.md, sección 9).
+       Sin fuentes externas: IBM Plex Sans la pone la página del manual (aquí cae a la del sistema).
+       Para actualizar la guía: node _herramientas/insertar-diagramas.js -->
+  <style>
+    body { margin: 0; padding: 32px; background: #f5f8fb; font-family: "IBM Plex Sans", system-ui, sans-serif; }
+    .lienzo { max-width: 920px; margin: 0 auto; background: #fff; border: 1px solid #e0e7ef; border-radius: 12px; padding: 16px; }
+    svg { display: block; width: 100%; height: auto; }
+  </style>
+</head>
+<body>
+<div class="lienzo">
+<!-- diagrama:svg -->
+<svg viewBox="0 0 856 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="cerrar-periodo-title cerrar-periodo-desc" font-family="'IBM Plex Sans', system-ui, sans-serif">
+  <title id="cerrar-periodo-title">Cerrar el periodo</title>
+  <desc id="cerrar-periodo-desc">Cuando vence la fecha límite, el sistema pasa el mes a En cierre. Usted abre la bandeja y elige el mes. Si faltan reportes por aprobar, termina de revisarlos con las guías 15 y 16. Cuando ya no falta ninguno, presiona Cerrar periodo y confirma. El mes queda Cerrado y solo se puede cambiar con una rectificación. Los reportes que nunca se enviaron no impiden cerrar.</desc>
+  <defs>
+    <marker id="cerrar-periodo-flecha" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5f6e7d"/></marker>
+    <marker id="cerrar-periodo-flecha-acento" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6fa6"/></marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#ffffff"/>
+
+  <!-- Flechas (antes que los nodos) -->
+  <path d="M176 88 L200 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#cerrar-periodo-flecha)"/>
+  <path d="M354 88 L378 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#cerrar-periodo-flecha)"/>
+  <path d="M530 88 L556 88" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#cerrar-periodo-flecha-acento)"/>
+  <path d="M700 88 L724 88" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#cerrar-periodo-flecha-acento)"/>
+  <path d="M454 136 L454 192" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#cerrar-periodo-flecha)"/>
+  <path d="M364 224 L285 224 Q277 224 277 216 L277 124" fill="none" stroke="#5f6e7d" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#cerrar-periodo-flecha)"/>
+
+  <!-- Etiquetas de flechas y notas -->
+  <rect x="530.6" y="64" width="24.8" height="16" rx="2" fill="#ffffff"/>
+  <text x="543" y="76" fill="#2f6fa6" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">NO</text>
+  <rect x="457.6" y="156" width="24.8" height="16" rx="2" fill="#ffffff"/>
+  <text x="470" y="168" fill="#5f6e7d" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SÍ</text>
+  <text x="700" y="168" fill="#5f6e7d" font-size="12" font-style="italic" text-anchor="middle">Los reportes sin enviar</text>
+  <text x="700" y="183" fill="#5f6e7d" font-size="12" font-style="italic" text-anchor="middle">no impiden cerrar</text>
+
+  <!-- Nodos -->
+  <rect x="16" y="48" width="160" height="80" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="96" y="68" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Vence la fecha</text>
+  <text x="96" y="85" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">límite</text>
+  <text x="96" y="103" fill="#5f6e7d" font-size="12" text-anchor="middle">el mes pasa</text>
+  <text x="96" y="119" fill="#5f6e7d" font-size="12" text-anchor="middle">a «En cierre»</text>
+
+  <rect x="200" y="52" width="154" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="277" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Abra la</text>
+  <text x="277" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">bandeja</text>
+  <text x="277" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">y elija el mes</text>
+
+  <polygon points="454,40 530,88 454,136 378,88" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="454" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">¿Faltan</text>
+  <text x="454" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">reportes por</text>
+  <text x="454" y="110" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">aprobar?</text>
+
+  <rect x="556" y="52" width="144" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="628" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Presione «Cerrar</text>
+  <text x="628" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">periodo»</text>
+  <text x="628" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">y confirme</text>
+
+  <rect x="724" y="52" width="116" height="72" rx="20" fill="rgba(90,160,208,0.12)" stroke="#2f6fa6" stroke-width="1.4"/>
+  <text x="782" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Mes cerrado</text>
+  <text x="782" y="94" fill="#5f6e7d" font-size="12" text-anchor="middle">solo admite</text>
+  <text x="782" y="110" fill="#5f6e7d" font-size="12" text-anchor="middle">rectificaciones</text>
+
+  <rect x="364" y="192" width="180" height="64" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="454" y="220" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Termine de revisar</text>
+  <text x="454" y="238" fill="#5f6e7d" font-size="12" text-anchor="middle">guías 15 y 16</text>
+
+  <!-- Leyenda -->
+  <line x1="16" y1="290" x2="840" y2="290" stroke="rgba(44,70,96,0.12)" stroke-width="1"/>
+  <rect x="16" y="304" width="28" height="14" rx="7" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="52" y="315" fill="#5f6e7d" font-size="12">Inicio o fin</text>
+  <rect x="148.8" y="304" width="28" height="14" rx="2" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="184.8" y="315" fill="#5f6e7d" font-size="12">Lo que usted hace</text>
+  <polygon points="315.1,311 329.1,304 343.1,311 329.1,318" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="351.1" y="315" fill="#5f6e7d" font-size="12">Lo que revisa el sistema</text>
+  <line x1="518.7" y1="311" x2="546.7" y2="311" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#cerrar-periodo-flecha-acento)"/>
+  <text x="554.7" y="315" fill="#5f6e7d" font-size="12">Camino esperado</text>
+  <line x1="669.2" y1="311" x2="697.2" y2="311" stroke="#5f6e7d" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#cerrar-periodo-flecha)"/>
+  <text x="705.2" y="315" fill="#5f6e7d" font-size="12">Volver a intentar</text>
+</svg>
+<!-- /diagrama:svg -->
+</div>
+</body>
+</html>

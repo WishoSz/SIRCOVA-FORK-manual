@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gestionar el territorio · Manual de SIRCOVA</title>
+<link rel="icon" href="../assets/img/sircova.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/manual.css">
+</head>
+<body data-raiz="../" data-tipo="tarea" data-id="territorio">
+<main>
+<!-- Capturas: node _herramientas/guiones/29-30-territorio.mjs (desde manual/), capturas 180 a 184 -->
+<h2>El proceso de un vistazo</h2>
+<figure class="diagrama">
+  <div class="lienzo">
+<!-- diagrama:svg -->
+<svg viewBox="0 0 856 370" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="territorio-title territorio-desc" font-family="'IBM Plex Sans', system-ui, sans-serif">
+  <title id="territorio-title">Gestionar el territorio</title>
+  <desc id="territorio-desc">Usted abre Administración, Territorio. Para agregar un municipio nuevo del catálogo del INE, presiona Registrar municipio, elige el departamento y escribe el código INE y el nombre. Para agregar un distrito de salud, presiona Registrar distrito, elige el municipio y escribe el nombre; el código se genera solo. Para cambiar el nombre o desactivar un municipio o un distrito, presiona los tres puntos de su fila. Nada se borra: se desactiva.</desc>
+  <defs>
+    <marker id="territorio-flecha" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5f6e7d"/></marker>
+    <marker id="territorio-flecha-acento" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6fa6"/></marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#ffffff"/>
+
+  <!-- Flechas (antes que los nodos) -->
+  <path d="M156 164 L184 164" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#territorio-flecha)"/>
+  <path d="M250 116 L250 84 Q250 76 258 76 L350 76" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#territorio-flecha)"/>
+  <path d="M316 164 L350 164" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#territorio-flecha)"/>
+  <path d="M250 212 L250 244 Q250 252 258 252 L350 252" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#territorio-flecha)"/>
+  <path d="M550 76 L576 76" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#territorio-flecha)"/>
+  <path d="M550 164 L576 164" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#territorio-flecha)"/>
+  <path d="M550 252 L576 252" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#territorio-flecha)"/>
+
+  <!-- Etiquetas de flechas y notas -->
+  
+  
+
+  <!-- Nodos -->
+  <rect x="16" y="128" width="140" height="72" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="86" y="152" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Abra</text>
+  <text x="86" y="169" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Territorio</text>
+  <text x="86" y="187" fill="#5f6e7d" font-size="12" text-anchor="middle">Administración</text>
+
+  <polygon points="250,116 316,164 250,212 184,164" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="250" y="161" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">¿Qué</text>
+  <text x="250" y="178" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">necesita?</text>
+
+  <rect x="350" y="40" width="200" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="450" y="64" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">«Registrar</text>
+  <text x="450" y="81" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">municipio»</text>
+  <text x="450" y="99" fill="#5f6e7d" font-size="12" text-anchor="middle">nuevo en el INE</text>
+
+  <rect x="350" y="128" width="200" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="450" y="152" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">«Registrar</text>
+  <text x="450" y="169" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">distrito»</text>
+  <text x="450" y="187" fill="#5f6e7d" font-size="12" text-anchor="middle">elija el municipio</text>
+
+  <rect x="350" y="216" width="200" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="450" y="248" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">⋮ › «Cambiar nombre»</text>
+  <text x="450" y="266" fill="#5f6e7d" font-size="12" text-anchor="middle">o «Desactivar»</text>
+
+  <rect x="576" y="40" width="264" height="72" rx="20" fill="rgba(90,160,208,0.12)" stroke="#2f6fa6" stroke-width="1.4"/>
+  <text x="708" y="72" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">«Guardar»</text>
+  <text x="708" y="90" fill="#5f6e7d" font-size="12" text-anchor="middle">el código INE ya no cambia</text>
+
+  <rect x="576" y="128" width="264" height="72" rx="20" fill="rgba(90,160,208,0.12)" stroke="#2f6fa6" stroke-width="1.4"/>
+  <text x="708" y="160" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">«Guardar»</text>
+  <text x="708" y="178" fill="#5f6e7d" font-size="12" text-anchor="middle">el código se genera solo</text>
+
+  <rect x="576" y="216" width="264" height="72" rx="20" fill="rgba(90,160,208,0.12)" stroke="#2f6fa6" stroke-width="1.4"/>
+  <text x="708" y="248" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Guarde o confirme</text>
+  <text x="708" y="266" fill="#5f6e7d" font-size="12" text-anchor="middle">nada se borra</text>
+
+  <!-- Leyenda -->
+  <line x1="16" y1="330" x2="840" y2="330" stroke="rgba(44,70,96,0.12)" stroke-width="1"/>
+  <rect x="16" y="344" width="28" height="14" rx="7" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="52" y="355" fill="#5f6e7d" font-size="12">Inicio o fin</text>
+  <rect x="148.8" y="344" width="28" height="14" rx="2" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="184.8" y="355" fill="#5f6e7d" font-size="12">Lo que usted hace</text>
+  <polygon points="315.1,351 329.1,344 343.1,351 329.1,358" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="351.1" y="355" fill="#5f6e7d" font-size="12">Lo que decide usted</text>
+</svg>
+<!-- /diagrama:svg -->
+  </div>
+  <span class="deslizar">Deslice el diagrama hacia los lados para verlo completo.</span>
+  <figcaption>En Territorio usted registra municipios y distritos de salud, les cambia el nombre o los desactiva. Nada se borra.</figcaption>
+</figure>
+
+<h2>Antes de empezar</h2>
+<ul class="requisitos">
+  <li>Entrar con la cuenta del <strong>Administrador</strong>. Otras cuentas de la DDRISS pueden abrir esta página para consultarla, pero no ven los botones para registrar ni cambiar.</li>
+  <li>Saber qué es cada cosa: el <strong>municipio</strong> es el del catálogo del INE, con su código de 4 dígitos; el <strong>distrito de salud</strong> agrupa a los establecimientos de un municipio.</li>
+  <li>Para registrar un municipio, tener a la mano su <strong>código INE</strong>. Casi nunca hace falta: los 30 municipios de San Marcos ya están registrados.</li>
+</ul>
+
+<h2>Paso a paso</h2>
+<ol class="pasos">
+  <li>
+    <strong>Abra Territorio</strong>
+    <p>En el menú de la izquierda, abra <span class="ui">Administración</span> y elija <span class="ui">Territorio</span>. Arriba está su DDRISS y, debajo, la lista de municipios:</p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/administracion/180-territorio.png" alt="Página Territorio: la tarjeta DDRISS San Marcos con el departamento sede San Marcos, y la tarjeta Municipios con el botón Registrar municipio y la tabla con las columnas Código INE, Municipio, Departamento, Distritos activos, Estado y Acciones. Las primeras filas son Coatepeque, con la marca Fuera del departamento, Ayutla y Catarina">
+        <span class="marca" style="left:93.8%;top:39.5%">1</span>
+        <span class="marca" style="left:80.3%;top:57.6%">2</span>
+        <span class="marca" style="left:34.5%;top:78.3%">3</span>
+        <span class="marca" style="left:72.2%;top:86.9%">4</span>
+        <span class="marca" style="left:91.3%;top:86.9%">5</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span>Su DDRISS y su departamento sede. No se cambian aquí.</span></li>
+      <li><span class="n">2</span><span><span class="ui">Registrar municipio</span>: para agregar un municipio (paso 2).</span></li>
+      <li><span class="n">3</span><span><em>Fuera del departamento</em>: un municipio de otro departamento donde hay un establecimiento externo, como Coatepeque.</span></li>
+      <li><span class="n">4</span><span><span class="ui">Distritos activos</span>: cuántos distritos de salud tiene el municipio.</span></li>
+      <li><span class="n">5</span><span>Los tres puntos: abren las acciones del municipio (paso 4).</span></li>
+    </ol>
+    <p>Al final de la lista está el municipio especial para las personas que vienen de fuera:</p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/administracion/181-municipios-especiales.png" alt="Últimas filas de la tabla de municipios: Tajumulco con su menú abierto, que tiene las opciones Cambiar nombre y Desactivar; Tejutla; y 9999 Migrantes / fuera de San Marcos, con la marca Procedencia especial y sin menú">
+        <span class="marca" style="left:97.9%;top:52.1%">1</span>
+        <span class="marca" style="left:43.9%;top:78.1%">2</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span>El menú de un municipio: <span class="ui">Cambiar nombre</span> y <span class="ui">Desactivar</span>.</span></li>
+      <li><span class="n">2</span><span><em>Procedencia especial</em>: el 9999, para quien no tiene municipio en el catálogo. No tiene menú porque no se puede cambiar.</span></li>
+    </ol>
+  </li>
+  <li>
+    <strong>Si hace falta, registre un municipio</strong>
+    <p>Presione <span class="ui">Registrar municipio</span>. Elija el <span class="ui">Departamento</span>, escriba el <span class="ui">Código INE</span> y el <span class="ui">Nombre</span>:</p>
+    <figure class="captura" style="max-width:408px">
+      <span class="anotada">
+        <img src="../capturas/administracion/182-registrar-municipio.png" alt="Diálogo Registrar municipio: El código INE y el departamento no se pueden cambiar después. Campos Departamento, con 09 · Quetzaltenango elegido; Código INE, con la ayuda Empieza con 09.; y Nombre. Botones Cancelar y Guardar">
+        <span class="marca" style="left:34.7%;top:27.2%">1</span>
+        <span class="marca" style="left:37%;top:58.9%">2</span>
+        <span class="marca" style="left:24.5%;top:66.9%">3</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span>El departamento del municipio. Si no es San Marcos, el municipio sale como <em>Fuera del departamento</em>.</span></li>
+      <li><span class="n">2</span><span>El código INE tiene 4 dígitos y empieza con el código del departamento.</span></li>
+      <li><span class="n">3</span><span>El nombre del municipio, como lo escribe el INE.</span></li>
+    </ol>
+    <p>Presione <span class="ui">Guardar</span>. El sistema dice, por ejemplo, <em>«Municipio 0920 registrado.»</em></p>
+    <div class="aviso importante"><span class="t">Importante</span><p>El código INE y el departamento <strong>no se pueden cambiar después</strong>. Revíselos antes de guardar.</p></div>
+  </li>
+  <li>
+    <strong>Registre un distrito de salud</strong>
+    <p>Baje hasta la tarjeta <span class="ui">Distritos de salud</span>:</p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/administracion/183-distritos.png" alt="Tarjeta Distritos de salud con el botón Registrar distrito, los filtros Todos los municipios y Todos los estados, y la tabla con las columnas Código, Nombre, Municipio, Establecimientos activos, Estado y Acciones. El menú de DS-1217 Distrito de Salud Ayutla está abierto: Renombrar, y Desactivar en gris con el texto Tiene establecimientos activos">
+        <span class="marca" style="left:81.9%;top:13.3%">1</span>
+        <span class="marca" style="left:43.8%;top:27.7%">2</span>
+        <span class="marca" style="left:66.7%;top:56.3%">3</span>
+        <span class="marca" style="left:97.9%;top:78.3%">4</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span><span class="ui">Registrar distrito</span>: para agregar un distrito.</span></li>
+      <li><span class="n">2</span><span>Los filtros: muestre solo los distritos de un municipio, o solo los activos o los inactivos.</span></li>
+      <li><span class="n">3</span><span><span class="ui">Establecimientos activos</span>: cuántos establecimientos tiene el distrito.</span></li>
+      <li><span class="n">4</span><span>El menú de un distrito: <span class="ui">Renombrar</span> y <span class="ui">Desactivar</span>. Si el distrito tiene establecimientos activos, <span class="ui">Desactivar</span> sale en gris.</span></li>
+    </ol>
+    <p>Presione <span class="ui">Registrar distrito</span>. Elija el <span class="ui">Municipio</span> y escriba el <span class="ui">Nombre</span>:</p>
+    <figure class="captura" style="max-width:408px">
+      <span class="anotada">
+        <img src="../capturas/administracion/184-registrar-distrito.png" alt="Diálogo Registrar distrito: El código se genera al guardar. Municipio Tacaná y Nombre Distrito de Salud Tacaná Norte. Botones Cancelar y Guardar">
+        <span class="marca" style="left:27.2%;top:31%">1</span>
+        <span class="marca" style="left:24.5%;top:53.9%">2</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span>El municipio del distrito. Solo salen los municipios activos.</span></li>
+      <li><span class="n">2</span><span>El nombre del distrito, de 3 a 120 letras.</span></li>
+    </ol>
+    <p>Presione <span class="ui">Guardar</span>. El sistema le da un código, como <em>DS‑1207‑02</em>, y dice <em>«Distrito DS‑1207‑02 registrado.»</em> El municipio y el código del distrito no se pueden cambiar después.</p>
+  </li>
+  <li>
+    <strong>Cambie el nombre o desactive un municipio o un distrito</strong>
+    <p>En la fila del municipio o del distrito, presione los tres puntos:</p>
+    <ul>
+      <li><span class="ui">Cambiar nombre</span> (municipio) o <span class="ui">Renombrar</span> (distrito): escriba el nombre nuevo y presione <span class="ui">Guardar</span>. Solo cambia el nombre; los códigos se quedan igual.</li>
+      <li><span class="ui">Desactivar</span>: el sistema le pide confirmar. A un municipio desactivado <em>«no se podrán registrarle distritos ni establecimientos»</em>; a un distrito desactivado <em>«no se podrán asignarle establecimientos»</em>. Lo que ya se reportó no cambia.</li>
+      <li><span class="ui">Reactivar</span>: sale en lugar de <span class="ui">Desactivar</span> cuando el municipio o el distrito está inactivo.</li>
+    </ul>
+    <div class="aviso nota"><span class="t">Nota</span><p>Un municipio o un distrito no se borra: se desactiva. Para desactivar un distrito, primero mueva o desactive sus establecimientos (guía <a href="establecimientos.html">30</a>).</p></div>
+  </li>
+</ol>
+
+<h2>Si algo sale mal</h2>
+<div class="problemas">
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>El código INE debe empezar con 09, el código del departamento.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Los dos primeros dígitos del código INE son los del departamento. Revise el departamento que eligió o el código que escribió.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Ya hay un municipio con el código INE 0920.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Ese municipio ya está registrado. Búsquelo en la lista; si dice <em>Inactivo</em>, reactívelo (paso 4).</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Ya hay un municipio con ese nombre en el departamento.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Revise la lista: puede que ya esté registrado con otro código. Si es otro municipio, escriba el nombre completo, como lo escribe el INE.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Ya hay un distrito con ese nombre en el municipio.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Use otro nombre, o elija <span class="ui">Todos los estados</span> en el filtro: el distrito puede estar inactivo y solo hay que reactivarlo.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>El municipio tiene 1 distrito activo; desactívelos o quítelo de la red primero.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Un municipio con distritos, establecimientos o una red activa no se puede desactivar. Desactive primero lo que dice el mensaje, o quite el municipio de su red en <span class="ui">Redes</span> (guía <a href="redes-municipios.html">25</a>).</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">Usted</span><p><span class="ui">Desactivar</span> sale en gris y dice <em>Tiene establecimientos activos</em>.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>El distrito todavía tiene establecimientos. Desactívelos primero en <span class="ui">Establecimientos</span> (guía <a href="establecimientos.html">30</a>).</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>El municipio Migrantes / fuera de San Marcos no se puede cambiar.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>El 9999 lo usa el sistema para las personas sin municipio en el catálogo. Déjelo como está.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>El nombre del distrito solo puede tener letras, números, espacios y los signos . - ( ).</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Quite las comas, comillas u otros signos. Lo mismo vale para el nombre del municipio.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">Usted</span><p>No veo el municipio al registrar un distrito.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Solo salen los municipios activos de su departamento. Si el municipio dice <em>Inactivo</em>, reactívelo primero (paso 4).</p></div>
+  </div>
+</div>
+</main>
+<script src="../assets/js/indice.js"></script>
+<script src="../assets/js/manual.js"></script>
+</body>
+</html>

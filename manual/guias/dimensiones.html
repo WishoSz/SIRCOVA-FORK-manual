@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gestionar las dimensiones · Manual de SIRCOVA</title>
+<link rel="icon" href="../assets/img/sircova.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/manual.css">
+</head>
+<body data-raiz="../" data-tipo="tarea" data-id="dimensiones">
+<main>
+<!-- Capturas: node _herramientas/guiones/32-dimensiones.mjs (desde manual/), capturas 200 a 203 -->
+<h2>El proceso de un vistazo</h2>
+<figure class="diagrama">
+  <div class="lienzo">
+<!-- diagrama:svg -->
+<svg viewBox="0 0 856 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dimensiones-title dimensiones-desc" font-family="'IBM Plex Sans', system-ui, sans-serif">
+  <title id="dimensiones-title">Gestionar las dimensiones</title>
+  <desc id="dimensiones-desc">Usted abre Administración, Dimensiones. Si la dimensión no existe, presiona Nueva dimensión, escribe su código y su nombre, y agrega sus valores. Si ya existe, presiona Editar en su fila para cambiar su nombre o agregar, ordenar, renombrar o desactivar valores. Las dimensiones son un catálogo nacional y se usan al armar los esquemas de captura.</desc>
+  <defs>
+    <marker id="dimensiones-flecha" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5f6e7d"/></marker>
+    <marker id="dimensiones-flecha-acento" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6fa6"/></marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#ffffff"/>
+
+  <!-- Flechas (antes que los nodos) -->
+  <path d="M156 88 L174 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#dimensiones-flecha)"/>
+  <path d="M306 88 L336 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#dimensiones-flecha)"/>
+  <path d="M240 136 L240 208 Q240 216 248 216 L336 216" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#dimensiones-flecha)"/>
+  <path d="M496 88 L518 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#dimensiones-flecha)"/>
+  <path d="M496 216 L518 216" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#dimensiones-flecha)"/>
+  <path d="M674 88 L696 88" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#dimensiones-flecha-acento)"/>
+  <path d="M674 216 L760 216 Q768 216 768 208 L768 124" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#dimensiones-flecha-acento)"/>
+
+  <!-- Etiquetas de flechas y notas -->
+  <rect x="308.6" y="64" width="24.8" height="16" rx="2" fill="#ffffff"/>
+  <text x="321" y="76" fill="#5f6e7d" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">NO</text>
+  <rect x="275.6" y="192" width="24.8" height="16" rx="2" fill="#ffffff"/>
+  <text x="288" y="204" fill="#5f6e7d" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SÍ</text>
+  
+
+  <!-- Nodos -->
+  <rect x="16" y="52" width="140" height="72" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="86" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Abra</text>
+  <text x="86" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Dimensiones</text>
+  <text x="86" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">Administración</text>
+
+  <polygon points="240,40 306,88 240,136 174,88" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="240" y="85" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">¿Ya</text>
+  <text x="240" y="102" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">existe?</text>
+
+  <rect x="336" y="52" width="160" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="416" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">«Nueva</text>
+  <text x="416" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">dimensión»</text>
+  <text x="416" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">arriba a la derecha</text>
+
+  <rect x="336" y="180" width="160" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="416" y="212" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">«Editar»</text>
+  <text x="416" y="230" fill="#5f6e7d" font-size="12" text-anchor="middle">en su fila</text>
+
+  <rect x="518" y="52" width="156" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="596" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Código, nombre</text>
+  <text x="596" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">y valores</text>
+  <text x="596" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">uno por fila</text>
+
+  <rect x="518" y="180" width="156" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="596" y="204" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Cambie el nombre</text>
+  <text x="596" y="221" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">o los valores</text>
+  <text x="596" y="239" fill="#5f6e7d" font-size="12" text-anchor="middle">los códigos son fijos</text>
+
+  <rect x="696" y="52" width="144" height="72" rx="20" fill="rgba(90,160,208,0.12)" stroke="#2f6fa6" stroke-width="1.4"/>
+  <text x="768" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Guarde</text>
+  <text x="768" y="94" fill="#5f6e7d" font-size="12" text-anchor="middle">úsela en un</text>
+  <text x="768" y="110" fill="#5f6e7d" font-size="12" text-anchor="middle">esquema</text>
+
+  <!-- Leyenda -->
+  <line x1="16" y1="290" x2="840" y2="290" stroke="rgba(44,70,96,0.12)" stroke-width="1"/>
+  <rect x="16" y="304" width="28" height="14" rx="7" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="52" y="315" fill="#5f6e7d" font-size="12">Inicio o fin</text>
+  <rect x="148.8" y="304" width="28" height="14" rx="2" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="184.8" y="315" fill="#5f6e7d" font-size="12">Lo que usted hace</text>
+  <polygon points="315.1,311 329.1,304 343.1,311 329.1,318" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="351.1" y="315" fill="#5f6e7d" font-size="12">Lo que decide usted</text>
+  <line x1="489.20000000000005" y1="311" x2="517.2" y2="311" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#dimensiones-flecha-acento)"/>
+  <text x="525.2" y="315" fill="#5f6e7d" font-size="12">Camino esperado</text>
+</svg>
+<!-- /diagrama:svg -->
+  </div>
+  <span class="deslizar">Deslice el diagrama hacia los lados para verlo completo.</span>
+  <figcaption>Una dimensión es una forma de desglosar la producción, como el sexo o el grupo de edad. Regístrela con sus valores, o edítela si ya existe.</figcaption>
+</figure>
+
+<h2>Antes de empezar</h2>
+<ul class="requisitos">
+  <li>Entrar con la cuenta del <strong>Administrador</strong> o del <strong>revisor de la DDRISS</strong>.</li>
+  <li>Saber que las dimensiones son un <strong>catálogo nacional</strong>: lo que usted cambie aquí aplica a todas las DDRISS.</li>
+  <li>Saber para qué sirven: al armar el esquema de captura de una vacuna (guía <a href="esquemas-captura.html">33</a>), usted elige con qué dimensiones se desglosa, por ejemplo por <em>Sexo</em> y <em>Grupo de edad</em>.</li>
+</ul>
+
+<h2>Paso a paso</h2>
+<ol class="pasos">
+  <li>
+    <strong>Abra Dimensiones</strong>
+    <p>En el menú de la izquierda, abra <span class="ui">Administración</span> y elija <span class="ui">Dimensiones</span>:</p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/administracion/200-dimensiones.png" alt="Página Dimensiones: la tarjeta Dimensiones de desagregación, Formas de desagregar la producción que pueden usar los esquemas de captura. Los códigos no se borran ni se renombran; se desactivan. Botón Nueva dimensión y filtro Todas. Tabla con las columnas Código, Nombre, Tipo, Valores, Estado y Acciones: Estado de embarazo, Estrategia, Grupo de edad (Rango de edad, con muchos grupos), Grupo destino, Presentación, Pueblo de pertenencia (Inactiva) y Sexo. Varias dicen Activa y En uso, con el botón Desactivar en gris">
+        <span class="marca" style="left:81.6%;top:25.9%">1</span>
+        <span class="marca" style="left:33%;top:40.8%">2</span>
+        <span class="marca" style="left:73.5%;top:95.7%">3</span>
+        <span class="marca" style="left:88.4%;top:40.8%">4</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span><span class="ui">Nueva dimensión</span>: para agregar una (paso 2).</span></li>
+      <li><span class="n">2</span><span><span class="ui">Tipo</span>: <em>Categórica</em> (una lista de opciones) o <em>Rango de edad</em>.</span></li>
+      <li><span class="n">3</span><span><em>En uso</em>: la usa un esquema vigente o en borrador.</span></li>
+      <li><span class="n">4</span><span><span class="ui">Editar</span> y <span class="ui">Desactivar</span>. Desactivar sale en gris si la dimensión está <em>En uso</em>.</span></li>
+    </ol>
+  </li>
+  <li>
+    <strong>Registre una dimensión nueva</strong>
+    <p>Presione <span class="ui">Nueva dimensión</span>. Escriba el código y el nombre, y debajo, sus valores:</p>
+    <figure class="captura" style="max-width:752px">
+      <span class="anotada">
+        <img src="../capturas/administracion/201-nueva-dimension.png" alt="Formulario Registrar dimensión. Tarjeta Datos de la dimensión: Catálogo nacional: la dimensión queda para todas las DDRISS. Las dimensiones nuevas son categóricas. Código zona_residencia, con la ayuda Minúsculas, números y guion bajo; empieza con una letra. El código no se puede cambiar después. Nombre Zona de residencia y Descripción vacía. Tarjeta Valores con dos filas: URBANA, Urbana; y RURAL, Rural; cada una con un bote de basura. Botones Agregar valor, Registrar dimensión y Cancelar">
+        <span class="marca" style="left:14.8%;top:26.7%">1</span>
+        <span class="marca" style="left:62.6%;top:26.7%">2</span>
+        <span class="marca" style="left:32.2%;top:71.3%">3</span>
+        <span class="marca" style="left:85.2%;top:71.3%">4</span>
+        <span class="marca" style="left:23.9%;top:87.2%">5</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span><span class="ui">Código</span>: en minúsculas, sin tildes ni espacios, como <em>zona_residencia</em>. No se puede cambiar después.</span></li>
+      <li><span class="n">2</span><span><span class="ui">Nombre</span>: como se verá en el esquema.</span></li>
+      <li><span class="n">3</span><span>El código de cada valor, en mayúsculas, como <em>URBANA</em>.</span></li>
+      <li><span class="n">4</span><span>La etiqueta del valor: lo que lee el personal en el reporte.</span></li>
+      <li><span class="n">5</span><span><span class="ui">Agregar valor</span>: agrega otra fila. El bote de basura quita una.</span></li>
+    </ol>
+    <p>Presione <span class="ui">Registrar dimensión</span>. El sistema dice <em>«Dimensión Zona de residencia registrada.»</em></p>
+    <div class="aviso nota"><span class="t">Nota</span><p>Las dimensiones nuevas siempre son categóricas. Los grupos de edad no se crean aquí: salen de la clasificación de población.</p></div>
+  </li>
+  <li>
+    <strong>Edite una dimensión o sus valores</strong>
+    <p>En la fila de la dimensión, presione <span class="ui">Editar</span>. Arriba puede cambiar el nombre y la descripción, y presionar <span class="ui">Guardar cambios</span>. Abajo están sus valores:</p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/administracion/202-valores-dimension.png" alt="Tarjeta Valores de la dimensión Pueblo de pertenencia: Cada cambio se guarda al confirmarlo. Los valores no se borran ni se renombran; se desactivan. Botón Agregar valor. Tabla con las columnas Orden, Código, Etiqueta, Estado y Acciones: MAYA Maya, GARIFUNA Garífuna, XINKA Xinka, LADINO Ladino / mestizo y NO_INDICA No indica, todos Activo. Cada fila tiene flechas para subir y bajar y los botones Editar etiqueta y Desactivar">
+        <span class="marca" style="left:81.5%;top:12.3%">1</span>
+        <span class="marca" style="left:68.2%;top:74.3%">2</span>
+        <span class="marca" style="left:87.6%;top:29%">3</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span><span class="ui">Agregar valor</span>: el nuevo va al final.</span></li>
+      <li><span class="n">2</span><span>Las flechas suben o bajan el valor. El orden es el que ve el personal.</span></li>
+      <li><span class="n">3</span><span>En cada fila: <span class="ui">Editar etiqueta</span> y <span class="ui">Desactivar</span>.</span></li>
+    </ol>
+    <p>Al presionar <span class="ui">Agregar valor</span>, escriba su código y su etiqueta:</p>
+    <figure class="captura" style="max-width:408px">
+      <span class="anotada">
+        <img src="../capturas/administracion/203-agregar-valor.png" alt="Diálogo Agregar valor: El valor va al final de la dimensión. El código no se puede cambiar después. Código OTRO, con la ayuda Mayúsculas, números y guion bajo; Etiqueta Otro. Botones Cancelar y Agregar valor">
+        <span class="marca" style="left:26.3%;top:33.1%">1</span>
+        <span class="marca" style="left:28.9%;top:60.1%">2</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span>El código, en mayúsculas.</span></li>
+      <li><span class="n">2</span><span>La etiqueta que verá el personal.</span></li>
+    </ol>
+    <p>Presione <span class="ui">Agregar valor</span>. El sistema dice, por ejemplo, <em>«Valor OTRO agregado.»</em> En la dimensión <em>Grupo de edad</em>, en lugar de escribir el código usted elige el grupo de población y escribe sus edades en meses.</p>
+    <div class="aviso nota"><span class="t">Nota</span><p>Los cambios de los valores se guardan en cuanto usted los confirma. Un valor no se borra ni se renombra: se desactiva, y lo que ya se capturó con él se conserva.</p></div>
+  </li>
+  <li>
+    <strong>Desactive una dimensión que ya no se usa</strong>
+    <p>En su fila, presione <span class="ui">Desactivar</span> y confirme. Los esquemas nuevos ya no podrán usarla; lo que ya se capturó con ella se conserva. Para volver a usarla, presione <span class="ui">Reactivar</span>.</p>
+  </li>
+</ol>
+
+<h2>Si algo sale mal</h2>
+<div class="problemas">
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">Usted</span><p><span class="ui">Desactivar</span> sale en gris.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>La dimensión está <em>En uso</em>: la usa un esquema vigente o en borrador. Primero quítela de esos esquemas y publique la versión nueva (guía <a href="esquemas-captura.html">33</a>). Lo mismo pasa con un valor en uso.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Ya existe una dimensión con el código zona_residencia.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Ya está registrada. Búsquela en la lista con el filtro <span class="ui">Todas</span>; si está inactiva, reactívela.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>El código debe empezar con una letra minúscula y usar solo minúsculas, números y guion bajo (hasta 30).</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Quite las mayúsculas, tildes y espacios del código. Use guion bajo para separar palabras.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Indique al menos un valor.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Una dimensión necesita valores. Presione <span class="ui">Agregar valor</span> y llene su código y su etiqueta.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>El valor URBANA está repetido.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Cada valor lleva un código distinto. Cambie o quite la fila repetida. Si el sistema dice que la dimensión ya tiene ese valor, búsquelo en la lista: puede estar inactivo.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>La dimensión debe conservar al menos un valor activo.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>No desactive el último valor. Si la dimensión ya no se usa, desactive la dimensión completa (paso 4).</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">Usted</span><p><span class="ui">Agregar valor</span> sale en gris en <em>Grupo de edad</em>.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Todos los grupos de la clasificación de población ya están en la dimensión. No hay más grupos para agregar.</p></div>
+  </div>
+</div>
+</main>
+<script src="../assets/js/indice.js"></script>
+<script src="../assets/js/manual.js"></script>
+</body>
+</html>

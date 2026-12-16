@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registrar al personal y crear su cuenta · diagrama</title>
+  <!-- Fuente del diagrama de la guía guias/registrar-personal.html. Colores de SIRCOVA (PLAN.md, sección 9).
+       Sin fuentes externas: IBM Plex Sans la pone la página del manual (aquí cae a la del sistema).
+       Para actualizar la guía: node _herramientas/insertar-diagramas.js -->
+  <style>
+    body { margin: 0; padding: 32px; background: #f5f8fb; font-family: "IBM Plex Sans", system-ui, sans-serif; }
+    .lienzo { max-width: 920px; margin: 0 auto; background: #fff; border: 1px solid #e0e7ef; border-radius: 12px; padding: 16px; }
+    svg { display: block; width: 100%; height: auto; }
+  </style>
+</head>
+<body>
+<div class="lienzo">
+<!-- diagrama:svg -->
+<svg viewBox="0 0 856 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="registrar-personal-title registrar-personal-desc" font-family="'IBM Plex Sans', system-ui, sans-serif">
+  <title id="registrar-personal-title">Registrar al personal y crear su cuenta</title>
+  <desc id="registrar-personal-desc">Usted abre Administración, Usuarios, y presiona Registrar personal. Llena los datos del empleado: nombres, apellidos, CUI, correo y establecimiento. Si la persona va a usar el sistema, marca Crear cuenta de acceso, escribe el nombre de usuario y elige el rol. Al presionar Registrar, el sistema muestra una sola vez la contraseña temporal: usted la anota y se la entrega a la persona. Si no necesita cuenta, el empleado queda registrado sin ella.</desc>
+  <defs>
+    <marker id="registrar-personal-flecha" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5f6e7d"/></marker>
+    <marker id="registrar-personal-flecha-acento" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6fa6"/></marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#ffffff"/>
+
+  <!-- Flechas (antes que los nodos) -->
+  <path d="M140 88 L160 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#registrar-personal-flecha)"/>
+  <path d="M310 88 L330 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#registrar-personal-flecha)"/>
+  <path d="M490 88 L516 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#registrar-personal-flecha)"/>
+  <path d="M664 88 L690 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#registrar-personal-flecha)"/>
+  <path d="M590 136 L590 180" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#registrar-personal-flecha-acento)"/>
+  <path d="M675 216 L694 216" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#registrar-personal-flecha-acento)"/>
+
+  <!-- Etiquetas de flechas y notas -->
+  <rect x="664.6" y="64" width="24.8" height="16" rx="2" fill="#ffffff"/>
+  <text x="677" y="76" fill="#5f6e7d" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">NO</text>
+  <rect x="595.6" y="148" width="24.8" height="16" rx="2" fill="#ffffff"/>
+  <text x="608" y="160" fill="#5f6e7d" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SÍ</text>
+  
+
+  <!-- Nodos -->
+  <rect x="16" y="52" width="124" height="72" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="78" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Abra</text>
+  <text x="78" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Usuarios</text>
+  <text x="78" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">Administración</text>
+
+  <rect x="160" y="52" width="150" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="235" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">«Registrar</text>
+  <text x="235" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">personal»</text>
+  <text x="235" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">arriba a la derecha</text>
+
+  <rect x="330" y="52" width="160" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="410" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Datos del</text>
+  <text x="410" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">empleado</text>
+  <text x="410" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">nombre, CUI, correo</text>
+
+  <polygon points="590,40 664,88 590,136 516,88" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="590" y="85" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">¿Usará el</text>
+  <text x="590" y="102" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">sistema?</text>
+
+  <rect x="690" y="56" width="150" height="64" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="765" y="84" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Se registra</text>
+  <text x="765" y="102" fill="#5f6e7d" font-size="12" text-anchor="middle">sin cuenta</text>
+
+  <rect x="505" y="180" width="170" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="590" y="204" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Crear cuenta</text>
+  <text x="590" y="222" fill="#5f6e7d" font-size="12" text-anchor="middle">usuario, rol y</text>
+  <text x="590" y="238" fill="#5f6e7d" font-size="12" text-anchor="middle">«Registrar»</text>
+
+  <rect x="694" y="180" width="146" height="72" rx="20" fill="rgba(90,160,208,0.12)" stroke="#2f6fa6" stroke-width="1.4"/>
+  <text x="767" y="204" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Anote la</text>
+  <text x="767" y="221" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">contraseña</text>
+  <text x="767" y="239" fill="#5f6e7d" font-size="12" text-anchor="middle">y entréguela</text>
+
+  <!-- Leyenda -->
+  <line x1="16" y1="290" x2="840" y2="290" stroke="rgba(44,70,96,0.12)" stroke-width="1"/>
+  <rect x="16" y="304" width="28" height="14" rx="7" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="52" y="315" fill="#5f6e7d" font-size="12">Inicio o fin</text>
+  <rect x="148.8" y="304" width="28" height="14" rx="2" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="184.8" y="315" fill="#5f6e7d" font-size="12">Lo que usted hace</text>
+  <polygon points="315.1,311 329.1,304 343.1,311 329.1,318" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="351.1" y="315" fill="#5f6e7d" font-size="12">Lo que decide usted</text>
+  <line x1="489.20000000000005" y1="311" x2="517.2" y2="311" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#registrar-personal-flecha-acento)"/>
+  <text x="525.2" y="315" fill="#5f6e7d" font-size="12">Camino esperado</text>
+</svg>
+<!-- /diagrama:svg -->
+</div>
+</body>
+</html>

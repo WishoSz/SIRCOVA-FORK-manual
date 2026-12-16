@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revisar un reporte y solicitar corrección · Manual de SIRCOVA</title>
+<link rel="icon" href="../assets/img/sircova.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/manual.css">
+</head>
+<body data-raiz="../" data-tipo="tarea" data-id="revisar-reporte">
+<main>
+<!-- Capturas: node _herramientas/guiones/14-18-revisor.mjs (desde manual/), fase «devolver» -->
+<h2>El proceso de un vistazo</h2>
+<figure class="diagrama">
+  <div class="lienzo">
+<!-- diagrama:svg -->
+<svg viewBox="0 0 856 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="revisar-reporte-title revisar-reporte-desc" font-family="'IBM Plex Sans', system-ui, sans-serif">
+  <title id="revisar-reporte-title">Revisar un reporte y solicitar corrección</title>
+  <desc id="revisar-reporte-desc">Con el reporte a su cargo, usted presiona Revisar en la bandeja. Compara los datos de cada vacuna con el registro del centro y lee la validación automática. Si todo está bien, lo aprueba (guía 16). Si algo está mal, escribe la observación general y la de cada vacuna con problemas, presiona Solicitar corrección y luego Devolver al establecimiento. El reporte queda en Corrección solicitada y el establecimiento lo corrige.</desc>
+  <defs>
+    <marker id="revisar-reporte-flecha" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5f6e7d"/></marker>
+    <marker id="revisar-reporte-flecha-acento" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6fa6"/></marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#ffffff"/>
+
+  <!-- Flechas (antes que los nodos) -->
+  <path d="M166 88 L190 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#revisar-reporte-flecha)"/>
+  <path d="M352 88 L376 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#revisar-reporte-flecha)"/>
+  <path d="M526 88 L552 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#revisar-reporte-flecha)"/>
+  <path d="M680 88 L704 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#revisar-reporte-flecha)"/>
+  <path d="M616 136 L616 192" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#revisar-reporte-flecha)"/>
+  <path d="M526 224 L502 224" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#revisar-reporte-flecha)"/>
+  <path d="M322 224 L298 224" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#revisar-reporte-flecha-acento)"/>
+
+  <!-- Etiquetas de flechas y notas -->
+  <rect x="679.6" y="64" width="24.8" height="16" rx="2" fill="#ffffff"/>
+  <text x="692" y="76" fill="#5f6e7d" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">NO</text>
+  <rect x="619.6" y="156" width="24.8" height="16" rx="2" fill="#ffffff"/>
+  <text x="632" y="168" fill="#5f6e7d" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SÍ</text>
+  
+
+  <!-- Nodos -->
+  <rect x="16" y="52" width="150" height="72" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="91" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Presione</text>
+  <text x="91" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">«Revisar»</text>
+  <text x="91" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">en la bandeja</text>
+
+  <rect x="190" y="52" width="162" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="271" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Compare los</text>
+  <text x="271" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">datos</text>
+  <text x="271" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">vacuna por vacuna</text>
+
+  <rect x="376" y="52" width="150" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="451" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Lea la</text>
+  <text x="451" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">validación</text>
+  <text x="451" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">panel de la derecha</text>
+
+  <polygon points="616,40 680,88 616,136 552,88" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="616" y="85" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">¿Algo está</text>
+  <text x="616" y="102" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">mal?</text>
+
+  <rect x="704" y="56" width="136" height="64" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="772" y="84" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Apruébelo</text>
+  <text x="772" y="102" fill="#5f6e7d" font-size="12" text-anchor="middle">guía 16</text>
+
+  <rect x="526" y="188" width="180" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="616" y="212" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Escriba las</text>
+  <text x="616" y="229" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">observaciones</text>
+  <text x="616" y="247" fill="#5f6e7d" font-size="12" text-anchor="middle">general y por vacuna</text>
+
+  <rect x="322" y="188" width="180" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="412" y="212" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">«Solicitar</text>
+  <text x="412" y="229" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">corrección»</text>
+  <text x="412" y="247" fill="#5f6e7d" font-size="12" text-anchor="middle">y «Devolver…»</text>
+
+  <rect x="118" y="188" width="180" height="72" rx="20" fill="rgba(90,160,208,0.12)" stroke="#2f6fa6" stroke-width="1.4"/>
+  <text x="208" y="212" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Corrección</text>
+  <text x="208" y="229" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">solicitada</text>
+  <text x="208" y="247" fill="#5f6e7d" font-size="12" text-anchor="middle">el centro lo corrige</text>
+
+  <!-- Leyenda -->
+  <line x1="16" y1="290" x2="840" y2="290" stroke="rgba(44,70,96,0.12)" stroke-width="1"/>
+  <rect x="16" y="304" width="28" height="14" rx="7" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="52" y="315" fill="#5f6e7d" font-size="12">Inicio o fin</text>
+  <rect x="148.8" y="304" width="28" height="14" rx="2" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="184.8" y="315" fill="#5f6e7d" font-size="12">Lo que usted hace</text>
+  <polygon points="315.1,311 329.1,304 343.1,311 329.1,318" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="351.1" y="315" fill="#5f6e7d" font-size="12">Lo que decide usted</text>
+  <line x1="489.20000000000005" y1="311" x2="517.2" y2="311" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#revisar-reporte-flecha-acento)"/>
+  <text x="525.2" y="315" fill="#5f6e7d" font-size="12">Camino esperado</text>
+</svg>
+<!-- /diagrama:svg -->
+  </div>
+  <span class="deslizar">Deslice el diagrama hacia los lados para verlo completo.</span>
+  <figcaption>Usted compara el reporte con los datos del centro. Si algo está mal, escribe qué corregir y lo devuelve al establecimiento.</figcaption>
+</figure>
+
+<h2>Antes de empezar</h2>
+<ul class="requisitos">
+  <li>El reporte <strong>a su cargo</strong>: en la bandeja dice <em>En revisión</em> y su nombre en <span class="ui">Revisor</span> (guía <a href="bandeja-revision.html">14</a>).</li>
+  <li>Los <strong>datos del centro</strong> con que va a comparar, por ejemplo su registro diario de vacunación.</li>
+</ul>
+
+<h2>Paso a paso</h2>
+<ol class="pasos">
+  <li>
+    <strong>Abra el reporte</strong>
+    <p>En la bandeja, en la fila del reporte, presione <span class="ui">Revisar</span>. Se abre esta pantalla:</p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/revision/64-revisar.png" alt="Pantalla Revisar reporte del Centro de Salud Comitancillo, reporte de diciembre de 2026. Arriba a la derecha, En revisión y Revisor: María José Ramírez Orozco (usted). Debajo del título, el cuadro Observación general vacío con el contador 0/1000. Luego los botones de las vacunas, con BCG elegida, y el cuadro Observación sobre BCG vacío. Abajo, la tarjeta A de BCG con la cantidad 22, gris porque no se puede cambiar. A la derecha, el panel Validación automática con Sin errores y una advertencia de Hexavalente. En la barra de abajo, Cada acción queda en la bitácora de revisión y los botones Solicitar corrección y Aprobar">
+        <span class="marca" style="left:70.5%;top:18.8%">1</span>
+        <span class="marca" style="left:70.2%;top:28.3%">2</span>
+        <span class="marca" style="left:66.9%;top:38%">3</span>
+        <span class="marca" style="left:70.2%;top:57.7%">4</span>
+        <span class="marca" style="left:88.4%;top:22.7%">5</span>
+        <span class="marca" style="left:85%;top:91.6%">6</span>
+        <span class="marca" style="left:95%;top:91.6%">7</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span>El estado y el revisor: usted.</span></li>
+      <li><span class="n">2</span><span><span class="ui">Observación general</span>: lo que quiere decir del reporte completo.</span></li>
+      <li><span class="n">3</span><span>Los botones de las vacunas. Cada uno muestra los datos de una vacuna.</span></li>
+      <li><span class="n">4</span><span>La observación de la vacuna elegida.</span></li>
+      <li><span class="n">5</span><span><span class="ui">Validación automática</span>: lo que encontró el sistema cuando se envió el reporte.</span></li>
+      <li><span class="n">6</span><span><span class="ui">Solicitar corrección</span>: devuelve el reporte al establecimiento.</span></li>
+      <li><span class="n">7</span><span><span class="ui">Aprobar</span>: lo da por bueno (guía <a href="aprobar-reporte.html">16</a>).</span></li>
+    </ol>
+    <p>Debajo de las observaciones están las tarjetas de la vacuna elegida, como las llenó el establecimiento. Las cantidades se ven grises porque usted no puede cambiarlas.</p>
+  </li>
+  <li>
+    <strong>Revise cada vacuna</strong>
+    <p>Presione el botón de una vacuna y compare sus cantidades con los datos del centro. Haga lo mismo con cada vacuna del reporte.</p>
+    <p>Lea también el panel <span class="ui">Validación automática</span>, a la derecha. Muestra lo que encontró el sistema cuando el establecimiento envió el reporte. Una <em>advertencia</em> no es un error: dice que algo es poco común, por ejemplo una cantidad muy distinta a la de los meses anteriores. Revise si tiene explicación.</p>
+    <div class="aviso nota">
+      <span class="t">El título del panel queda tapado al bajar</span>
+      <p>Si baja en la página, el panel de la derecha baja con usted, pero la barra de arriba tapa su título. Para leerlo completo, suba hasta el inicio de la página.</p>
+    </div>
+    <div class="aviso consejo">
+      <span class="t">Si todo está bien</span>
+      <p>No escriba ninguna observación y apruebe el reporte (guía <a href="aprobar-reporte.html">16</a>).</p>
+    </div>
+  </li>
+  <li>
+    <strong>Escriba las observaciones</strong>
+    <p>Si algo está mal, explique qué hay que corregir:</p>
+    <ul>
+      <li>En <span class="ui">Observación general</span>, lo que quiere decir del reporte completo.</li>
+      <li>Para una vacuna con un problema, presione su botón y escriba en <span class="ui">Observación sobre</span> (con el nombre de la vacuna) qué cantidad está mal y cuál debería ser.</li>
+    </ul>
+    <figure class="captura" style="max-width:812px">
+      <span class="anotada">
+        <img src="../capturas/revision/65-observaciones.png" alt="Observación general: Revise la observación de Neumococo pediátrico. Lo demás coincide con el registro diario. Contador 88/1000. Neumococo pediátrico está elegida y su botón tiene un icono de mensaje que casi no se ve. Observación sobre Neumococo pediátrico: En la 2.ª dosis de menores de 1 año anotaron 19, pero el registro diario del centro dice 21. Corrija esa cantidad. Contador 114/1000">
+        <span class="marca" style="left:94.8%;top:16.6%">1</span>
+        <span class="marca" style="left:88.9%;top:38.4%">2</span>
+        <span class="marca" style="left:94.8%;top:82.9%">3</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span>La observación general.</span></li>
+      <li><span class="n">2</span><span>La vacuna en la que escribió: su botón tiene un icono de mensaje.</span></li>
+      <li><span class="n">3</span><span>La observación de esa vacuna.</span></li>
+    </ol>
+    <p>El icono le ayuda a ver en qué vacunas escribió, pero es pequeño y café oscuro: en la vacuna elegida casi no se ve. Cada observación admite hasta 1000 letras; el contador de abajo dice cuántas lleva.</p>
+    <div class="aviso consejo">
+      <span class="t">Para que lo corrijan a la primera</span>
+      <p>Diga dónde está el problema (vacuna, dosis y edad), qué cantidad anotaron y cuál dicen los datos del centro, como en el ejemplo.</p>
+    </div>
+  </li>
+  <li>
+    <strong>Presione <span class="ui">Solicitar corrección</span></strong>
+    <p>Está abajo a la derecha. Cuando hay algo escrito, la barra de abajo se lo recuerda y el botón <span class="ui">Aprobar</span> se pone gris:</p>
+    <figure class="captura" style="max-width:842px">
+      <span class="anotada">
+        <img src="../capturas/revision/66-barra-revision.png" alt="Parte derecha de la barra de abajo: Con observaciones, el reporte va a corrección: use «Solicitar corrección». Botón Solicitar corrección y botón Aprobar en gris">
+        <span class="marca" style="left:5.9%;top:50%">1</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span>El recordatorio. A la derecha, <span class="ui">Solicitar corrección</span> y <span class="ui">Aprobar</span> en gris.</span></li>
+    </ol>
+    <p>El sistema le muestra las observaciones que va a enviar:</p>
+    <figure class="captura" style="max-width:416px">
+      <span class="anotada">
+        <img src="../capturas/revision/67-devolver.png" alt="Ventana ¿Devolver el reporte al establecimiento? Pasará a «Corrección solicitada» con estas observaciones, y el establecimiento podrá corregirlo. Dos cuadros: General, con la observación general, y Neumococo pediátrico, con su observación. Botones Cancelar y Devolver al establecimiento">
+        <span class="marca" style="left:88.9%;top:52.5%">1</span>
+        <span class="marca" style="left:68.3%;top:79.8%">2</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span>Las observaciones que se envían.</span></li>
+      <li><span class="n">2</span><span><span class="ui">Devolver al establecimiento</span>: confirma.</span></li>
+    </ol>
+    <p>Léalas. Para cambiar algo, presione <span class="ui">Cancelar</span>: lo escrito se conserva. Si está bien, presione <span class="ui">Devolver al establecimiento</span>. Mientras se envía, el botón dice <em>«Devolviendo…»</em>.</p>
+  </li>
+  <li>
+    <strong>El reporte queda devuelto</strong>
+    <p>Arriba a la derecha aparece <em>«Reporte devuelto al establecimiento.»</em> y el sistema lo regresa a la bandeja:</p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/revision/68-devuelto.png" alt="Bandeja de revisión de diciembre de 2026 con el mensaje Reporte devuelto al establecimiento. Los grupos dicen Por atender 3, Enviado 3 y Corrección solicitada 1. La tabla ya no muestra Comitancillo: quedan San Marcos, San Pedro Sacatepéquez y San Miguel Ixtahuacán">
+        <span class="marca" style="left:71.6%;top:9.3%">1</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span>El aviso de que el reporte se devolvió.</span></li>
+    </ol>
+    <p>El reporte ya no está en <span class="ui">Por atender</span>: pasó al grupo <span class="ui">Corrección solicitada</span>. El establecimiento ve sus observaciones y lo corrige (guía <a href="corregir-reporte-devuelto.html">10</a>).</p>
+    <p>Cuando lo vuelva a enviar, aparece otra vez en <span class="ui">Por atender</span>, con <em>Enviado</em>. Asígnelo de nuevo y revíselo (guía <a href="aprobar-reporte.html">16</a>).</p>
+  </li>
+</ol>
+<div class="aviso nota">
+  <span class="t">Cada acción queda registrada</span>
+  <p>La devolución, con sus observaciones, queda en el historial del reporte. El establecimiento las ve en su reporte y usted las verá en <span class="ui">Observaciones anteriores</span> cuando lo revise de nuevo.</p>
+</div>
+
+<h2>Si algo sale mal</h2>
+<div class="problemas">
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Solo consulta. El reporte está en «Enviado».</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Todavía no ha tomado el reporte. Presione <span class="ui">Volver a la bandeja</span> y, en su fila, presione <span class="ui">Asignar</span> (guía <a href="bandeja-revision.html">14</a>).</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Solo consulta. Solo el revisor asignado puede devolver o aprobar este reporte.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>El reporte está a cargo de otra persona. Si usted debe revisarlo, pídale que se lo pase con <span class="ui">Reasignar</span>.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Escriba al menos una observación para devolver el reporte.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Presionó <span class="ui">Solicitar corrección</span> sin escribir nada. Escriba la observación general o la de una vacuna y presione otra vez.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Hay cambios sin guardar. Si sale ahora, se pierden las observaciones que escribió y el reporte sigue en revisión.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Quiso salir de la página con observaciones escritas. Presione <span class="ui">Seguir editando</span> y termine de devolver el reporte. <span class="ui">Salir sin guardar</span> borra lo que escribió.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>El reporte cambió desde que lo abrió; recárguelo. (con el botón <span class="ui">Recargar</span>)</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Alguien cambió el reporte mientras usted lo revisaba. Presione <span class="ui">Recargar</span>: lo que escribió se conserva. Revise el estado y vuelva a intentarlo.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Solo el revisor asignado puede hacer esto con el reporte.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Le pasaron el reporte a otro revisor mientras usted lo revisaba. Vuelva a la bandeja para ver quién lo tiene.</p></div>
+  </div>
+</div>
+</main>
+<script src="../assets/js/indice.js"></script>
+<script src="../assets/js/manual.js"></script>
+</body>
+</html>

@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crear y publicar el esquema de captura de una vacuna · Manual de SIRCOVA</title>
+<link rel="icon" href="../assets/img/sircova.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/manual.css">
+</head>
+<body data-raiz="../" data-tipo="tarea" data-id="esquemas-captura">
+<main>
+<!-- Capturas: node _herramientas/guiones/33-esquemas.mjs (desde manual/), capturas 205 a 215 -->
+<h2>El proceso de un vistazo</h2>
+<figure class="diagrama">
+  <div class="lienzo">
+<!-- diagrama:svg -->
+<svg viewBox="0 0 856 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="esquemas-captura-title esquemas-captura-desc" font-family="'IBM Plex Sans', system-ui, sans-serif">
+  <title id="esquemas-captura-title">Crear y publicar el esquema de captura de una vacuna</title>
+  <desc id="esquemas-captura-desc">Usted abre Administración, Esquemas. Si la vacuna no tiene borrador, presiona Crear borrador, copiando la versión vigente o empezando vacío; si ya tiene, presiona Editar borrador. En el borrador elige las dosis, la desagregación y las secciones, y presiona Guardar borrador. Después presiona Publicar, elige el mes desde el que rige y escribe el motivo, revisa la vista previa y confirma la publicación.</desc>
+  <defs>
+    <marker id="esquemas-captura-flecha" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5f6e7d"/></marker>
+    <marker id="esquemas-captura-flecha-acento" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6fa6"/></marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#ffffff"/>
+
+  <!-- Flechas (antes que los nodos) -->
+  <path d="M136 88 L152 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#esquemas-captura-flecha)"/>
+  <path d="M276 88 L298 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#esquemas-captura-flecha)"/>
+  <path d="M214 136 L214 208 Q214 216 222 216 L298 216" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#esquemas-captura-flecha)"/>
+  <path d="M434 88 L456 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#esquemas-captura-flecha)"/>
+  <path d="M434 216 L518 216 Q526 216 526 208 L526 124" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#esquemas-captura-flecha)"/>
+  <path d="M596 88 L618 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#esquemas-captura-flecha)"/>
+  <path d="M722 88 L744 88" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#esquemas-captura-flecha-acento)"/>
+
+  <!-- Etiquetas de flechas y notas -->
+  <rect x="274.6" y="64" width="24.8" height="16" rx="2" fill="#ffffff"/>
+  <text x="287" y="76" fill="#5f6e7d" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">NO</text>
+  <rect x="245.6" y="192" width="24.8" height="16" rx="2" fill="#ffffff"/>
+  <text x="258" y="204" fill="#5f6e7d" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SÍ</text>
+  
+
+  <!-- Nodos -->
+  <rect x="16" y="52" width="120" height="72" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="76" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Abra</text>
+  <text x="76" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Esquemas</text>
+  <text x="76" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">Administración</text>
+
+  <polygon points="214,40 276,88 214,136 152,88" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="214" y="85" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">¿Ya tiene</text>
+  <text x="214" y="102" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">borrador?</text>
+
+  <rect x="298" y="52" width="136" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="366" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">«Crear</text>
+  <text x="366" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">borrador»</text>
+  <text x="366" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">copia o vacío</text>
+
+  <rect x="298" y="180" width="136" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="366" y="213" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">«Editar</text>
+  <text x="366" y="230" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">borrador»</text>
+
+  <rect x="456" y="52" width="140" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="526" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Dosis, edad</text>
+  <text x="526" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">y secciones</text>
+  <text x="526" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">«Guardar borrador»</text>
+
+  <rect x="618" y="52" width="104" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="670" y="84" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">«Publicar»</text>
+  <text x="670" y="102" fill="#5f6e7d" font-size="12" text-anchor="middle">mes y motivo</text>
+
+  <rect x="744" y="52" width="96" height="72" rx="20" fill="rgba(90,160,208,0.12)" stroke="#2f6fa6" stroke-width="1.4"/>
+  <text x="792" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Confirme</text>
+  <text x="792" y="94" fill="#5f6e7d" font-size="12" text-anchor="middle">rige desde</text>
+  <text x="792" y="110" fill="#5f6e7d" font-size="12" text-anchor="middle">ese mes</text>
+
+  <!-- Leyenda -->
+  <line x1="16" y1="290" x2="840" y2="290" stroke="rgba(44,70,96,0.12)" stroke-width="1"/>
+  <rect x="16" y="304" width="28" height="14" rx="7" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="52" y="315" fill="#5f6e7d" font-size="12">Inicio o fin</text>
+  <rect x="148.8" y="304" width="28" height="14" rx="2" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="184.8" y="315" fill="#5f6e7d" font-size="12">Lo que usted hace</text>
+  <polygon points="315.1,311 329.1,304 343.1,311 329.1,318" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="351.1" y="315" fill="#5f6e7d" font-size="12">Lo que decide usted</text>
+  <line x1="489.20000000000005" y1="311" x2="517.2" y2="311" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#esquemas-captura-flecha-acento)"/>
+  <text x="525.2" y="315" fill="#5f6e7d" font-size="12">Camino esperado</text>
+</svg>
+<!-- /diagrama:svg -->
+  </div>
+  <span class="deslizar">Deslice el diagrama hacia los lados para verlo completo.</span>
+  <figcaption>El esquema de captura decide qué pide el formulario de una vacuna. Se arma en un borrador y se publica con el mes desde el que rige.</figcaption>
+</figure>
+
+<h2>Antes de empezar</h2>
+<ul class="requisitos">
+  <li>Entrar con la cuenta del <strong>Administrador</strong> o del <strong>revisor de la DDRISS</strong>.</li>
+  <li>Que la vacuna, sus dosis y las dimensiones que va a usar ya estén registradas y activas (guías <a href="vacunas.html">31</a> y <a href="dimensiones.html">32</a>).</li>
+  <li>Que el mes desde el que regirá la versión exista en el calendario de periodos (guía <a href="periodos.html">35</a>).</li>
+  <li>Saber que una versión publicada <strong>no se puede editar ni descartar</strong>. Los reportes ya capturados conservan la versión con la que se hicieron.</li>
+</ul>
+
+<h2>Paso a paso</h2>
+<ol class="pasos">
+  <li>
+    <strong>Abra Esquemas</strong>
+    <p>En el menú de la izquierda, abra <span class="ui">Administración</span> y elija <span class="ui">Esquemas</span>. Cada fila es una vacuna:</p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/administracion/205-esquemas.png" alt="Página Esquemas: la tarjeta Esquemas de captura, Definen qué dosis, dimensiones y secciones pide el formulario de cada vacuna. Los borradores no se usan para capturar hasta que se publiquen. Tabla con las columnas Vacuna, Vigente que aplica, Borrador y Acciones. BCG y COVID-19 tienen versión vigente y el botón Crear borrador con una flecha; DPT, Fiebre amarilla y las Hepatitis B dicen Sin esquema y tienen el botón Crear borrador; Hexavalente tiene la versión 2 nacional vigente desde 01/10/2026, un borrador Versión 3 y los botones Editar borrador, Publicar, Descartar e Historial">
+        <span class="marca" style="left:51.4%;top:96.2%">1</span>
+        <span class="marca" style="left:63.1%;top:96.2%">2</span>
+        <span class="marca" style="left:88%;top:41.2%">3</span>
+        <span class="marca" style="left:76.2%;top:47.6%">4</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span><span class="ui">Vigente que aplica</span>: la versión que usa hoy el formulario. <em>Sin esquema</em>: la vacuna todavía no sale en el reporte.</span></li>
+      <li><span class="n">2</span><span><span class="ui">Borrador</span>: una versión nueva que todavía no se usa.</span></li>
+      <li><span class="n">3</span><span>Las acciones de cada vacuna: <span class="ui">Crear borrador</span>, o <span class="ui">Editar borrador</span>, <span class="ui">Publicar</span> y <span class="ui">Descartar</span>, y <span class="ui">Historial</span>.</span></li>
+      <li><span class="n">4</span><span><span class="ui">Crear borrador</span> con una flecha: la vacuna ya tiene una versión vigente (paso 2).</span></li>
+    </ol>
+  </li>
+  <li>
+    <strong>Cree el borrador, o abra el que ya existe</strong>
+    <p>Si la vacuna ya tiene borrador, presione <span class="ui">Editar borrador</span>. Si no, presione <span class="ui">Crear borrador</span>. Cuando la vacuna ya tiene una versión vigente, el sistema le pregunta cómo empezar:</p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/administracion/206-crear-borrador.png" alt="Fila de la BCG con el menú de Crear borrador abierto: Copiar la versión vigente y Empezar vacío">
+        <span class="marca" style="left:75%;top:67%">1</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span><span class="ui">Copiar la versión vigente</span> (lo más común: usted solo cambia lo necesario) o <span class="ui">Empezar vacío</span>.</span></li>
+    </ol>
+    <p>El borrador no se guarda hasta que usted presione <span class="ui">Guardar borrador</span> (paso 5).</p>
+  </li>
+  <li>
+    <strong>Elija las dosis y la desagregación</strong>
+    <p>Arriba está la vacuna y de dónde salió el borrador. En <span class="ui">Dosis</span>, marque las que pide el formulario:</p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/administracion/207-editor-dosis.png" alt="Página Editar borrador de esquema. Tarjeta Hexavalente: Borrador versión 3 · DDRISS_SM. Basado en la versión 2 nacional. Las reglas de validación (5) y los campos adicionales (1) se copiaron de ella. Tarjeta Dosis: Primera dosis (D1), Segunda dosis (D2) y Tercera dosis (D3) marcadas, cada una con el interruptor Desagregación propia apagado; Primer refuerzo (R1) sin marcar">
+        <span class="marca" style="left:22.4%;top:91.2%">1</span>
+        <span class="marca" style="left:75.6%;top:61.4%">2</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span>Una dosis sin marcar no sale en el formulario.</span></li>
+      <li><span class="n">2</span><span><span class="ui">Desagregación propia</span>: déjela apagada, salvo que esa dosis se desglose distinto de las demás.</span></li>
+    </ol>
+    <p>Más abajo, elija con qué se desglosa la producción, de dónde viene la persona y si la vacuna entra sola en los reportes:</p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/administracion/208-editor-desagregacion.png" alt="Tarjeta Desagregación: la dimensión Grupo de edad (grupo_edad) con el botón Quitar y casillas para cada grupo; están marcadas menor de 1 año y De 1 a menor de 6 años. Debajo, la lista Agregar dimensión. Tarjeta Procedencia: Por municipio de procedencia, elegido; Propio y otros, como el 5C; y la casilla Permitir procedencia no especificada, marcada. Tarjeta Reportes: la casilla Incluir en los reportes nuevos, marcada">
+        <span class="marca" style="left:23.7%;top:19.1%">1</span>
+        <span class="marca" style="left:34.5%;top:40.7%">2</span>
+        <span class="marca" style="left:26.8%;top:63.1%">3</span>
+        <span class="marca" style="left:26.8%;top:93.5%">4</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span>Una dimensión del esquema. Marque los valores que se usan; <span class="ui">Quitar</span> la saca del esquema.</span></li>
+      <li><span class="n">2</span><span><span class="ui">Agregar dimensión</span>: por ejemplo, <em>Sexo</em>. Sin dimensiones, se reporta solo el total por dosis.</span></li>
+      <li><span class="n">3</span><span><span class="ui">Procedencia</span>: por municipio de procedencia, o propio y otros, como en el 5C.</span></li>
+      <li><span class="n">4</span><span><span class="ui">Incluir en los reportes nuevos</span>: marcada, la vacuna entra sola en cada reporte. Sin marcar, el establecimiento la agrega si la aplica.</span></li>
+    </ol>
+  </li>
+  <li>
+    <strong>Arme las secciones</strong>
+    <p>Las secciones son los encabezados del formulario: una por grupo de edad, con las dosis de cada una:</p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/administracion/209-editor-secciones.png" alt="Tarjeta Secciones: Los encabezados del formulario, uno por grupo de edad, con las dosis que se capturan en cada uno. Dos secciones: Título menor de 1 año, Grupo de edad menor de 1 año; y Título De 1 a menor de 6 años, Grupo de edad De 1 a menor de 6 años. Cada una tiene marcadas Primera, Segunda y Tercera dosis, y flechas para subir y bajar y un bote de basura. Botón Agregar sección">
+        <span class="marca" style="left:57.8%;top:35.7%">1</span>
+        <span class="marca" style="left:74.4%;top:28.4%">2</span>
+        <span class="marca" style="left:43.5%;top:44.5%">3</span>
+        <span class="marca" style="left:20.4%;top:88.2%">4</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span><span class="ui">Título</span>: lo que verá el personal arriba de la sección.</span></li>
+      <li><span class="n">2</span><span><span class="ui">Grupo de edad</span> de la sección. Dos secciones no pueden usar el mismo.</span></li>
+      <li><span class="n">3</span><span>Las dosis que se capturan en esa sección.</span></li>
+      <li><span class="n">4</span><span><span class="ui">Agregar sección</span>. Las flechas cambian el orden y el bote de basura quita una.</span></li>
+    </ol>
+  </li>
+  <li>
+    <strong>Revise los problemas, mire la vista previa y guarde</strong>
+    <p>Al final, la tarjeta <span class="ui">Problemas</span> dice qué falta corregir; el borrador se guarda cuando no queda ninguno:</p>
+    <figure class="captura">
+      <img src="../capturas/administracion/210-editor-botones.png" alt="Tarjeta Problemas: El borrador se guarda cuando no queda ninguno. No hay problemas. Debajo, los botones Cancelar, Vista previa, Publicar y Guardar borrador">
+    </figure>
+    <p>Presione <span class="ui">Vista previa</span> para ver el formulario como lo verá el establecimiento:</p>
+    <figure class="captura">
+      <img src="../capturas/administracion/211-vista-previa.png" alt="Panel Vista previa · Hexavalente, versión 3, Borrador. Así verá el formulario el establecimiento. Los datos que escriba aquí no se guardan. Tarjeta Dosis aplicadas a residentes del municipio con una tabla: filas Primera, Segunda y Tercera dosis, columnas menor de 1 año, De 1 a menor de 6 años y Total, con casillas vacías y totales en 0. Debajo: Las dosis a personas de otros municipios se registran por municipio de procedencia. Se admite procedencia no especificada">
+    </figure>
+    <p>Cierre la vista previa con la <span class="ui">X</span> y presione <span class="ui">Guardar borrador</span>. El sistema dice, por ejemplo, <em>«Borrador de Hexavalente guardado (versión 3).»</em></p>
+  </li>
+  <li>
+    <strong>Publique la versión</strong>
+    <p>En la lista de <span class="ui">Esquemas</span>, presione <span class="ui">Publicar</span> en la fila de la vacuna (o <span class="ui">Publicar</span> en el borrador). Elija el mes y escriba el motivo:</p>
+    <figure class="captura" style="max-width:408px">
+      <span class="anotada">
+        <img src="../capturas/administracion/212-publicar.png" alt="Diálogo Publicar la versión 3 de Hexavalente: Desde esa fecha, su DDRISS usará esta versión en lugar de la nacional 2. Los reportes ya capturados conservan su versión. Una versión publicada no se puede editar ni descartar. Vigente desde Diciembre 2026; Motivo del cambio: Se agrega el grupo de 1 a menos de 6 años. Botones Cancelar y Continuar">
+        <span class="marca" style="left:34.2%;top:38.9%">1</span>
+        <span class="marca" style="left:40.6%;top:56.5%">2</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span><span class="ui">Vigente desde</span>: el primer mes en que se usará la versión.</span></li>
+      <li><span class="n">2</span><span><span class="ui">Motivo del cambio</span>: una frase corta; queda en el historial.</span></li>
+    </ol>
+    <p>Presione <span class="ui">Continuar</span>. El sistema muestra la vista previa con las validaciones que aplicará. Revísela y, al final, presione <span class="ui">Confirmar publicación</span>:</p>
+    <figure class="captura" style="max-width:640px">
+      <img src="../capturas/administracion/213-confirmar-publicacion.png" alt="Final de la vista previa de la publicación con los botones Cancelar y Confirmar publicación">
+    </figure>
+    <p>El sistema dice, por ejemplo, <em>«Versión 3 de Hexavalente publicada; vigente desde 01/12/2026.»</em> Si algo no está bien, presione <span class="ui">Volver a los datos</span> o <span class="ui">Cancelar</span>.</p>
+    <div class="aviso importante"><span class="t">Importante</span><p>Una versión publicada <strong>no se puede editar ni descartar</strong>. Para cambiarla, cree un borrador nuevo y publíquelo con un mes posterior.</p></div>
+  </li>
+  <li>
+    <strong>Vea el historial y compare versiones</strong>
+    <p>En la lista, presione <span class="ui">Historial</span> en la fila de la vacuna:</p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/administracion/214-historial.png" alt="Página Historial de Hexavalente, tarjeta Versiones del esquema: Las versiones nacionales y las de su DDRISS, de la más nueva a la más vieja. Una versión publicada no cambia: los reportes conservan la que usaron. Tabla con las columnas Versión, Territorio, Estado, Vigencia, Publicada, Motivo, Reportes y Acciones: versión 3 DDRISS_SM Borrador; versión 2 Nacional Vigente desde 01/10/2026, usada por 43 reportes; versión 1 Nacional Histórica del 01/01/2026 al 30/09/2026, usada por 249 reportes. Cada una tiene los botones Ver, Comparar y Ver en la bitácora">
+        <span class="marca" style="left:75.2%;top:76.8%">1</span>
+        <span class="marca" style="left:81.3%;top:76.8%">2</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span><span class="ui">Ver</span>: abre la versión, sin poder cambiarla.</span></li>
+      <li><span class="n">2</span><span><span class="ui">Comparar</span>: muestra qué cambió respecto a la versión anterior.</span></li>
+    </ol>
+    <p>Al comparar, el sistema muestra los datos de las dos versiones y, abajo, las diferencias en la captura:</p>
+    <figure class="captura">
+      <img src="../capturas/administracion/215-comparar.png" alt="Página Comparar versiones, Esquema de captura de Hexavalente. Desde v1 · Nacional · Histórica, Hasta v2 · Nacional · Vigente. Tarjetas Desde y Hasta con la versión, el territorio, el estado, la vigencia, quién la publicó y el motivo. Tarjeta Diferencias en la captura: en Procedencia, Cambiado el modo de Propio y otros, como el 5C, a Por municipio de procedencia; en Desagregación, Cambiado los valores de Grupo de edad de menor de 1 año a menor de 1 año y De 1 a menor de 6 años; en Secciones, Agregado la sección De 1 a menor de 6 años con D1, D2 y D3">
+    </figure>
+  </li>
+</ol>
+
+<h2>Si algo sale mal</h2>
+<div class="problemas">
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Ya existe un borrador del esquema de Hexavalente para su DDRISS.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Cada vacuna tiene un solo borrador. Presione <span class="ui">Editar borrador</span> para seguir con él, o <span class="ui">Descartar</span> si ya no sirve (no se puede deshacer).</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>La dosis D3 no aparece en ninguna sección.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Marque esa dosis en al menos una sección (paso 4), o quítela de la tarjeta <span class="ui">Dosis</span>.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Dos secciones usan el grupo de edad MENOR_1.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Cada sección lleva un grupo de edad distinto. Cambie el grupo de una de ellas o quite la sección repetida.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Sin desagregación por grupo de edad, el esquema lleva una sola sección.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Si la vacuna no se desglosa por edad, deje una sola sección. Si sí, agregue la dimensión <em>Grupo de edad</em> en la tarjeta <span class="ui">Desagregación</span>.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>No hay meses disponibles en el calendario; agréguelos en «Administración › Periodos».</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Agregue el mes en <span class="ui">Periodos</span> (guía <a href="periodos.html">35</a>) y vuelva a publicar.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Elija el mes desde el que rige la versión.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Elija un mes en <span class="ui">Vigente desde</span>. Escriba también el motivo: es obligatorio y tiene hasta 300 letras.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>El esquema vigente de Hexavalente cambió; vuelva a intentarlo.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Otra persona publicó una versión mientras usted trabajaba. Vuelva a abrir <span class="ui">Esquemas</span>, revise el borrador y publique de nuevo.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">Usted</span><p>Publiqué, pero el personal todavía ve el formulario anterior.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>La versión rige desde el mes que eligió. Los reportes de meses anteriores, y los ya capturados, siguen con su versión.</p></div>
+  </div>
+</div>
+</main>
+<script src="../assets/js/indice.js"></script>
+<script src="../assets/js/manual.js"></script>
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Registrar al personal y crear su cuenta · Manual de SIRCOVA</title>
+<link rel="icon" href="../assets/img/sircova.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/manual.css">
+</head>
+<body data-raiz="../" data-tipo="tarea" data-id="registrar-personal">
+<main>
+<!-- Capturas: node _herramientas/guiones/26-28-usuarios.mjs (desde manual/), fase «registrar» (160 a 163) -->
+<h2>El proceso de un vistazo</h2>
+<figure class="diagrama">
+  <div class="lienzo">
+<!-- diagrama:svg -->
+<svg viewBox="0 0 856 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="registrar-personal-title registrar-personal-desc" font-family="'IBM Plex Sans', system-ui, sans-serif">
+  <title id="registrar-personal-title">Registrar al personal y crear su cuenta</title>
+  <desc id="registrar-personal-desc">Usted abre Administración, Usuarios, y presiona Registrar personal. Llena los datos del empleado: nombres, apellidos, CUI, correo y establecimiento. Si la persona va a usar el sistema, marca Crear cuenta de acceso, escribe el nombre de usuario y elige el rol. Al presionar Registrar, el sistema muestra una sola vez la contraseña temporal: usted la anota y se la entrega a la persona. Si no necesita cuenta, el empleado queda registrado sin ella.</desc>
+  <defs>
+    <marker id="registrar-personal-flecha" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5f6e7d"/></marker>
+    <marker id="registrar-personal-flecha-acento" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6fa6"/></marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#ffffff"/>
+
+  <!-- Flechas (antes que los nodos) -->
+  <path d="M140 88 L160 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#registrar-personal-flecha)"/>
+  <path d="M310 88 L330 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#registrar-personal-flecha)"/>
+  <path d="M490 88 L516 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#registrar-personal-flecha)"/>
+  <path d="M664 88 L690 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#registrar-personal-flecha)"/>
+  <path d="M590 136 L590 180" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#registrar-personal-flecha-acento)"/>
+  <path d="M675 216 L694 216" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#registrar-personal-flecha-acento)"/>
+
+  <!-- Etiquetas de flechas y notas -->
+  <rect x="664.6" y="64" width="24.8" height="16" rx="2" fill="#ffffff"/>
+  <text x="677" y="76" fill="#5f6e7d" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">NO</text>
+  <rect x="595.6" y="148" width="24.8" height="16" rx="2" fill="#ffffff"/>
+  <text x="608" y="160" fill="#5f6e7d" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SÍ</text>
+  
+
+  <!-- Nodos -->
+  <rect x="16" y="52" width="124" height="72" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="78" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Abra</text>
+  <text x="78" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Usuarios</text>
+  <text x="78" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">Administración</text>
+
+  <rect x="160" y="52" width="150" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="235" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">«Registrar</text>
+  <text x="235" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">personal»</text>
+  <text x="235" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">arriba a la derecha</text>
+
+  <rect x="330" y="52" width="160" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="410" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Datos del</text>
+  <text x="410" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">empleado</text>
+  <text x="410" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">nombre, CUI, correo</text>
+
+  <polygon points="590,40 664,88 590,136 516,88" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="590" y="85" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">¿Usará el</text>
+  <text x="590" y="102" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">sistema?</text>
+
+  <rect x="690" y="56" width="150" height="64" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="765" y="84" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Se registra</text>
+  <text x="765" y="102" fill="#5f6e7d" font-size="12" text-anchor="middle">sin cuenta</text>
+
+  <rect x="505" y="180" width="170" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="590" y="204" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Crear cuenta</text>
+  <text x="590" y="222" fill="#5f6e7d" font-size="12" text-anchor="middle">usuario, rol y</text>
+  <text x="590" y="238" fill="#5f6e7d" font-size="12" text-anchor="middle">«Registrar»</text>
+
+  <rect x="694" y="180" width="146" height="72" rx="20" fill="rgba(90,160,208,0.12)" stroke="#2f6fa6" stroke-width="1.4"/>
+  <text x="767" y="204" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Anote la</text>
+  <text x="767" y="221" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">contraseña</text>
+  <text x="767" y="239" fill="#5f6e7d" font-size="12" text-anchor="middle">y entréguela</text>
+
+  <!-- Leyenda -->
+  <line x1="16" y1="290" x2="840" y2="290" stroke="rgba(44,70,96,0.12)" stroke-width="1"/>
+  <rect x="16" y="304" width="28" height="14" rx="7" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="52" y="315" fill="#5f6e7d" font-size="12">Inicio o fin</text>
+  <rect x="148.8" y="304" width="28" height="14" rx="2" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="184.8" y="315" fill="#5f6e7d" font-size="12">Lo que usted hace</text>
+  <polygon points="315.1,311 329.1,304 343.1,311 329.1,318" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="351.1" y="315" fill="#5f6e7d" font-size="12">Lo que decide usted</text>
+  <line x1="489.20000000000005" y1="311" x2="517.2" y2="311" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#registrar-personal-flecha-acento)"/>
+  <text x="525.2" y="315" fill="#5f6e7d" font-size="12">Camino esperado</text>
+</svg>
+<!-- /diagrama:svg -->
+  </div>
+  <span class="deslizar">Deslice el diagrama hacia los lados para verlo completo.</span>
+  <figcaption>Registre los datos de la persona y, si va a usar el sistema, créele su cuenta. La contraseña temporal se muestra una sola vez: anótela y entréguela.</figcaption>
+</figure>
+
+<h2>Antes de empezar</h2>
+<ul class="requisitos">
+  <li>Entrar con la cuenta del <strong>Administrador</strong>.</li>
+  <li>Tener los datos de la persona: nombres, apellidos, <strong>CUI</strong> (el número de 13 dígitos de su DPI) y <strong>correo</strong>. El cargo y el teléfono se pueden dejar en blanco.</li>
+  <li>Saber en qué <strong>establecimiento</strong> trabaja. Si trabaja en la sede de la DDRISS, no tiene establecimiento.</li>
+  <li>Saber qué <strong>rol</strong> tendrá. El rol decide qué puede hacer en el sistema: <em>Personal del establecimiento</em>, <em>Estadígrafa / revisor DDRISS</em>, <em>Departamento de Epidemiología</em>, <em>Administrador</em> o <em>Autoridades (solo consulta)</em>.</li>
+</ul>
+
+<h2>Paso a paso</h2>
+<ol class="pasos">
+  <li>
+    <strong>Abra <span class="ui">Usuarios</span></strong>
+    <p>En el menú de la izquierda, abra <span class="ui">Administración</span> y elija <span class="ui">Usuarios</span>. Verá las cuentas de su DDRISS. Aquí se ven filtradas por un establecimiento:</p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/administracion/160-usuarios-lista.png" alt="Pantalla Usuarios con el botón Registrar personal, el buscador Buscar por nombre o usuario, los filtros Todos los roles, Centro de Salud San Pedro Sacatepéquez y Todos los estados, y una tabla con dos cuentas del Centro de Salud San Pedro Sacatepéquez: cs1202, Activa, con los botones Editar y de acciones, y cs1202.anterior, Desactivada">
+        <span class="marca" style="left:81.6%;top:28.9%">1</span>
+        <span class="marca" style="left:24.6%;top:41.5%">2</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span><span class="ui">Registrar personal</span>: para registrar a una persona nueva.</span></li>
+      <li><span class="n">2</span><span>Antes de registrarla, escriba aquí su nombre para ver si ya tiene cuenta.</span></li>
+    </ol>
+  </li>
+  <li>
+    <strong>Llene los datos del empleado</strong>
+    <p>Presione <span class="ui">Registrar personal</span>. En la parte de arriba, <span class="ui">Datos del empleado</span>, escriba los datos de la persona. Los que llevan * son obligatorios:</p>
+    <figure class="captura" style="max-width:752px">
+      <span class="anotada">
+        <img src="../capturas/administracion/161-registrar-datos.png" alt="Formulario Registrar personal, tarjeta Datos del empleado: Nombres Ana Lucía, Apellidos Pérez Gómez, CUI (DPI) 1234 56789 1201 con la ayuda Se usa solo para evitar registros repetidos; el sistema no lo muestra después, Cargo Enfermera auxiliar, un correo de ejemplo, Teléfono vacío, DDRISS San Marcos, Establecimiento Centro de Salud San Pedro Sacatepéquez y Municipio San Pedro Sacatepéquez">
+        <span class="marca" style="left:18.3%;top:34.7%">1</span>
+        <span class="marca" style="left:18.6%;top:45.6%">2</span>
+        <span class="marca" style="left:16%;top:63.9%">3</span>
+        <span class="marca" style="left:68.8%;top:74.8%">4</span>
+        <span class="marca" style="left:28.9%;top:92.3%">5</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span><span class="ui">Nombres</span> y <span class="ui">Apellidos</span>: solo letras, espacios, apóstrofos y guiones.</span></li>
+      <li><span class="n">2</span><span><span class="ui">CUI (DPI)</span>: los 13 dígitos del DPI. Puede escribirlos con espacios o guiones. El sistema lo usa para no registrar dos veces a la misma persona y no lo vuelve a mostrar.</span></li>
+      <li><span class="n">3</span><span><span class="ui">Correo</span>: cada persona debe tener un correo distinto.</span></li>
+      <li><span class="n">4</span><span><span class="ui">Establecimiento</span>: presione la lista y escriba parte del nombre o el código, como <em>CS‑1202</em>. Para el personal de la sede, elija <span class="ui">Sin establecimiento (personal de la DDRISS)</span>.</span></li>
+      <li><span class="n">5</span><span>La <span class="ui">DDRISS</span> y el <span class="ui">Municipio</span> los pone el sistema: el municipio es el del establecimiento.</span></li>
+    </ol>
+    <p>En la captura, el CUI y el correo son de ejemplo. Use siempre los datos reales de la persona.</p>
+  </li>
+  <li>
+    <strong>Créele su cuenta de acceso</strong>
+    <p>Más abajo, en <span class="ui">Cuenta de acceso</span>, marque <span class="ui">Crear cuenta de acceso</span>. Aparecen dos campos más:</p>
+    <figure class="captura" style="max-width:752px">
+      <span class="anotada">
+        <img src="../capturas/administracion/162-registrar-cuenta.png" alt="Tarjeta Cuenta de acceso con la casilla Crear cuenta de acceso marcada, Nombre de usuario ana.perez, Rol Personal del establecimiento y la nota El usuario lleva de 4 a 50 caracteres: minúsculas, números, punto, guion o guion bajo. El sistema genera la contraseña temporal y se la muestra una sola vez; la persona deberá cambiarla al entrar. Debajo, los botones Registrar y Cancelar">
+        <span class="marca" style="left:31.3%;top:26.2%">1</span>
+        <span class="marca" style="left:26.6%;top:36.6%">2</span>
+        <span class="marca" style="left:59.5%;top:36.6%">3</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span><span class="ui">Crear cuenta de acceso</span>: márquela si la persona va a entrar al sistema.</span></li>
+      <li><span class="n">2</span><span><span class="ui">Nombre de usuario</span>: con lo que la persona va a entrar. De 4 a 50 caracteres: minúsculas, números, punto, guion o guion bajo; sin espacios ni tildes. Por ejemplo, <em>ana.perez</em>. Después no se puede cambiar.</span></li>
+      <li><span class="n">3</span><span><span class="ui">Rol</span>: lo que podrá hacer en el sistema. El rol <em>Personal del establecimiento</em> necesita un establecimiento.</span></li>
+    </ol>
+    <div class="aviso importante"><span class="t">Importante</span><p>Si no marca <span class="ui">Crear cuenta de acceso</span>, la persona queda registrada sin cuenta. Una persona sin cuenta no aparece en la lista de <span class="ui">Usuarios</span>, y por ahora el sistema no permite crearle la cuenta después. Márquela siempre que la persona vaya a usar SIRCOVA.</p></div>
+    <p>Presione <span class="ui">Registrar</span>.</p>
+  </li>
+  <li>
+    <strong>Anote la contraseña temporal</strong>
+    <p>El sistema muestra la contraseña con la que la persona entrará la primera vez:</p>
+    <figure class="captura" style="max-width:412px">
+      <span class="anotada">
+        <img src="../capturas/administracion/163-contrasena-temporal.png" alt="Diálogo Contraseña temporal: Esta contraseña no se volverá a mostrar. Entréguela a la persona de forma segura; deberá cambiarla al iniciar sesión. Usuario ana.perez, la contraseña tapada con puntos, el botón Copiar y el botón Ya la anoté">
+        <span class="marca" style="left:46.4%;top:73.6%">1</span>
+        <span class="marca" style="left:89.8%;top:62%">2</span>
+        <span class="marca" style="left:66.1%;top:84.3%">3</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span>La contraseña temporal. En la captura está tapada; en su pantalla se ve completa.</span></li>
+      <li><span class="n">2</span><span><span class="ui">Copiar</span>: la copia para pegarla donde la va a guardar.</span></li>
+      <li><span class="n">3</span><span><span class="ui">Ya la anoté</span>: cierra el aviso. Presiónelo solo cuando ya la tenga anotada.</span></li>
+    </ol>
+    <div class="aviso importante"><span class="t">Importante</span><p>Esta contraseña <strong>no se vuelve a mostrar</strong>. Si cierra el aviso sin anotarla, tendrá que restablecerla (guía <a href="desbloquear-cuenta.html">28</a>).</p></div>
+    <p>Al cerrar el aviso, el sistema dice, por ejemplo, <em>«Se registró a Ana Lucía Pérez Gómez. Se creó la cuenta ana.perez.»</em> Presione <span class="ui">Registrar otro</span> para seguir con otra persona, o <span class="ui">Volver a Usuarios</span>.</p>
+  </li>
+  <li>
+    <strong>Entréguele su usuario y su contraseña</strong>
+    <p>Dé a la persona su nombre de usuario y la contraseña temporal en persona o por un medio privado, no en un grupo. Al entrar por primera vez, el sistema le pedirá que escoja una contraseña nueva (guías <a href="iniciar-sesion.html">1</a> y <a href="cambiar-contrasena.html">2</a>).</p>
+  </li>
+</ol>
+
+<h2>Si algo sale mal</h2>
+<div class="problemas">
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Ya hay un empleado registrado con ese CUI.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Revise que el CUI esté bien escrito. Si lo está, la persona ya está registrada: búsquela en <span class="ui">Usuarios</span> por su nombre. Si no aparece, la registraron sin cuenta; avise al equipo técnico de SIRCOVA, porque desde esta pantalla no se le puede crear la cuenta.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Ya hay un empleado con ese correo.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Cada persona necesita un correo distinto. Revise que esté bien escrito o pida a la persona otro correo.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Ya existe ese nombre de usuario.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Otra persona ya lo usa. Escriba otro, por ejemplo con el segundo apellido o un número: <em>ana.perez.gomez</em> o <em>ana.perez2</em>.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>El nombre de usuario debe tener de 4 a 50 caracteres: minúsculas, números, punto, guion o guion bajo.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Quite los espacios, las tildes y la ñ. Por ejemplo, en lugar de <em>josé peña</em>, escriba <em>jose.pena</em>.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>El CUI no es válido; revise los dígitos.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Algún número está mal escrito. Copie de nuevo los 13 dígitos del DPI, con cuidado. Si dice <em>«El CUI debe tener 13 dígitos.»</em>, le sobra o le falta un número.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Para el rol Personal del establecimiento, el empleado debe tener un establecimiento.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Elija el establecimiento de la persona en <span class="ui">Establecimiento</span>. Si trabaja en la sede de la DDRISS, elija otro rol.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Se registró a …, pero no se pudo crear la cuenta: …</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Los datos de la persona ya se guardaron; faltó la cuenta. No salga de la pantalla: corrija lo que dice el mensaje (casi siempre el nombre de usuario) y presione <span class="ui">Crear cuenta</span>.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">Usted</span><p>No encuentro el establecimiento en la lista.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Solo salen los establecimientos activos de su DDRISS. Escriba parte del nombre o el código. Si no aparece, revíselo en <span class="ui">Establecimientos</span> (guía <a href="establecimientos.html">30</a>).</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>No se pudo copiar</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Su navegador no permitió copiar. Anote la contraseña a mano, letra por letra, antes de presionar <span class="ui">Ya la anoté</span>.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">Usted</span><p>Cerré el aviso sin anotar la contraseña.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>No se puede volver a ver. Restablezca la contraseña de la cuenta y anote la nueva (guía <a href="desbloquear-cuenta.html">28</a>).</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Hay cambios sin guardar</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Quiso salir con datos escritos. Presione <span class="ui">Seguir editando</span> para terminar el registro, o <span class="ui">Salir sin guardar</span> si ya no lo necesita.</p></div>
+  </div>
+</div>
+</main>
+<script src="../assets/js/indice.js"></script>
+<script src="../assets/js/manual.js"></script>
+</body>
+</html>

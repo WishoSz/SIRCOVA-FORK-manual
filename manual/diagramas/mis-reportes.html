@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Consultar mis reportes y su historial · diagrama</title>
+  <!-- Fuente del diagrama de la guía guias/mis-reportes.html. Colores de SIRCOVA (PLAN.md, sección 9).
+       Sin fuentes externas: IBM Plex Sans la pone la página del manual (aquí cae a la del sistema).
+       Para actualizar la guía: node _herramientas/insertar-diagramas.js -->
+  <style>
+    body { margin: 0; padding: 32px; background: #f5f8fb; font-family: "IBM Plex Sans", system-ui, sans-serif; }
+    .lienzo { max-width: 920px; margin: 0 auto; background: #fff; border: 1px solid #e0e7ef; border-radius: 12px; padding: 16px; }
+    svg { display: block; width: 100%; height: auto; }
+  </style>
+</head>
+<body>
+<div class="lienzo">
+<!-- diagrama:svg -->
+<svg viewBox="0 0 856 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="mis-reportes-title mis-reportes-desc" font-family="'IBM Plex Sans', system-ui, sans-serif">
+  <title id="mis-reportes-title">Consultar mis reportes y su historial</title>
+  <desc id="mis-reportes-desc">Usted abre Mis reportes y busca el mes, con los filtros de año y de estado si hace falta. En la fila del mes puede ver el Historial, para saber quién cambió el estado y cuándo; Abrir el reporte, si el mes sigue abierto; o Solicitar rectificación, si el reporte ya está cerrado.</desc>
+  <defs>
+    <marker id="mis-reportes-flecha" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5f6e7d"/></marker>
+    <marker id="mis-reportes-flecha-acento" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6fa6"/></marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#ffffff"/>
+
+  <!-- Flechas (antes que los nodos) -->
+  <path d="M156 156 L180 156" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#mis-reportes-flecha)"/>
+  <path d="M356 156 L380 156 Q388 156 388 148 L388 74 Q388 66 396 66 L420 66" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#mis-reportes-flecha)"/>
+  <path d="M356 156 L420 156" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#mis-reportes-flecha)"/>
+  <path d="M356 156 L380 156 Q388 156 388 164 L388 238 Q388 246 396 246 L420 246" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#mis-reportes-flecha)"/>
+  <path d="M616 66 L660 66" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#mis-reportes-flecha)"/>
+  <path d="M616 156 L660 156" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#mis-reportes-flecha)"/>
+  <path d="M616 246 L660 246" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#mis-reportes-flecha)"/>
+
+  <!-- Etiquetas de flechas y notas -->
+  
+  
+
+  <!-- Nodos -->
+  <rect x="16" y="124" width="140" height="64" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="86" y="153" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Abra</text>
+  <text x="86" y="170" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Mis reportes</text>
+
+  <rect x="180" y="120" width="176" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="268" y="144" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Busque el mes</text>
+  <text x="268" y="162" fill="#5f6e7d" font-size="12" text-anchor="middle">filtros de año</text>
+  <text x="268" y="178" fill="#5f6e7d" font-size="12" text-anchor="middle">y de estado</text>
+
+  <rect x="420" y="36" width="196" height="60" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="518" y="62" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">«Historial»</text>
+  <text x="518" y="80" fill="#5f6e7d" font-size="12" text-anchor="middle">quién cambió el estado</text>
+
+  <rect x="420" y="126" width="196" height="60" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="518" y="152" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">«Abrir»</text>
+  <text x="518" y="170" fill="#5f6e7d" font-size="12" text-anchor="middle">si el mes sigue abierto</text>
+
+  <rect x="420" y="216" width="196" height="60" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="518" y="242" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">«Solicitar rectificación»</text>
+  <text x="518" y="260" fill="#5f6e7d" font-size="12" text-anchor="middle">si ya está cerrado</text>
+
+  <rect x="660" y="36" width="180" height="60" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="750" y="62" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Ve los cambios</text>
+  <text x="750" y="80" fill="#5f6e7d" font-size="12" text-anchor="middle">y quién los hizo</text>
+
+  <rect x="660" y="126" width="180" height="60" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="750" y="152" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Sigue trabajando</text>
+  <text x="750" y="170" fill="#5f6e7d" font-size="12" text-anchor="middle">guías 6 a 10</text>
+
+  <rect x="660" y="216" width="180" height="60" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="750" y="242" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Pide la corrección</text>
+  <text x="750" y="260" fill="#5f6e7d" font-size="12" text-anchor="middle">guía 12</text>
+
+  <!-- Leyenda -->
+  <line x1="16" y1="292" x2="840" y2="292" stroke="rgba(44,70,96,0.12)" stroke-width="1"/>
+  <rect x="16" y="306" width="28" height="14" rx="7" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="52" y="317" fill="#5f6e7d" font-size="12">Inicio o fin</text>
+  <rect x="148.8" y="306" width="28" height="14" rx="2" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="184.8" y="317" fill="#5f6e7d" font-size="12">Botón de la fila del mes</text>
+</svg>
+<!-- /diagrama:svg -->
+</div>
+</body>
+</html>

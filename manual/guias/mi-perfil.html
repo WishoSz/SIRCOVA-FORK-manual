@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi perfil y cerrar sesión · Manual de SIRCOVA</title>
+<link rel="icon" href="../assets/img/sircova.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/manual.css">
+</head>
+<body data-raiz="../" data-tipo="tarea" data-id="mi-perfil">
+<main>
+<!-- Capturas: node _herramientas/guiones/02-04-primeros-pasos.mjs (desde manual/) -->
+<h2>El proceso de un vistazo</h2>
+<figure class="diagrama">
+  <div class="lienzo">
+<!-- diagrama:svg -->
+<svg viewBox="0 0 856 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="mi-perfil-title mi-perfil-desc" font-family="'IBM Plex Sans', system-ui, sans-serif">
+  <title id="mi-perfil-title">Mi perfil y cerrar sesión</title>
+  <desc id="mi-perfil-desc">Desde el menú de su cuenta usted puede abrir Mi perfil, para ver sus datos y su rol, o Cerrar sesión. Si un dato de su perfil está mal, avisa al administrador del sistema. Al cerrar sesión, si hay cambios sin guardar, el sistema le avisa: puede seguir editando y guardar, o salir sin guardar. Si no hay cambios pendientes, vuelve a la pantalla Iniciar sesión.</desc>
+  <defs>
+    <marker id="mi-perfil-flecha" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5f6e7d"/></marker>
+    <marker id="mi-perfil-flecha-acento" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6fa6"/></marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#ffffff"/>
+
+  <!-- Flechas (antes que los nodos) -->
+  <path d="M166 88 L214 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#mi-perfil-flecha)"/>
+  <path d="M364 88 L412 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#mi-perfil-flecha)"/>
+  <path d="M91 124 L91 216 Q91 224 99 224 L214 224" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#mi-perfil-flecha)"/>
+  <path d="M364 224 L412 224" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#mi-perfil-flecha)"/>
+  <path d="M540 224 L700 224" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#mi-perfil-flecha-acento)"/>
+  <path d="M476 272 L476 320" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#mi-perfil-flecha)"/>
+  <path d="M396 352 L297 352 Q289 352 289 344 L289 252" fill="none" stroke="#5f6e7d" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#mi-perfil-flecha)"/>
+
+  <!-- Etiquetas de flechas y notas -->
+  <rect x="607.6" y="200" width="24.8" height="16" rx="2" fill="#ffffff"/>
+  <text x="620" y="212" fill="#2f6fa6" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">NO</text>
+  <rect x="479.6" y="288" width="24.8" height="16" rx="2" fill="#ffffff"/>
+  <text x="492" y="300" fill="#5f6e7d" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SÍ</text>
+  
+
+  <!-- Nodos -->
+  <rect x="16" y="52" width="150" height="72" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="91" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Abra el menú</text>
+  <text x="91" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">de su cuenta</text>
+  <text x="91" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">abajo a la izquierda</text>
+
+  <rect x="214" y="56" width="150" height="64" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="289" y="84" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Mi perfil</text>
+  <text x="289" y="102" fill="#5f6e7d" font-size="12" text-anchor="middle">vea sus datos y su rol</text>
+
+  <rect x="412" y="56" width="200" height="64" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="512" y="84" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Si un dato está mal,</text>
+  <text x="512" y="102" fill="#5f6e7d" font-size="12" text-anchor="middle">avise al administrador</text>
+
+  <rect x="214" y="196" width="150" height="56" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="289" y="229" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Cerrar sesión</text>
+
+  <polygon points="476,176 540,224 476,272 412,224" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="476" y="221" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">¿Cambios sin</text>
+  <text x="476" y="238" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">guardar?</text>
+
+  <rect x="700" y="188" width="140" height="72" rx="20" fill="rgba(90,160,208,0.12)" stroke="#2f6fa6" stroke-width="1.4"/>
+  <text x="770" y="221" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Vuelve a</text>
+  <text x="770" y="238" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Iniciar sesión</text>
+
+  <rect x="396" y="320" width="160" height="64" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="476" y="348" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Guarde sus cambios</text>
+  <text x="476" y="366" fill="#5f6e7d" font-size="12" text-anchor="middle">«Seguir editando»</text>
+
+  <!-- Leyenda -->
+  <line x1="16" y1="404" x2="840" y2="404" stroke="rgba(44,70,96,0.12)" stroke-width="1"/>
+  <rect x="16" y="418" width="28" height="14" rx="7" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="52" y="429" fill="#5f6e7d" font-size="12">Inicio o fin</text>
+  <rect x="148.8" y="418" width="28" height="14" rx="2" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="184.8" y="429" fill="#5f6e7d" font-size="12">Lo que usted hace</text>
+  <polygon points="315.1,425 329.1,418 343.1,425 329.1,432" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="351.1" y="429" fill="#5f6e7d" font-size="12">Lo que revisa el sistema</text>
+  <line x1="518.7" y1="425" x2="546.7" y2="425" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#mi-perfil-flecha-acento)"/>
+  <text x="554.7" y="429" fill="#5f6e7d" font-size="12">Camino esperado</text>
+  <line x1="669.2" y1="425" x2="697.2" y2="425" stroke="#5f6e7d" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#mi-perfil-flecha)"/>
+  <text x="705.2" y="429" fill="#5f6e7d" font-size="12">Volver atrás</text>
+</svg>
+<!-- /diagrama:svg -->
+  </div>
+  <span class="deslizar">Deslice el diagrama hacia los lados para verlo completo.</span>
+  <figcaption>Mi perfil y Cerrar sesión están en el mismo menú: el de su cuenta, abajo a la izquierda.</figcaption>
+</figure>
+
+<h2>Antes de empezar</h2>
+<ul class="requisitos">
+  <li>Haber <strong>iniciado sesión</strong> (guía <a href="iniciar-sesion.html">1</a>).</li>
+  <li>Para cerrar sesión: <strong>guardar</strong> antes lo que estaba haciendo (guía <a href="guardar-borrador.html">8</a>).</li>
+</ul>
+
+<h2>Paso a paso</h2>
+<ol class="pasos">
+  <li>
+    <strong>Abra el menú de su cuenta</strong>
+    <p>Abajo a la izquierda está su nombre. Haga clic ahí: se abre un pequeño menú.</p>
+    <figure class="captura" style="max-width:479px">
+      <span class="anotada">
+        <img src="../capturas/primeros-pasos/13-menu-cuenta.png" alt="Menú de la cuenta abierto sobre la parte de abajo del menú lateral: arriba el nombre Héctor Fuentes Miranda y el rol Personal del establecimiento; debajo las opciones Mi perfil, Cambiar contraseña, Créditos y Cerrar sesión. Abajo a la izquierda, el botón con las iniciales HF y el nombre del usuario">
+        <span class="marca" style="left:25.1%;top:61.3%">1</span>
+        <span class="marca" style="left:92.1%;top:39.7%">2</span>
+        <span class="marca" style="left:92.1%;top:85.3%">3</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span>Su nombre y su rol: aquí se abre el menú.</span></li>
+      <li><span class="n">2</span><span><span class="ui">Mi perfil</span>.</span></li>
+      <li><span class="n">3</span><span><span class="ui">Cerrar sesión</span>.</span></li>
+    </ol>
+    <p>En el mismo menú están <span class="ui">Cambiar contraseña</span> (guía <a href="cambiar-contrasena.html">2</a>) y <span class="ui">Créditos</span>, con las fuentes de datos y los programas de terceros que usa SIRCOVA.</p>
+  </li>
+  <li>
+    <strong>Vea sus datos en <span class="ui">Mi perfil</span></strong>
+    <p>Elija <span class="ui">Mi perfil</span>. Arriba ve su nombre, su cargo, su rol y su lugar de trabajo. Debajo, sus datos están ordenados en partes:</p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/primeros-pasos/17-mi-perfil.png" alt="Pantalla Mi perfil de Héctor Fuentes Miranda, Personal del establecimiento del Centro de Salud San Marcos, con el botón Cambiar contraseña arriba a la derecha y un aviso amarillo: Faltan datos en su perfil: CUI. Debajo, cuatro partes: Datos personales, Contacto, Lugar de trabajo y Cuenta, y una fila Lo que puede hacer en SIRCOVA con botones a Registro de producción, Mis reportes, Rectificaciones y Alertas">
+        <span class="marca" style="left:28.2%;top:30.2%">1</span>
+        <span class="marca" style="left:31.2%;top:57.3%">2</span>
+        <span class="marca" style="left:85.4%;top:30.2%">3</span>
+        <span class="marca" style="left:66.6%;top:57.3%">4</span>
+        <span class="marca" style="left:25.1%;top:84.6%">5</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span><strong>Datos personales</strong>: nombres, apellidos, cargo y CUI.</span></li>
+      <li><span class="n">2</span><span><strong>Contacto</strong>: el correo y el teléfono con los que la DDRISS se comunica con usted.</span></li>
+      <li><span class="n">3</span><span><strong>Lugar de trabajo</strong>: su DDRISS, su municipio y su establecimiento. De esto depende qué reportes y qué datos puede ver.</span></li>
+      <li><span class="n">4</span><span><strong>Cuenta</strong>: su usuario, su rol, cuándo entró por última vez y cuándo se creó su cuenta.</span></li>
+      <li><span class="n">5</span><span><strong>Lo que puede hacer en SIRCOVA</strong>: botones a las pantallas que permite su rol.</span></li>
+    </ol>
+    <p>Junto al correo y al usuario hay un botón para copiarlos. Si un dato falta, dice <em>«Sin registrar»</em>.</p>
+  </li>
+  <li>
+    <strong>Si un dato está mal, avise al administrador</strong>
+    <p>Usted no puede cambiar estos datos. Como dice abajo la pantalla: <em>«Si algún dato no es correcto, pida al administrador del sistema de su DDRISS que lo corrija.»</em></p>
+  </li>
+  <li>
+    <strong>Cierre la sesión al terminar</strong>
+    <p>Abra otra vez el menú de su cuenta y elija <span class="ui">Cerrar sesión</span> (marca 3 del paso 1). El sistema lo regresa a la pantalla <em>Iniciar sesión</em>.</p>
+    <p>Si tenía cantidades sin guardar en un reporte, el sistema le avisa antes de salir:</p>
+    <figure class="captura" style="max-width:440px">
+      <img src="../capturas/primeros-pasos/18-cerrar-con-cambios.png" alt="Ventana Hay cambios sin guardar con el texto Si cierra sesión ahora, se pierden los cambios sin guardar, y los botones Seguir editando y Cerrar sesión sin guardar">
+    </figure>
+    <ul>
+      <li><span class="ui">Seguir editando</span>: vuelve a la pantalla donde estaba. Guarde con <span class="ui">Guardar borrador</span> y después cierre sesión.</li>
+      <li><span class="ui">Cerrar sesión sin guardar</span>: sale y <strong>pierde</strong> esos cambios.</li>
+    </ul>
+  </li>
+</ol>
+<div class="aviso consejo">
+  <span class="t">Cierre sesión aunque solo vaya a cerrar el navegador</span>
+  <p>Si solo cierra la ventana, su sesión puede quedar abierta un rato. En una computadora que usan otras personas, use siempre <span class="ui">Cerrar sesión</span>.</p>
+</div>
+
+<h2>Si algo sale mal</h2>
+<div class="problemas">
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Faltan datos en su perfil: CUI. El administrador del sistema de su DDRISS puede registrarlos.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Al registro de su cuenta le falta ese dato. Pida al administrador del sistema que lo agregue. Mientras tanto puede usar el sistema con normalidad.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">Usted</span><p>Su nombre, su cargo, su establecimiento o su rol están mal.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Avise al administrador del sistema de su DDRISS. Es importante corregir el establecimiento y el rol, porque de ellos depende qué reportes ve.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>No se pudo cargar su perfil: … (con el botón <span class="ui">Reintentar</span>)</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Revise la conexión a internet y presione <span class="ui">Reintentar</span>.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>No se pudo copiar.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>El navegador no dejó copiar. Seleccione el dato con el mouse y cópielo con <span class="ui">Ctrl</span> + <span class="ui">C</span>.</p></div>
+  </div>
+</div>
+</main>
+<script src="../assets/js/indice.js"></script>
+<script src="../assets/js/manual.js"></script>
+</body>
+</html>

@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consultar los indicadores · Manual de SIRCOVA</title>
+<link rel="icon" href="../assets/img/sircova.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/manual.css">
+</head>
+<body data-raiz="../" data-tipo="tarea" data-id="consultar-indicadores">
+<main>
+<!-- Capturas: node _herramientas/guiones/19-23-consulta.mjs (desde manual/), parte «Guía 19» -->
+<h2>El proceso de un vistazo</h2>
+<figure class="diagrama">
+  <div class="lienzo">
+<!-- diagrama:svg -->
+<svg viewBox="0 0 856 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="consultar-indicadores-title consultar-indicadores-desc" font-family="'IBM Plex Sans', system-ui, sans-serif">
+  <title id="consultar-indicadores-title">Consultar los indicadores</title>
+  <desc id="consultar-indicadores-desc">Usted abre Indicadores y elige el año, el mes de corte y la vacuna. Si el mes ya tiene indicadores calculados, elige la pestaña que quiere ver, como Avance, Brecha o Cobertura, y lee la tabla y las gráficas: los colores dicen qué municipios van bien y cuáles van atrasados. Si el mes todavía no tiene cálculo, el revisor, Epidemiología o el Administrador presionan Calcular indicadores, o usted elige otro mes.</desc>
+  <defs>
+    <marker id="consultar-indicadores-flecha" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5f6e7d"/></marker>
+    <marker id="consultar-indicadores-flecha-acento" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6fa6"/></marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#ffffff"/>
+
+  <!-- Flechas (antes que los nodos) -->
+  <path d="M166 88 L190 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#consultar-indicadores-flecha)"/>
+  <path d="M350 88 L372 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#consultar-indicadores-flecha)"/>
+  <path d="M540 88 L562 88" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#consultar-indicadores-flecha-acento)"/>
+  <path d="M708 88 L730 88" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#consultar-indicadores-flecha-acento)"/>
+  <path d="M456 136 L456 192" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#consultar-indicadores-flecha)"/>
+  <path d="M354 224 L278 224 Q270 224 270 216 L270 124" fill="none" stroke="#5f6e7d" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#consultar-indicadores-flecha)"/>
+
+  <!-- Etiquetas de flechas y notas -->
+  <rect x="538.6" y="64" width="24.8" height="16" rx="2" fill="#ffffff"/>
+  <text x="551" y="76" fill="#2f6fa6" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SÍ</text>
+  <rect x="459.6" y="156" width="24.8" height="16" rx="2" fill="#ffffff"/>
+  <text x="472" y="168" fill="#5f6e7d" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">NO</text>
+  <text x="700" y="214" fill="#5f6e7d" font-size="12" font-style="italic" text-anchor="middle">Calcular: solo el revisor,</text>
+  <text x="700" y="229" fill="#5f6e7d" font-size="12" font-style="italic" text-anchor="middle">Epidemiología y el Administrador</text>
+
+  <!-- Nodos -->
+  <rect x="16" y="52" width="150" height="72" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="91" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Abra</text>
+  <text x="91" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Indicadores</text>
+  <text x="91" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">menú de la izquierda</text>
+
+  <rect x="190" y="52" width="160" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="270" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Elija año, mes</text>
+  <text x="270" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">y vacuna</text>
+  <text x="270" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">filtros de arriba</text>
+
+  <polygon points="456,40 540,88 456,136 372,88" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="456" y="85" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">¿El mes ya</text>
+  <text x="456" y="102" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">tiene cálculo?</text>
+
+  <rect x="562" y="52" width="146" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="635" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Elija la</text>
+  <text x="635" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">pestaña</text>
+  <text x="635" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">Avance, Brecha…</text>
+
+  <rect x="730" y="52" width="110" height="72" rx="20" fill="rgba(90,160,208,0.12)" stroke="#2f6fa6" stroke-width="1.4"/>
+  <text x="785" y="84" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Lea la tabla</text>
+  <text x="785" y="102" fill="#5f6e7d" font-size="12" text-anchor="middle">y las gráficas</text>
+
+  <rect x="354" y="192" width="200" height="64" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="454" y="220" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">«Calcular indicadores»</text>
+  <text x="454" y="238" fill="#5f6e7d" font-size="12" text-anchor="middle">u otro mes</text>
+
+  <!-- Leyenda -->
+  <line x1="16" y1="290" x2="840" y2="290" stroke="rgba(44,70,96,0.12)" stroke-width="1"/>
+  <rect x="16" y="304" width="28" height="14" rx="7" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="52" y="315" fill="#5f6e7d" font-size="12">Inicio o fin</text>
+  <rect x="148.8" y="304" width="28" height="14" rx="2" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="184.8" y="315" fill="#5f6e7d" font-size="12">Lo que usted hace</text>
+  <polygon points="315.1,311 329.1,304 343.1,311 329.1,318" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="351.1" y="315" fill="#5f6e7d" font-size="12">Lo que revisa usted</text>
+  <line x1="489.20000000000005" y1="311" x2="517.2" y2="311" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#consultar-indicadores-flecha-acento)"/>
+  <text x="525.2" y="315" fill="#5f6e7d" font-size="12">Camino esperado</text>
+  <line x1="639.7" y1="311" x2="667.7" y2="311" stroke="#5f6e7d" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#consultar-indicadores-flecha)"/>
+  <text x="675.7" y="315" fill="#5f6e7d" font-size="12">Volver a intentar</text>
+</svg>
+<!-- /diagrama:svg -->
+  </div>
+  <span class="deslizar">Deslice el diagrama hacia los lados para verlo completo.</span>
+  <figcaption>Elija el mes y la vacuna, después la pestaña, y lea las gráficas y la tabla: los colores dicen qué municipios van bien y cuáles van atrasados.</figcaption>
+</figure>
+
+<h2>Antes de empezar</h2>
+<ul class="requisitos">
+  <li>Ver <span class="ui">Indicadores</span> en el menú de la izquierda. Lo ven el revisor de la DDRISS, Epidemiología, el Administrador y las Autoridades.</li>
+  <li>Saber qué mes quiere ver. Las cifras siempre van <strong>de enero hasta ese mes</strong>: si elige agosto, suman de enero a agosto.</li>
+  <li>Que ese mes tenga los indicadores calculados. El sistema los calcula solo, por ejemplo al cerrar el mes (guía <a href="cerrar-periodo.html">17</a>).</li>
+</ul>
+
+<h2>Paso a paso</h2>
+<ol class="pasos">
+  <li>
+    <strong>Abra <span class="ui">Indicadores</span></strong>
+    <p>En el menú de la izquierda, presione <span class="ui">Indicadores</span>. La pantalla abre con el mes anterior al de hoy:</p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/consulta/90-indicadores.png" alt="Pantalla Indicadores. Título Avance de Hexavalente: dosis acumuladas de enero a agosto de 2026, por municipio de residencia. A la derecha, los botones Exportar Excel y Calcular indicadores. Filtros 2026, agosto, Hexavalente, Todas las redes, Todos los distritos y Todos (30). Una tarjeta dice Calculada el 15/12/2026 10:16, Rectificación. Debajo, las pestañas Avance, Brecha, Cobertura, Deserción, Proyección, Redes y Producción">
+        <span class="marca" style="left:23.6%;top:50%">1</span>
+        <span class="marca" style="left:35.9%;top:50%">2</span>
+        <span class="marca" style="left:50.3%;top:50%">3</span>
+        <span class="marca" style="left:66.5%;top:50%">4</span>
+        <span class="marca" style="left:35.1%;top:60.8%">5</span>
+        <span class="marca" style="left:56.5%;top:76.6%">6</span>
+        <span class="marca" style="left:60.6%;top:92.4%">7</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span><span class="ui">Año</span>.</span></li>
+      <li><span class="n">2</span><span><span class="ui">Mes de corte</span>: el último mes que se suma.</span></li>
+      <li><span class="n">3</span><span><span class="ui">Vacuna</span>.</span></li>
+      <li><span class="n">4</span><span><span class="ui">Red</span> y, a su lado, <span class="ui">Distrito</span>: para ver solo los municipios de una red o de un distrito.</span></li>
+      <li><span class="n">5</span><span><span class="ui">Municipios</span>: para elegir uno o varios.</span></li>
+      <li><span class="n">6</span><span>Cuándo se calcularon los indicadores del mes, quién y por qué.</span></li>
+      <li><span class="n">7</span><span>Las pestañas: qué quiere medir.</span></li>
+    </ol>
+  </li>
+  <li>
+    <strong>Elija el mes y la vacuna</strong>
+    <p>Elija el <span class="ui">Año</span>, el <span class="ui">Mes de corte</span> y la <span class="ui">Vacuna</span>. La pantalla cambia sola; no hay que presionar ningún botón.</p>
+    <p>Para ver solo una parte del departamento, elija una <span class="ui">Red</span> o un <span class="ui">Distrito</span>. También puede presionar <span class="ui">Todos (30)</span> y marcar los municipios que quiere ver; para volver a ver todos, presione <span class="ui">Todos</span> en esa misma lista.</p>
+    <div class="aviso nota">
+      <span class="t">Autoridades nacionales</span>
+      <p>Si su cuenta no es de una DDRISS, al principio de los filtros aparece la lista <span class="ui">DDRISS</span>. La pantalla abre con la primera; elija la que quiere ver.</p>
+    </div>
+  </li>
+  <li>
+    <strong>Revise que el mes tenga cálculo</strong>
+    <p>Debajo de los filtros, la tarjeta dice cuándo se calcularon los indicadores. Si algún mes de enero al mes elegido todavía no está cerrado, la tarjeta lo avisa:</p>
+    <figure class="captura" style="max-width:640px">
+      <img src="../capturas/consulta/91-corrida-parcial.png" alt="Tarjeta del cálculo de noviembre de 2026: Calculada el 15/12/2026 10:16, Rectificación. Debajo, en amarillo: Cálculo parcial. Septiembre no está cerrado: solo se cuentan los reportes ya cerrados">
+      <figcaption>Noviembre: septiembre sigue sin cerrar, así que sus reportes todavía no cuentan.</figcaption>
+    </figure>
+    <p>En ese caso, las cifras pueden subir cuando se cierre ese mes. Las gráficas lo marcan con la palabra <em>PRELIMINAR</em> de fondo.</p>
+    <p>Si en lugar de las cifras dice <em>«Este mes todavía no tiene indicadores calculados.»</em>, elija otro mes. El revisor, Epidemiología y el Administrador también pueden calcularlo: presione <span class="ui">Calcular indicadores</span>, arriba a la derecha.</p>
+    <figure class="captura" style="max-width:384px">
+      <img src="../capturas/consulta/95-calcular.png" alt="Ventana Calcular indicadores: Se calculan los indicadores que aplican a su DDRISS, con las dosis acumuladas de enero al mes elegido. El cálculo nuevo reemplaza al anterior del mismo mes. Listas Año 2026 y Mes de corte agosto. Botones Cancelar y Calcular">
+    </figure>
+    <p>Elija el <span class="ui">Año</span> y el <span class="ui">Mes de corte</span> y presione <span class="ui">Calcular</span>. Mientras calcula, el botón dice <em>«Calculando…»</em>. Al terminar, aparece un aviso como <em>«Indicadores de agosto de 2026 calculados: … resultados.»</em></p>
+    <div class="aviso importante">
+      <span class="t">El cálculo nuevo reemplaza al anterior</span>
+      <p>Calcule solo cuando haga falta, por ejemplo si el mes no tiene cálculo. Si algún mes no está cerrado, la ventana lo avisa antes de calcular.</p>
+    </div>
+  </li>
+  <li>
+    <strong>Elija la pestaña</strong>
+    <p>Cada pestaña mide algo distinto:</p>
+    <ul>
+      <li><span class="ui">Avance</span>: cuántas dosis lleva cada municipio contra las que debería llevar a ese mes (la meta del mes).</li>
+      <li><span class="ui">Brecha</span>: cuántas dosis le faltan para la meta.</li>
+      <li><span class="ui">Cobertura</span>: qué parte de la población ya está vacunada. Aquí también puede comparar con otros años (paso 7).</li>
+      <li><span class="ui">Deserción</span>: cuántas personas recibieron la primera dosis pero no la última.</li>
+      <li><span class="ui">Proyección</span>: si, al ritmo de hoy, el municipio llegará a la meta en diciembre.</li>
+      <li><span class="ui">Redes</span>: la cobertura de cada red de municipios.</li>
+      <li><span class="ui">Producción</span>: las dosis que aplicó cada municipio o establecimiento, sin importar dónde vive la persona. Tiene sus propios filtros.</li>
+    </ul>
+    <p>Si la vacuna tiene más de un indicador de ese tipo, aparece la lista <span class="ui">Indicador</span> para elegir cuál ver.</p>
+  </li>
+  <li>
+    <strong>Vea las gráficas</strong>
+    <p>Debajo de las pestañas hay gráficas. La de cada municipio ordena las barras de mayor a menor; la línea punteada es la meta:</p>
+    <figure class="captura" style="max-width:568px">
+      <span class="anotada">
+        <img src="../capturas/consulta/93-grafica.png" alt="Gráfica Avance por municipio: Avance de Hexavalente 3.ª dosis contra la meta del mes. Mayor: Esquipulas Palo Gordo (106.1 %). Menor: Tajumulco (66.9 %). Colores Verde, Amarillo y Rojo. Barras horizontales por municipio y una línea punteada en Meta 100.0 %">
+        <span class="marca" style="left:82.5%;top:20.5%">1</span>
+        <span class="marca" style="left:36.4%;top:27.4%">2</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span>El municipio que va mejor y el que va más atrasado.</span></li>
+      <li><span class="n">2</span><span>Qué significa cada color.</span></li>
+    </ol>
+  </li>
+  <li>
+    <strong>Lea la tabla</strong>
+    <p>Más abajo está la tabla, con una fila por municipio. La primera fila es el total de toda la DDRISS:</p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/consulta/92-avance-tabla.png" alt="Aviso en amarillo: 3 municipios con cobertura mayor al 100 %: El Rodeo, Esquipulas Palo Gordo, San Marcos. Revise la población (denominador) o los registros. Tabla con las columnas Municipio, Dosis acumuladas, Meta del mes, Dosis que faltan, Meta, Avance y Cumple. Total de la DDRISS: 13,680 dosis, meta del mes 16,367, faltan 2,687, avance 83.6 % en amarillo, Cumple No. Ayutla 82.9 % en amarillo, Catarina 90.0 % en verde, Comitancillo 75.4 % en rojo. El Rodeo: 0 (+6 de excedente), 102.8 % en verde con un triángulo de advertencia y Cumple Sí">
+        <span class="marca" style="left:96.6%;top:8.1%">1</span>
+        <span class="marca" style="left:19.5%;top:31%">2</span>
+        <span class="marca" style="left:83%;top:41.3%">3</span>
+        <span class="marca" style="left:97.5%;top:41.3%">4</span>
+        <span class="marca" style="left:54.5%;top:92%">5</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span>Un aviso cuando algún municipio pasa del 100 % (vea «Si algo sale mal»).</span></li>
+      <li><span class="n">2</span><span>El total de toda la DDRISS.</span></li>
+      <li><span class="n">3</span><span>El valor con su color: verde va bien, amarillo está cerca y rojo va atrasado.</span></li>
+      <li><span class="n">4</span><span><span class="ui">Cumple</span>: <em>Sí</em> si ya llegó a la meta.</span></li>
+      <li><span class="n">5</span><span>Un municipio que ya pasó la meta: dice cuántas dosis de más tiene. Si pasa del 100 %, lleva un triángulo de advertencia.</span></li>
+    </ol>
+    <p>Los rangos de colores los configura Epidemiología (guía <a href="configurar-indicadores.html">24</a>). Si un municipio dice <em>Sin población</em>, no tiene población registrada y no se puede calcular.</p>
+  </li>
+  <li>
+    <strong>Compare con otros años (pestaña <span class="ui">Cobertura</span>)</strong>
+    <p>En la pestaña <span class="ui">Cobertura</span>, entre las gráficas y la tabla, está la tarjeta <span class="ui">Comparar periodos</span>:</p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/consulta/94-comparar.png" alt="Tarjeta Comparar periodos, Hexavalente, Total de la DDRISS. Botones Por año y Por mes, y la lista 2 años. Texto: A agosto: 2026 55.7 % contra 2025 53.8 % (+1.9 pp). Gráfica de líneas de enero a diciembre: 2025 en naranja y 2026 en azul, con la palabra PRELIMINAR de fondo">
+        <span class="marca" style="left:14.7%;top:20.1%">1</span>
+        <span class="marca" style="left:81.8%;top:20.1%">2</span>
+        <span class="marca" style="left:32.3%;top:28.2%">3</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span><span class="ui">Por año</span>: una línea por año, mes por mes. <span class="ui">Por mes</span>: compara meses sueltos, por ejemplo agosto de este año con agosto del año pasado.</span></li>
+      <li><span class="n">2</span><span>Qué años o meses comparar.</span></li>
+      <li><span class="n">3</span><span>El resumen. <em>pp</em> quiere decir «puntos»: <em>+1.9 pp</em> es 1.9 puntos más que el año anterior.</span></li>
+    </ol>
+    <p>Debajo de la gráfica, una tabla da las mismas cifras. Si alguna cifra sale de un cálculo parcial, la tabla dice <em>(parcial)</em> a su lado y la gráfica lleva la palabra <em>PRELIMINAR</em> de fondo, como en la imagen.</p>
+  </li>
+</ol>
+<div class="aviso consejo">
+  <span class="t">Para ver los municipios en el mapa</span>
+  <p>El <span class="ui">Mapa territorial</span> pinta cada municipio con los mismos colores (guía <a href="mapa-territorial.html">21</a>). Para guardar la tabla en Excel, vea la guía <a href="exportar-indicadores.html">20</a>.</p>
+</div>
+
+<h2>Si algo sale mal</h2>
+<div class="problemas">
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Este mes todavía no tiene indicadores calculados.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Elija otro mes. Si usted tiene el botón <span class="ui">Calcular indicadores</span>, puede calcularlo (paso 3). Si no lo tiene, pida a Epidemiología que lo calcule.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Cálculo parcial. … no está cerrado: solo se cuentan los reportes ya cerrados.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>No es un error. Ese mes todavía no se cierra, así que las cifras pueden subir. Cuando se cierre (guía <a href="cerrar-periodo.html">17</a>), el sistema vuelve a calcular.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>… municipios con cobertura mayor al 100 %: … Revise la población (denominador) o los registros.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Puede que la población registrada de esos municipios sea menor que la real, o que algún reporte tenga dosis de más. Avise a Epidemiología para que revise la población (guía <a href="poblacion-objetivo.html">36</a>) o los reportes.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Sin población (en una fila de la tabla)</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Ese municipio no tiene población registrada para el año. Avise a Epidemiología o al Administrador (guía <a href="poblacion-objetivo.html">36</a>).</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>La corrida no tiene un indicador de … de …</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Esa vacuna no se mide en esa pestaña. Elija otra pestaña u otra vacuna.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>La DDRISS no tiene redes activas. Se crean en Administración · Redes.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Todavía no hay redes de municipios. Las crea Epidemiología o el Administrador (guía <a href="redes-municipios.html">25</a>).</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Elija al menos dos periodos con cálculo para comparar.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>En <span class="ui">Comparar periodos</span>, elija dos años o dos meses que tengan cálculo.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>No se pudieron cargar los indicadores: … (con el botón <span class="ui">Reintentar</span>)</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Presione <span class="ui">Reintentar</span>. Si vuelve a salir, revise su conexión a internet y espere unos minutos.</p></div>
+  </div>
+</div>
+</main>
+<script src="../assets/js/indice.js"></script>
+<script src="../assets/js/manual.js"></script>
+</body>
+</html>

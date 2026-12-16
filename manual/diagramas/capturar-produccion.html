@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Capturar la producción por vacuna · diagrama</title>
+  <!-- Fuente del diagrama de la guía guias/capturar-produccion.html. Colores de SIRCOVA (PLAN.md, sección 9).
+       Sin fuentes externas: IBM Plex Sans la pone la página del manual (aquí cae a la del sistema).
+       Para actualizar la guía: node _herramientas/insertar-diagramas.js -->
+  <style>
+    body { margin: 0; padding: 32px; background: #f5f8fb; font-family: "IBM Plex Sans", system-ui, sans-serif; }
+    .lienzo { max-width: 920px; margin: 0 auto; background: #fff; border: 1px solid #e0e7ef; border-radius: 12px; padding: 16px; }
+    svg { display: block; width: 100%; height: auto; }
+  </style>
+</head>
+<body>
+<div class="lienzo">
+<!-- diagrama:svg -->
+<svg viewBox="0 0 856 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="capturar-produccion-title capturar-produccion-desc" font-family="'IBM Plex Sans', system-ui, sans-serif">
+  <title id="capturar-produccion-title">Capturar la producción por vacuna</title>
+  <desc id="capturar-produccion-desc">Con el reporte abierto, usted elige una vacuna con los botones de arriba y escribe las dosis aplicadas en las tarjetas A, B y C, con 0 donde no hubo. Repite con cada vacuna. Cuando no quedan vacunas, guarda el borrador.</desc>
+  <defs>
+    <marker id="capturar-produccion-flecha" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5f6e7d"/></marker>
+    <marker id="capturar-produccion-flecha-acento" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6fa6"/></marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#ffffff"/>
+
+  <!-- Flechas (antes que los nodos) -->
+  <path d="M152 88 L176 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#capturar-produccion-flecha)"/>
+  <path d="M326 88 L350 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#capturar-produccion-flecha)"/>
+  <path d="M514 88 L538 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#capturar-produccion-flecha)"/>
+  <path d="M666 88 L690 88" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#capturar-produccion-flecha-acento)"/>
+  <path d="M602 136 L602 168 Q602 176 594 176 L259 176 Q251 176 251 168 L251 120" fill="none" stroke="#5f6e7d" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#capturar-produccion-flecha)"/>
+
+  <!-- Etiquetas de flechas y notas -->
+  <rect x="665.6" y="64" width="24.8" height="16" rx="2" fill="#ffffff"/>
+  <text x="678" y="76" fill="#2f6fa6" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">NO</text>
+  <rect x="605.6" y="150" width="24.8" height="16" rx="2" fill="#ffffff"/>
+  <text x="618" y="162" fill="#5f6e7d" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SÍ</text>
+  
+
+  <!-- Nodos -->
+  <rect x="16" y="52" width="136" height="72" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="84" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Abra el</text>
+  <text x="84" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">reporte</text>
+  <text x="84" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">del mes</text>
+
+  <rect x="176" y="56" width="150" height="64" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="251" y="84" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Elija una vacuna</text>
+  <text x="251" y="102" fill="#5f6e7d" font-size="12" text-anchor="middle">botones de arriba</text>
+
+  <rect x="350" y="52" width="164" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="432" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Escriba las dosis</text>
+  <text x="432" y="94" fill="#5f6e7d" font-size="12" text-anchor="middle">tarjetas A, B y C</text>
+  <text x="432" y="110" fill="#5f6e7d" font-size="12" text-anchor="middle">0 si no hubo</text>
+
+  <polygon points="602,40 666,88 602,136 538,88" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="602" y="85" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">¿Quedan</text>
+  <text x="602" y="102" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">vacunas?</text>
+
+  <rect x="690" y="52" width="150" height="72" rx="20" fill="rgba(90,160,208,0.12)" stroke="#2f6fa6" stroke-width="1.4"/>
+  <text x="765" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Guarde el</text>
+  <text x="765" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">borrador</text>
+  <text x="765" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">guía 8</text>
+
+  <!-- Leyenda -->
+  <line x1="16" y1="220" x2="840" y2="220" stroke="rgba(44,70,96,0.12)" stroke-width="1"/>
+  <rect x="16" y="234" width="28" height="14" rx="7" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="52" y="245" fill="#5f6e7d" font-size="12">Inicio o fin</text>
+  <rect x="148.8" y="234" width="28" height="14" rx="2" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="184.8" y="245" fill="#5f6e7d" font-size="12">Lo que usted hace</text>
+  <polygon points="315.1,241 329.1,234 343.1,241 329.1,248" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="351.1" y="245" fill="#5f6e7d" font-size="12">Lo que revisa el sistema</text>
+  <line x1="518.7" y1="241" x2="546.7" y2="241" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#capturar-produccion-flecha-acento)"/>
+  <text x="554.7" y="245" fill="#5f6e7d" font-size="12">Camino esperado</text>
+  <line x1="669.2" y1="241" x2="697.2" y2="241" stroke="#5f6e7d" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#capturar-produccion-flecha)"/>
+  <text x="705.2" y="245" fill="#5f6e7d" font-size="12">Siguiente vacuna</text>
+</svg>
+<!-- /diagrama:svg -->
+</div>
+</body>
+</html>

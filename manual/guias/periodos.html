@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abrir y gestionar los periodos · Manual de SIRCOVA</title>
+<link rel="icon" href="../assets/img/sircova.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/manual.css">
+</head>
+<body data-raiz="../" data-tipo="tarea" data-id="periodos">
+<main>
+<!-- Capturas: node _herramientas/guiones/35-periodos.mjs (desde manual/), capturas 230 a 234 -->
+<h2>El proceso de un vistazo</h2>
+<figure class="diagrama">
+  <div class="lienzo">
+<!-- diagrama:svg -->
+<svg viewBox="0 0 856 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="periodos-title periodos-desc" font-family="'IBM Plex Sans', system-ui, sans-serif">
+  <title id="periodos-title">Abrir y gestionar los periodos</title>
+  <desc id="periodos-desc">Usted abre Administración, Periodos y elige el año. Si el mes todavía dice Sin abrir, presiona Abrir en su fila, revisa la fecha límite de envío y presiona Abrir mes. Si el mes ya está abierto o en cierre, presiona Cambiar fecha límite, escribe la nueva fecha y presiona Guardar. Desde ese momento los establecimientos de su DDRISS pueden reportar ese mes hasta la fecha límite.</desc>
+  <defs>
+    <marker id="periodos-flecha" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5f6e7d"/></marker>
+    <marker id="periodos-flecha-acento" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6fa6"/></marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#ffffff"/>
+
+  <!-- Flechas (antes que los nodos) -->
+  <path d="M156 88 L174 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#periodos-flecha)"/>
+  <path d="M306 88 L336 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#periodos-flecha)"/>
+  <path d="M240 136 L240 208 Q240 216 248 216 L336 216" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#periodos-flecha)"/>
+  <path d="M496 88 L518 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#periodos-flecha)"/>
+  <path d="M496 216 L518 216" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#periodos-flecha)"/>
+  <path d="M674 88 L696 88" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#periodos-flecha-acento)"/>
+  <path d="M674 216 L760 216 Q768 216 768 208 L768 124" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#periodos-flecha-acento)"/>
+
+  <!-- Etiquetas de flechas y notas -->
+  <rect x="308.6" y="64" width="24.8" height="16" rx="2" fill="#ffffff"/>
+  <text x="321" y="76" fill="#5f6e7d" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">NO</text>
+  <rect x="275.6" y="192" width="24.8" height="16" rx="2" fill="#ffffff"/>
+  <text x="288" y="204" fill="#5f6e7d" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SÍ</text>
+  
+
+  <!-- Nodos -->
+  <rect x="16" y="52" width="140" height="72" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="86" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Abra</text>
+  <text x="86" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Periodos</text>
+  <text x="86" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">y elija el año</text>
+
+  <polygon points="240,40 306,88 240,136 174,88" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="240" y="85" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">¿Ya está</text>
+  <text x="240" y="102" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">abierto?</text>
+
+  <rect x="336" y="52" width="160" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="416" y="84" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">«Abrir»</text>
+  <text x="416" y="102" fill="#5f6e7d" font-size="12" text-anchor="middle">en la fila del mes</text>
+
+  <rect x="336" y="180" width="160" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="416" y="204" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">«Cambiar</text>
+  <text x="416" y="221" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">fecha límite»</text>
+  <text x="416" y="239" fill="#5f6e7d" font-size="12" text-anchor="middle">en la fila del mes</text>
+
+  <rect x="518" y="52" width="156" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="596" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Revise la</text>
+  <text x="596" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">fecha límite</text>
+  <text x="596" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">y «Abrir mes»</text>
+
+  <rect x="518" y="180" width="156" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="596" y="204" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Escriba la</text>
+  <text x="596" y="221" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">nueva fecha</text>
+  <text x="596" y="239" fill="#5f6e7d" font-size="12" text-anchor="middle">y «Guardar»</text>
+
+  <rect x="696" y="52" width="144" height="72" rx="20" fill="rgba(90,160,208,0.12)" stroke="#2f6fa6" stroke-width="1.4"/>
+  <text x="768" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Ya pueden</text>
+  <text x="768" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">reportar</text>
+  <text x="768" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">hasta esa fecha</text>
+
+  <!-- Leyenda -->
+  <line x1="16" y1="290" x2="840" y2="290" stroke="rgba(44,70,96,0.12)" stroke-width="1"/>
+  <rect x="16" y="304" width="28" height="14" rx="7" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="52" y="315" fill="#5f6e7d" font-size="12">Inicio o fin</text>
+  <rect x="148.8" y="304" width="28" height="14" rx="2" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="184.8" y="315" fill="#5f6e7d" font-size="12">Lo que usted hace</text>
+  <polygon points="315.1,311 329.1,304 343.1,311 329.1,318" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="351.1" y="315" fill="#5f6e7d" font-size="12">Lo que decide usted</text>
+  <line x1="489.20000000000005" y1="311" x2="517.2" y2="311" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#periodos-flecha-acento)"/>
+  <text x="525.2" y="315" fill="#5f6e7d" font-size="12">Camino esperado</text>
+</svg>
+<!-- /diagrama:svg -->
+  </div>
+  <span class="deslizar">Deslice el diagrama hacia los lados para verlo completo.</span>
+  <figcaption>Cada mes se abre aparte. Al abrirlo usted fija la fecha límite de envío; después la puede cambiar mientras el mes no esté cerrado.</figcaption>
+</figure>
+
+<h2>Antes de empezar</h2>
+<ul class="requisitos">
+  <li>Entrar con la cuenta del <strong>Administrador</strong> o del <strong>revisor de la DDRISS</strong>.</li>
+  <li>Saber que el <strong>calendario es común</strong> a todas las DDRISS, pero el estado de cada mes y su fecha límite son <strong>solo de su DDRISS</strong>.</li>
+  <li>Saber cómo avanza un mes: <em>Sin abrir</em> → <em>Abierto</em> → <em>En cierre</em> (el día después de la fecha límite, solo) → <em>Cerrado</em> (lo cierra el revisor, guía <a href="cerrar-periodo.html">17</a>).</li>
+</ul>
+
+<h2>Paso a paso</h2>
+<ol class="pasos">
+  <li>
+    <strong>Abra Periodos</strong>
+    <p>En el menú de la izquierda, abra <span class="ui">Administración</span> y elija <span class="ui">Periodos</span>. Se ve el año actual:</p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/administracion/230-periodos.png" alt="Página Periodos. Tarjeta Periodos de reporte: El calendario es común; el estado y la fecha límite son de su DDRISS. Botón Crear año y selector de año en 2026. Tabla con las columnas Mes, Del – al, Fecha límite de envío, Estado y Acciones: de enero a agosto, octubre y noviembre están Cerrado y no tienen acciones; septiembre, con fecha límite 10/10/2026, está En cierre y tiene el botón Cambiar fecha límite; diciembre, con fecha límite 10/01/2027, está Abierto y tiene el botón Cambiar fecha límite">
+        <span class="marca" style="left:84.5%;top:24.6%">1</span>
+        <span class="marca" style="left:19.5%;top:32.1%">2</span>
+        <span class="marca" style="left:73.5%;top:80.8%">3</span>
+        <span class="marca" style="left:80.5%;top:95.6%">4</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span><span class="ui">Crear año</span>: agrega al calendario los meses de un año que falta (paso 4).</span></li>
+      <li><span class="n">2</span><span>El año que se ve. Cámbielo aquí para ver otro.</span></li>
+      <li><span class="n">3</span><span><span class="ui">Estado</span> del mes en su DDRISS: <em>Sin abrir</em>, <em>Abierto</em>, <em>En cierre</em> o <em>Cerrado</em>.</span></li>
+      <li><span class="n">4</span><span><span class="ui">Cambiar fecha límite</span>: en los meses abiertos o en cierre (paso 3).</span></li>
+    </ol>
+    <div class="aviso nota"><span class="t">Nota</span><p>Un mes <em>Cerrado</em> no tiene botones: ya no se puede cambiar, solo rectificar sus reportes.</p></div>
+  </li>
+  <li>
+    <strong>Abra un mes</strong>
+    <p>Elija el año del mes. Los meses que todavía no se abren dicen <em>Sin abrir</em> y tienen el botón <span class="ui">Abrir</span>:</p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/administracion/231-anio-sin-abrir.png" alt="Selector de año en 2027 y la tabla de periodos: enero, febrero, marzo y abril de 2027, sin fecha límite, con el estado Sin abrir y el botón Abrir">
+        <span class="marca" style="left:82.5%;top:44.3%">1</span>
+        <span class="marca" style="left:88.5%;top:44.3%">2</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span><em>Sin abrir</em>: los establecimientos todavía no pueden reportar este mes.</span></li>
+      <li><span class="n">2</span><span><span class="ui">Abrir</span>: para abrir ese mes.</span></li>
+    </ol>
+    <p>Presione <span class="ui">Abrir</span> en la fila del mes. Se abre una ventana con la fecha límite ya puesta: el día 10 del mes siguiente.</p>
+    <figure class="captura" style="max-width:412px">
+      <span class="anotada">
+        <img src="../capturas/administracion/232-abrir-mes.png" alt="Ventana Abrir Enero 2027: Al abrirlo, los establecimientos de su DDRISS pueden reportar este mes hasta la fecha límite. Fecha límite de envío 10/02/2027. Botones Cancelar y Abrir mes">
+        <span class="marca" style="left:51%;top:45%">1</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span><span class="ui">Fecha límite de envío</span>: el último día para enviar el reporte. Cámbiela si su DDRISS acordó otra.</span></li>
+    </ol>
+    <p>Presione <span class="ui">Abrir mes</span>. El sistema dice, por ejemplo, <em>«Enero 2027 abierto; fecha límite 10/02/2027.»</em> El mes pasa a <em>Abierto</em>.</p>
+    <div class="aviso importante"><span class="t">Importante</span><p>Desde ese momento los establecimientos de su DDRISS ya pueden reportar el mes. Abra cada mes cuando corresponda, no todos de una vez.</p></div>
+  </li>
+  <li>
+    <strong>Cambie la fecha límite</strong>
+    <p>Si hay que dar más tiempo, presione <span class="ui">Cambiar fecha límite</span> en la fila del mes. Escriba la nueva fecha y presione <span class="ui">Guardar</span>:</p>
+    <figure class="captura" style="max-width:412px">
+      <span class="anotada">
+        <img src="../capturas/administracion/233-cambiar-fecha.png" alt="Ventana Cambiar la fecha límite de Septiembre 2026: La fecha límite es solo la de su DDRISS. Si la nueva fecha es hoy o posterior, el mes vuelve a Abierto y los establecimientos pueden enviar de nuevo. Fecha límite de envío 10/10/2026. Botones Cancelar y Guardar">
+        <span class="marca" style="left:51%;top:51.7%">1</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span>La nueva fecha límite. Debe ser después del último día del mes.</span></li>
+    </ol>
+    <p>El sistema dice, por ejemplo, <em>«Fecha límite de Septiembre 2026 cambiada al 20/12/2026.»</em></p>
+    <div class="aviso consejo"><span class="t">Consejo</span><p>Si el mes ya estaba <em>En cierre</em> y la nueva fecha es hoy o después, el mes <strong>vuelve a Abierto</strong> y los establecimientos pueden enviar otra vez. El sistema lo avisa con <em>«El mes volvió a Abierto.»</em></p></div>
+  </li>
+  <li>
+    <strong>Agregue un año al calendario</strong>
+    <p>Si el año que necesita no aparece en el selector, presione <span class="ui">Crear año</span>. Elija el año y presione <span class="ui">Crear año</span> en la ventana:</p>
+    <figure class="captura" style="max-width:412px">
+      <span class="anotada">
+        <img src="../capturas/administracion/234-crear-anio.png" alt="Ventana Crear año: Agrega al calendario los meses que falten del año. No abre ninguno: cada mes se abre aparte. Año 2025. Botones Cancelar y Crear año">
+        <span class="marca" style="left:23%;top:45%">1</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span><span class="ui">Año</span>: solo aparecen los años desde 2020 hasta el <strong>año siguiente al actual</strong> que todavía no están en el calendario.</span></li>
+    </ol>
+    <p>El sistema dice, por ejemplo, <em>«Año 2025 agregado al calendario. Abra cada mes cuando corresponda.»</em> Los 12 meses quedan <em>Sin abrir</em>; ábralos con el paso 2.</p>
+    <div class="aviso nota"><span class="t">Nota</span><p>El año se agrega para <strong>todas</strong> las DDRISS. El sistema no deja crear años muy adelantados: en 2026 se puede crear hasta 2027, y el 2028 aparecerá en la lista a partir del 1 de enero de 2027. Si ya están todos los años posibles, el botón <span class="ui">Crear año</span> aparece en gris.</p></div>
+  </li>
+</ol>
+
+<h2>Si algo sale mal</h2>
+<div class="problemas">
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>La fecha límite debe ser posterior al 2027-01-31.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>La fecha límite debe caer <strong>después</strong> del último día del mes. Elija una fecha posterior.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Indique la fecha límite de envío.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>La fecha quedó vacía o incompleta. Escriba el día, el mes y el año.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>El mes ya fue abierto en su DDRISS.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Otra persona lo abrió antes. Recargue la página: el mes ya dice <em>Abierto</em>. Si hace falta, cambie su fecha límite (paso 3).</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>El mes está cerrado; solo admite rectificaciones.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Un mes cerrado ya no cambia de fecha. Si un reporte de ese mes tiene un error, el establecimiento pide una rectificación (guía <a href="solicitar-rectificacion.html">12</a>).</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>El año 2027 ya tiene sus 12 meses en el calendario.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Ese año ya existe. Elíjalo en el selector de año de la página.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">Usted</span><p>No aparece el año que quiero crear (por ejemplo, 2028).</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Así funciona el sistema: solo se puede crear hasta el año siguiente al actual. Espere a que empiece el año anterior a ese; por ejemplo, el 2028 se puede crear desde enero de 2027.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">Usted</span><p>Un establecimiento dice que no puede reportar el mes.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Revise el estado del mes. Si dice <em>Sin abrir</em>, ábralo (paso 2). Si dice <em>En cierre</em>, ya venció la fecha límite: si su DDRISS da más tiempo, póngale una fecha nueva (paso 3).</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">Usted</span><p>No veo el botón para cerrar el mes.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>El mes lo cierra el revisor de la DDRISS cuando está <em>En cierre</em> y ya revisó todos los reportes (guía <a href="cerrar-periodo.html">17</a>).</p></div>
+  </div>
+</div>
+</main>
+<script src="../assets/js/indice.js"></script>
+<script src="../assets/js/manual.js"></script>
+</body>
+</html>

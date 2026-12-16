@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Corregir y reenviar un reporte devuelto · diagrama</title>
+  <!-- Fuente del diagrama de la guía guias/corregir-reporte-devuelto.html. Colores de SIRCOVA (PLAN.md, sección 9).
+       Sin fuentes externas: IBM Plex Sans la pone la página del manual (aquí cae a la del sistema).
+       Para actualizar la guía: node _herramientas/insertar-diagramas.js -->
+  <style>
+    body { margin: 0; padding: 32px; background: #f5f8fb; font-family: "IBM Plex Sans", system-ui, sans-serif; }
+    .lienzo { max-width: 920px; margin: 0 auto; background: #fff; border: 1px solid #e0e7ef; border-radius: 12px; padding: 16px; }
+    svg { display: block; width: 100%; height: auto; }
+  </style>
+</head>
+<body>
+<div class="lienzo">
+<!-- diagrama:svg -->
+<svg viewBox="0 0 856 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="corregir-reporte-devuelto-title corregir-reporte-devuelto-desc" font-family="'IBM Plex Sans', system-ui, sans-serif">
+  <title id="corregir-reporte-devuelto-title">Corregir y reenviar un reporte devuelto</title>
+  <desc id="corregir-reporte-devuelto-desc">Cuando la DDRISS devuelve el reporte, usted lo ve como Corrección solicitada en Mis reportes o en Inicio. Abre el reporte, lee las observaciones del revisor y presiona Corregir reporte. Corrige las cantidades, guarda y valida. Después lo envía de nuevo y el reporte vuelve a Enviado.</desc>
+  <defs>
+    <marker id="corregir-reporte-devuelto-flecha" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5f6e7d"/></marker>
+    <marker id="corregir-reporte-devuelto-flecha-acento" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6fa6"/></marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#ffffff"/>
+
+  <!-- Flechas (antes que los nodos) -->
+  <path d="M186 88 L210 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#corregir-reporte-devuelto-flecha)"/>
+  <path d="M360 88 L384 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#corregir-reporte-devuelto-flecha)"/>
+  <path d="M574 88 L598 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#corregir-reporte-devuelto-flecha)"/>
+  <path d="M678 120 L678 188" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#corregir-reporte-devuelto-flecha)"/>
+  <path d="M598 224 L574 224" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#corregir-reporte-devuelto-flecha)"/>
+  <path d="M384 224 L360 224" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#corregir-reporte-devuelto-flecha-acento)"/>
+
+  <!-- Etiquetas de flechas y notas -->
+  
+  
+
+  <!-- Nodos -->
+  <rect x="16" y="52" width="170" height="72" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="101" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Ve «Corrección</text>
+  <text x="101" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">solicitada»</text>
+  <text x="101" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">Mis reportes o Inicio</text>
+
+  <rect x="210" y="56" width="150" height="64" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="285" y="84" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Abra el reporte</text>
+  <text x="285" y="102" fill="#5f6e7d" font-size="12" text-anchor="middle">botón «Abrir»</text>
+
+  <rect x="384" y="56" width="190" height="64" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="479" y="84" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Lea las observaciones</text>
+  <text x="479" y="102" fill="#5f6e7d" font-size="12" text-anchor="middle">general y por vacuna</text>
+
+  <rect x="598" y="56" width="160" height="64" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="678" y="85" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Presione «Corregir</text>
+  <text x="678" y="102" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">reporte»</text>
+
+  <rect x="598" y="188" width="160" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="678" y="212" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Corrija, guarde</text>
+  <text x="678" y="229" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">y valide</text>
+  <text x="678" y="247" fill="#5f6e7d" font-size="12" text-anchor="middle">«Validar reporte»</text>
+
+  <rect x="384" y="192" width="190" height="64" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="479" y="220" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Envíe de nuevo</text>
+  <text x="479" y="238" fill="#5f6e7d" font-size="12" text-anchor="middle">«Enviar a revisión»</text>
+
+  <rect x="210" y="192" width="150" height="64" rx="20" fill="rgba(90,160,208,0.12)" stroke="#2f6fa6" stroke-width="1.4"/>
+  <text x="285" y="221" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Vuelve a</text>
+  <text x="285" y="238" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Enviado</text>
+
+  <!-- Leyenda -->
+  <line x1="16" y1="290" x2="840" y2="290" stroke="rgba(44,70,96,0.12)" stroke-width="1"/>
+  <rect x="16" y="304" width="28" height="14" rx="7" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="52" y="315" fill="#5f6e7d" font-size="12">Inicio o fin</text>
+  <rect x="148.8" y="304" width="28" height="14" rx="2" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="184.8" y="315" fill="#5f6e7d" font-size="12">Lo que usted hace</text>
+  <line x1="311.1" y1="311" x2="339.1" y2="311" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#corregir-reporte-devuelto-flecha-acento)"/>
+  <text x="347.1" y="315" fill="#5f6e7d" font-size="12">Camino esperado</text>
+</svg>
+<!-- /diagrama:svg -->
+</div>
+</body>
+</html>

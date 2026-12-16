@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configurar los indicadores · Manual de SIRCOVA</title>
+<link rel="icon" href="../assets/img/sircova.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/manual.css">
+</head>
+<body data-raiz="../" data-tipo="tarea" data-id="configurar-indicadores">
+<main>
+<!-- Capturas: node _herramientas/guiones/24-25-epidemiologia.mjs (desde manual/), parte «Guía 24» (140 a 145) -->
+<h2>El proceso de un vistazo</h2>
+<figure class="diagrama">
+  <div class="lienzo">
+<!-- diagrama:svg -->
+<svg viewBox="0 0 856 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="configurar-indicadores-title configurar-indicadores-desc" font-family="'IBM Plex Sans', system-ui, sans-serif">
+  <title id="configurar-indicadores-title">Configurar los indicadores</title>
+  <desc id="configurar-indicadores-desc">Usted abre Administración, Configuración de indicadores. Si el indicador ya existe, en su fila presiona los tres puntos y Nueva versión; si no existe, presiona Nuevo indicador. Cambia los datos, como la meta o el semáforo, escribe el motivo del cambio y lo publica. La versión nueva aplica solo a su DDRISS y cuenta desde el próximo cálculo de indicadores; los resultados ya calculados no cambian.</desc>
+  <defs>
+    <marker id="configurar-indicadores-flecha" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5f6e7d"/></marker>
+    <marker id="configurar-indicadores-flecha-acento" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6fa6"/></marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#ffffff"/>
+
+  <!-- Flechas (antes que los nodos) -->
+  <path d="M152 88 L170 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#configurar-indicadores-flecha)"/>
+  <path d="M338 88 L362 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#configurar-indicadores-flecha)"/>
+  <path d="M254 136 L254 208 Q254 216 262 216 L362 216" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#configurar-indicadores-flecha)"/>
+  <path d="M512 88 L536 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#configurar-indicadores-flecha)"/>
+  <path d="M512 216 L601 216 Q609 216 609 208 L609 124" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#configurar-indicadores-flecha)"/>
+  <path d="M682 88 L704 88" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#configurar-indicadores-flecha-acento)"/>
+
+  <!-- Etiquetas de flechas y notas -->
+  <rect x="337.6" y="64" width="24.8" height="16" rx="2" fill="#ffffff"/>
+  <text x="350" y="76" fill="#5f6e7d" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SÍ</text>
+  <rect x="293.6" y="192" width="24.8" height="16" rx="2" fill="#ffffff"/>
+  <text x="306" y="204" fill="#5f6e7d" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">NO</text>
+  <text x="640" y="206" fill="#5f6e7d" font-size="12" font-style="italic" text-anchor="start">Aplica solo a su DDRISS.</text>
+  <text x="640" y="221" fill="#5f6e7d" font-size="12" font-style="italic" text-anchor="start">Lo ya calculado no cambia.</text>
+
+  <!-- Nodos -->
+  <rect x="16" y="52" width="136" height="72" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="84" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Abra</text>
+  <text x="84" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Configuración</text>
+  <text x="84" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">de indicadores</text>
+
+  <polygon points="254,40 338,88 254,136 170,88" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="254" y="85" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">¿El indicador</text>
+  <text x="254" y="102" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">ya existe?</text>
+
+  <rect x="362" y="52" width="150" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="437" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">⋮ › «Nueva</text>
+  <text x="437" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">versión»</text>
+  <text x="437" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">en su fila</text>
+
+  <rect x="362" y="180" width="150" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="437" y="204" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">«Nuevo</text>
+  <text x="437" y="221" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">indicador»</text>
+  <text x="437" y="239" fill="#5f6e7d" font-size="12" text-anchor="middle">arriba a la derecha</text>
+
+  <rect x="536" y="52" width="146" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="609" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Cambie los</text>
+  <text x="609" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">datos</text>
+  <text x="609" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">y escriba el motivo</text>
+
+  <rect x="704" y="52" width="136" height="72" rx="20" fill="rgba(90,160,208,0.12)" stroke="#2f6fa6" stroke-width="1.4"/>
+  <text x="772" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Publíquelo</text>
+  <text x="772" y="94" fill="#5f6e7d" font-size="12" text-anchor="middle">cuenta desde el</text>
+  <text x="772" y="110" fill="#5f6e7d" font-size="12" text-anchor="middle">próximo cálculo</text>
+
+  <!-- Leyenda -->
+  <line x1="16" y1="290" x2="840" y2="290" stroke="rgba(44,70,96,0.12)" stroke-width="1"/>
+  <rect x="16" y="304" width="28" height="14" rx="7" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="52" y="315" fill="#5f6e7d" font-size="12">Inicio o fin</text>
+  <rect x="148.8" y="304" width="28" height="14" rx="2" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="184.8" y="315" fill="#5f6e7d" font-size="12">Lo que usted hace</text>
+  <polygon points="315.1,311 329.1,304 343.1,311 329.1,318" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="351.1" y="315" fill="#5f6e7d" font-size="12">Lo que decide usted</text>
+  <line x1="489.20000000000005" y1="311" x2="517.2" y2="311" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#configurar-indicadores-flecha-acento)"/>
+  <text x="525.2" y="315" fill="#5f6e7d" font-size="12">Camino esperado</text>
+</svg>
+<!-- /diagrama:svg -->
+  </div>
+  <span class="deslizar">Deslice el diagrama hacia los lados para verlo completo.</span>
+  <figcaption>Si el indicador ya existe, publique una versión nueva; si no, créelo. El cambio aplica solo a su DDRISS y cuenta desde el próximo cálculo.</figcaption>
+</figure>
+
+<h2>Antes de empezar</h2>
+<ul class="requisitos">
+  <li>Entrar con una cuenta de <strong>Epidemiología</strong>. Solo Epidemiología cambia los indicadores. El Administrador puede verlos y consultar su historial, pero no cambiarlos.</li>
+  <li>Saber qué quiere cambiar y por qué. El sistema le pedirá el <strong>motivo del cambio</strong>, que queda guardado en el historial.</li>
+  <li>Saber que los indicadores <strong>nacionales</strong> son los mismos para todo el país. Usted no los borra: los reemplaza en su DDRISS con una versión propia.</li>
+</ul>
+
+<h2>Paso a paso</h2>
+<ol class="pasos">
+  <li>
+    <strong>Abra <span class="ui">Configuración de indicadores</span></strong>
+    <p>En el menú de la izquierda, abra <span class="ui">Administración</span> y elija <span class="ui">Configuración de indicadores</span>. Verá una fila por cada indicador que se calcula en su DDRISS:</p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/administracion/140-config-indicadores.png" alt="Pantalla Configuración de indicadores con el botón Nuevo indicador arriba a la derecha y la tabla Indicadores que aplican a su DDRISS, con las columnas Indicador, Vacuna y dosis, Meta, Semáforo, Aplica, Estado y Acciones. Las filas muestran coberturas de BCG y de Hexavalente y el Avance de Hexavalente, con la etiqueta Mapa">
+        <span class="marca" style="left:86%;top:16.2%">1</span>
+        <span class="marca" style="left:27.1%;top:44.5%">2</span>
+        <span class="marca" style="left:34.5%;top:56.4%">3</span>
+        <span class="marca" style="left:64.3%;top:57.9%">4</span>
+        <span class="marca" style="left:80.2%;top:59.8%">5</span>
+        <span class="marca" style="left:92.6%;top:56.4%">6</span>
+        <span class="marca" style="left:9.6%;top:97.2%">7</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span><span class="ui">Nuevo indicador</span>: para crear uno que todavía no existe (paso 5).</span></li>
+      <li><span class="n">2</span><span>Debajo del nombre, el <strong>código</strong> del indicador (lo pone el sistema) y su tipo: Cobertura, Avance contra la meta del mes, Brecha, Deserción o Proyección.</span></li>
+      <li><span class="n">3</span><span>La vacuna y la dosis que cuenta. Debajo, la población y la edad con que se calcula. Aquí salen con su código: <em>MENOR_1</em> quiere decir menores de 1 año y <em>NACIDOS_VIVOS</em>, nacidos vivos.</span></li>
+      <li><span class="n">4</span><span>El <strong>semáforo</strong>: con qué valores sale rojo, amarillo o verde. <em>Provisional</em> quiere decir que esos rangos todavía no son definitivos.</span></li>
+      <li><span class="n">5</span><span><span class="ui">Aplica</span>: la versión que usa su DDRISS y de quién es: <em>Nacional</em> o el código de su DDRISS.</span></li>
+      <li><span class="n">6</span><span>Los <strong>tres puntos</strong>: las acciones de ese indicador.</span></li>
+      <li><span class="n">7</span><span><span class="ui">Mapa</span>: este es el indicador que colorea el mapa territorial (guía <a href="mapa-territorial.html">21</a>).</span></li>
+    </ol>
+    <p>La columna <span class="ui">Meta</span> dice cuándo se cumple: <em>&gt; 95 %</em> es «más de 95 %» y <em>≤ 10 %</em> es «10 % o menos».</p>
+    <div class="aviso importante">
+      <span class="t">Si no ve el botón Nuevo indicador o los tres puntos</span>
+      <p>En pantallas de computadora no muy anchas, esta página queda un poco más ancha que la ventana y su parte derecha se esconde. Deslice la pantalla hacia la derecha: con la barra de abajo, o con la rueda del ratón mientras mantiene presionada la tecla <span class="ui">Mayús</span>.</p>
+    </div>
+  </li>
+  <li>
+    <strong>Abra <span class="ui">Nueva versión</span> del indicador</strong>
+    <p>En la fila del indicador que quiere cambiar, presione los tres puntos y elija <span class="ui">Nueva versión</span>:</p>
+    <figure class="captura" style="max-width:481px">
+      <span class="anotada">
+        <img src="../capturas/administracion/141-menu-acciones.png" alt="Menú de los tres puntos de un indicador abierto, con las opciones Nueva versión e Historial">
+        <span class="marca" style="left:87.7%;top:22.4%">1</span>
+        <span class="marca" style="left:93.9%;top:51.6%">2</span>
+        <span class="marca" style="left:87.1%;top:74.2%">3</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span>Los tres puntos de la fila.</span></li>
+      <li><span class="n">2</span><span><span class="ui">Nueva versión</span>: para cambiar el indicador.</span></li>
+      <li><span class="n">3</span><span><span class="ui">Historial</span>: para ver sus versiones anteriores (paso 7).</span></li>
+    </ol>
+    <p>Si su DDRISS ya tiene una versión propia de ese indicador, el menú también ofrece <span class="ui">Desactivar</span> (paso 6).</p>
+  </li>
+  <li>
+    <strong>Cambie lo que necesita</strong>
+    <p>A la derecha se abre un panel con los datos de la versión que aplica hoy. Cambie solo lo que necesita. La primera parte dice qué dosis y qué población se cuentan:</p>
+    <figure class="captura" style="max-width:384px">
+      <span class="anotada">
+        <img src="../capturas/administracion/142-nueva-version-1.png" alt="Panel Nueva versión de COB_HEXA3 con el aviso Esta versión reemplazará a la versión 1 nacional solo en su DDRISS, y los campos Nombre, Descripción (opcional), Dosis que cuenta, Grupo de población y Grupo de edad que cuenta">
+        <span class="marca" style="left:88.7%;top:25.4%">1</span>
+        <span class="marca" style="left:22.7%;top:32.8%">2</span>
+        <span class="marca" style="left:38%;top:62%">3</span>
+        <span class="marca" style="left:42.1%;top:73.9%">4</span>
+        <span class="marca" style="left:53.6%;top:85.9%">5</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span>Si el indicador es nacional, este aviso le recuerda que su versión lo reemplazará <strong>solo en su DDRISS</strong>.</span></li>
+      <li><span class="n">2</span><span><span class="ui">Nombre</span> (de 3 a 120 letras) y, si quiere, una <span class="ui">Descripción</span>.</span></li>
+      <li><span class="n">3</span><span><span class="ui">Dosis que cuenta</span>: la dosis de la vacuna que se suma.</span></li>
+      <li><span class="n">4</span><span><span class="ui">Grupo de población</span>: la población objetivo con la que se compara, como <em>Menores de 1 año</em>.</span></li>
+      <li><span class="n">5</span><span><span class="ui">Grupo de edad que cuenta</span>: solo se suman las dosis aplicadas a esa edad. Con <em>Todas las edades</em> se suman todas.</span></li>
+    </ol>
+    <p>Más abajo están la meta y el semáforo:</p>
+    <figure class="captura" style="max-width:384px">
+      <span class="anotada">
+        <img src="../capturas/administracion/143-nueva-version-2.png" alt="Segunda parte del panel: Prorrateo con las opciones Población anual completa y Proporcional al mes, Meta (%) 95, Semáforo con Amarillo desde 80 y Verde desde 95 y su vista previa, la casilla Rangos provisionales, el interruptor Indicador del mapa, el campo Motivo del cambio y los botones Cancelar y Publicar versión">
+        <span class="marca" style="left:25.2%;top:4.5%">1</span>
+        <span class="marca" style="left:24.3%;top:21.1%">2</span>
+        <span class="marca" style="left:25.4%;top:38.4%">3</span>
+        <span class="marca" style="left:48.5%;top:54.4%">4</span>
+        <span class="marca" style="left:49.9%;top:59.6%">5</span>
+        <span class="marca" style="left:52.4%;top:66%">6</span>
+        <span class="marca" style="left:39.8%;top:72.2%">7</span>
+        <span class="marca" style="left:79.3%;top:89.6%">8</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span><span class="ui">Prorrateo</span>: con <em>Población anual completa</em>, cada mes se compara con la población de todo el año. Con <em>Proporcional al mes</em>, la meta crece mes a mes: en junio se espera la mitad.</span></li>
+      <li><span class="n">2</span><span><span class="ui">Meta (%)</span>: de 1 a 100, con un decimal como máximo, por ejemplo <em>95</em> o <em>92.5</em>.</span></li>
+      <li><span class="n">3</span><span><span class="ui">Semáforo</span>: <span class="ui">Amarillo desde</span> y <span class="ui">Verde desde</span>. Lo que queda debajo del amarillo sale en rojo. En la Deserción, donde menos es mejor, los campos son <span class="ui">Verde hasta</span> y <span class="ui">Amarillo hasta</span>.</span></li>
+      <li><span class="n">4</span><span>Así quedarán los colores con los números que escribió.</span></li>
+      <li><span class="n">5</span><span><span class="ui">Rangos provisionales</span>: márquela si los rangos todavía no son definitivos. El mapa territorial lo avisa debajo de su leyenda.</span></li>
+      <li><span class="n">6</span><span><span class="ui">Indicador del mapa</span>: actívelo si quiere que este indicador coloree el mapa territorial.</span></li>
+      <li><span class="n">7</span><span><span class="ui">Motivo del cambio</span>: obligatorio. Escriba por qué cambia el indicador.</span></li>
+      <li><span class="n">8</span><span><span class="ui">Publicar versión</span> (paso 4).</span></li>
+    </ol>
+    <div class="aviso nota">
+      <span class="t">No todos los indicadores tienen los mismos campos</span>
+      <p>Cada tipo muestra solo lo que usa. El Avance no tiene meta ni prorrateo: su meta del mes es siempre la población ÷ 12 × el número de mes. La Brecha no tiene semáforo. La Deserción pide una dosis inicial y una final, y no usa población. La Proyección solo deja cambiar el nombre, la descripción y la meta.</p>
+    </div>
+  </li>
+  <li>
+    <strong>Publique la versión</strong>
+    <p>Presione <span class="ui">Publicar versión</span>. El panel se cierra y el sistema muestra, por ejemplo, <em>«Indicador COB_HEXA3 publicado (versión 2).»</em> En la tabla, la columna <span class="ui">Aplica</span> pasa a decir la versión nueva con el código de su DDRISS.</p>
+    <p>Si cierra el panel con cambios sin publicar, el sistema pregunta <em>«¿Descartar los cambios?»</em>. Presione <span class="ui">Seguir editando</span> para volver o <span class="ui">Descartar</span> para salir sin guardar.</p>
+    <div class="aviso importante">
+      <span class="t">Lo que ya se calculó no cambia</span>
+      <p>La versión nueva cuenta desde el <strong>próximo cálculo</strong> de indicadores: cuando se cierre un mes, cuando se apruebe una rectificación o cuando alguien presione <span class="ui">Calcular indicadores</span> (guía <a href="consultar-indicadores.html">19</a>). Si quiere ver el cambio en un mes que ya tiene cálculo, vuelva a calcular ese mes.</p>
+    </div>
+  </li>
+  <li>
+    <strong>Si el indicador no existe, créelo</strong>
+    <p>Presione <span class="ui">Nuevo indicador</span>, arriba a la derecha. El panel empieza con dos campos más:</p>
+    <figure class="captura" style="max-width:384px">
+      <span class="anotada">
+        <img src="../capturas/administracion/144-nuevo-indicador.png" alt="Panel Nuevo indicador: El indicador se publica al guardar y aplica solo a su DDRISS. Campos Tipo con Cobertura, Vacuna con Sarampión, Paperas y Rubéola (SPR), Nombre vacío, Descripción (opcional) y Dosis que cuenta con D1">
+        <span class="marca" style="left:16.5%;top:24.2%">1</span>
+        <span class="marca" style="left:21.5%;top:38.6%">2</span>
+        <span class="marca" style="left:38%;top:87.8%">3</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span><span class="ui">Tipo</span>: <em>Cobertura</em>, <em>Avance contra la meta del mes</em>, <em>Brecha de dosis</em> o <em>Deserción entre dosis</em>.</span></li>
+      <li><span class="n">2</span><span><span class="ui">Vacuna</span>.</span></li>
+      <li><span class="n">3</span><span>El sistema propone la dosis que completa el esquema. Cámbiela si necesita otra.</span></li>
+    </ol>
+    <p>Llene el resto como en el paso 3 y presione <span class="ui">Crear indicador</span>. El código lo pone el sistema, por ejemplo <em>COB_SPR1</em>. El indicador nuevo aplica solo a su DDRISS y sale en <span class="ui">Indicadores</span> después del próximo cálculo.</p>
+  </li>
+  <li>
+    <strong>Desactive la versión de su DDRISS, si hace falta</strong>
+    <p>Solo se desactivan las versiones de su DDRISS; los indicadores nacionales no. En la fila del indicador, presione los tres puntos y elija <span class="ui">Desactivar</span>. El sistema le dice qué pasará:</p>
+    <ul>
+      <li>Si hay un indicador nacional con ese código: <em>«Al desactivarlo vuelve a aplicar la versión 1 nacional.»</em></li>
+      <li>Si el indicador lo creó su DDRISS: <em>«Este indicador dejará de calcularse para su DDRISS.»</em></li>
+    </ul>
+    <p>Escriba el <span class="ui">Motivo del cambio</span> y presione <span class="ui">Desactivar</span>. El indicador queda <em>Inactivo</em>. Para usarlo otra vez, en los tres puntos elija <span class="ui">Activar versión …</span>: el sistema publica una versión nueva igual a la última.</p>
+  </li>
+  <li>
+    <strong>Consulte el historial</strong>
+    <p>En los tres puntos, <span class="ui">Historial</span> muestra todas las versiones del indicador, de la más reciente a la más antigua:</p>
+    <figure class="captura" style="max-width:384px">
+      <img src="../capturas/administracion/145-historial.png" alt="Panel Historial de Cobertura de Hexavalente 3.ª dosis en menores de 1 año: Versión 1, Nacional, Vigente, con Vacuna y dosis, Población, Prorrateo, Meta, Semáforo, Vigencia desde 31/12/25, Publicada por y Motivo">
+    </figure>
+    <p>Cada versión dice si está <em>Vigente</em> o es <em>Histórica</em>, desde cuándo aplica, quién la publicó y por qué. Si su cuenta puede ver la bitácora, cada versión tiene además el enlace <span class="ui">Ver en la bitácora</span> (guía <a href="auditoria.html">37</a>).</p>
+  </li>
+</ol>
+<div class="aviso consejo">
+  <span class="t">Escriba motivos que se entiendan después</span>
+  <p>Un motivo como <em>«Nueva meta del programa de inmunizaciones para 2027»</em> ayuda a quien lea el historial dentro de un año. <em>«Cambio»</em> no dice nada.</p>
+</div>
+
+<h2>Si algo sale mal</h2>
+<div class="problemas">
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">Usted</span><p>No veo <span class="ui">Nuevo indicador</span> ni <span class="ui">Nueva versión</span>.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Primero deslice la pantalla hacia la derecha (vea el aviso del paso 1). Si siguen sin salir, su cuenta solo puede consultar los indicadores, como la del Administrador. Pida el cambio a Epidemiología.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>El motivo del cambio debe tener entre 1 y 300 caracteres.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Escriba en <span class="ui">Motivo del cambio</span> por qué cambia el indicador, en menos de 300 letras.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>El nombre del indicador debe tener entre 3 y 120 caracteres.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Escriba un nombre más corto o más largo, según el caso.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>La meta debe ser un número de 1 a 100, con un decimal como máximo.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Escriba solo el número, sin el signo %, por ejemplo <em>95</em> o <em>92.5</em>.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Los cortes del semáforo deben ser dos números de 0 a 100, con un decimal como máximo, y el primero menor que el segundo.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Revise los dos números del semáforo. El de la izquierda debe ser el menor, por ejemplo <em>80</em> y <em>95</em>.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>La versión no cambia nada de la que aplica.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Los datos quedaron iguales a los de la versión que ya aplica. Cambie lo que necesita, o presione <span class="ui">Cancelar</span> si no quiere cambiar nada.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Ya existe el indicador … para la misma vacuna y dosis; publique una versión de ese.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Ese indicador ya existe. Búsquelo en la tabla por el código que dice el mensaje y cámbielo con <span class="ui">Nueva versión</span> (pasos 2 a 4).</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>El indicador … cambió mientras lo editaba; vuelva a abrirlo.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Otra persona publicó una versión al mismo tiempo. Presione <span class="ui">Recargar</span>, revise la versión nueva y, si todavía hace falta, haga su cambio otra vez.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">Usted</span><p>Publiqué el cambio, pero Indicadores sigue mostrando lo mismo.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Lo que ya se calculó no cambia. Vuelva a calcular ese mes con <span class="ui">Calcular indicadores</span> (guía <a href="consultar-indicadores.html">19</a>).</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">Usted</span><p>Un indicador no tiene la opción <span class="ui">Desactivar</span>.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Su DDRISS usa la versión nacional, y las nacionales no se desactivan. Si necesita otros valores, publique una versión propia (pasos 2 a 4).</p></div>
+  </div>
+</div>
+</main>
+<script src="../assets/js/indice.js"></script>
+<script src="../assets/js/manual.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editar, desactivar y restaurar usuarios · diagrama</title>
+  <!-- Fuente del diagrama de la guía guias/editar-usuarios.html. Colores de SIRCOVA (PLAN.md, sección 9).
+       Sin fuentes externas: IBM Plex Sans la pone la página del manual (aquí cae a la del sistema).
+       Para actualizar la guía: node _herramientas/insertar-diagramas.js -->
+  <style>
+    body { margin: 0; padding: 32px; background: #f5f8fb; font-family: "IBM Plex Sans", system-ui, sans-serif; }
+    .lienzo { max-width: 920px; margin: 0 auto; background: #fff; border: 1px solid #e0e7ef; border-radius: 12px; padding: 16px; }
+    svg { display: block; width: 100%; height: auto; }
+  </style>
+</head>
+<body>
+<div class="lienzo">
+<!-- diagrama:svg -->
+<svg viewBox="0 0 856 370" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="editar-usuarios-title editar-usuarios-desc" font-family="'IBM Plex Sans', system-ui, sans-serif">
+  <title id="editar-usuarios-title">Editar, desactivar y restaurar usuarios</title>
+  <desc id="editar-usuarios-desc">Usted abre Administración, Usuarios, y busca a la persona. Para cambiar sus datos, su establecimiento o su rol, presiona Editar y luego Guardar cambios. Si ya no trabaja, presiona los tres puntos y Desactivar: ya no puede entrar y su historial se conserva. Si regresa, presiona los tres puntos y Restaurar: vuelve a entrar con su contraseña.</desc>
+  <defs>
+    <marker id="editar-usuarios-flecha" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5f6e7d"/></marker>
+    <marker id="editar-usuarios-flecha-acento" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6fa6"/></marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#ffffff"/>
+
+  <!-- Flechas (antes que los nodos) -->
+  <path d="M156 164 L184 164" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#editar-usuarios-flecha)"/>
+  <path d="M250 116 L250 84 Q250 76 258 76 L350 76" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#editar-usuarios-flecha)"/>
+  <path d="M316 164 L350 164" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#editar-usuarios-flecha)"/>
+  <path d="M250 212 L250 244 Q250 252 258 252 L350 252" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#editar-usuarios-flecha)"/>
+  <path d="M540 76 L566 76" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#editar-usuarios-flecha)"/>
+  <path d="M540 164 L566 164" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#editar-usuarios-flecha)"/>
+  <path d="M540 252 L566 252" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#editar-usuarios-flecha)"/>
+
+  <!-- Etiquetas de flechas y notas -->
+  
+  
+
+  <!-- Nodos -->
+  <rect x="16" y="128" width="140" height="72" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="86" y="152" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Abra</text>
+  <text x="86" y="169" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Usuarios</text>
+  <text x="86" y="187" fill="#5f6e7d" font-size="12" text-anchor="middle">busque a la persona</text>
+
+  <polygon points="250,116 316,164 250,212 184,164" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="250" y="161" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">¿Qué</text>
+  <text x="250" y="178" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">necesita?</text>
+
+  <rect x="350" y="40" width="190" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="445" y="64" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">«Editar»</text>
+  <text x="445" y="82" fill="#5f6e7d" font-size="12" text-anchor="middle">datos, establecimiento</text>
+  <text x="445" y="98" fill="#5f6e7d" font-size="12" text-anchor="middle">o rol</text>
+
+  <rect x="350" y="128" width="190" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="445" y="160" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">⋮ › «Desactivar»</text>
+  <text x="445" y="178" fill="#5f6e7d" font-size="12" text-anchor="middle">ya no trabaja aquí</text>
+
+  <rect x="350" y="216" width="190" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="445" y="248" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">⋮ › «Restaurar»</text>
+  <text x="445" y="266" fill="#5f6e7d" font-size="12" text-anchor="middle">vuelve a trabajar</text>
+
+  <rect x="566" y="40" width="190" height="72" rx="20" fill="rgba(90,160,208,0.12)" stroke="#2f6fa6" stroke-width="1.4"/>
+  <text x="661" y="73" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">«Guardar</text>
+  <text x="661" y="90" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">cambios»</text>
+
+  <rect x="566" y="128" width="190" height="72" rx="20" fill="rgba(90,160,208,0.12)" stroke="#2f6fa6" stroke-width="1.4"/>
+  <text x="661" y="160" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Ya no puede entrar</text>
+  <text x="661" y="178" fill="#5f6e7d" font-size="12" text-anchor="middle">su historial se conserva</text>
+
+  <rect x="566" y="216" width="190" height="72" rx="20" fill="rgba(90,160,208,0.12)" stroke="#2f6fa6" stroke-width="1.4"/>
+  <text x="661" y="248" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Vuelve a entrar</text>
+  <text x="661" y="266" fill="#5f6e7d" font-size="12" text-anchor="middle">con su contraseña</text>
+
+  <!-- Leyenda -->
+  <line x1="16" y1="330" x2="840" y2="330" stroke="rgba(44,70,96,0.12)" stroke-width="1"/>
+  <rect x="16" y="344" width="28" height="14" rx="7" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="52" y="355" fill="#5f6e7d" font-size="12">Inicio o fin</text>
+  <rect x="148.8" y="344" width="28" height="14" rx="2" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="184.8" y="355" fill="#5f6e7d" font-size="12">Lo que usted hace</text>
+  <polygon points="315.1,351 329.1,344 343.1,351 329.1,358" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="351.1" y="355" fill="#5f6e7d" font-size="12">Lo que decide usted</text>
+</svg>
+<!-- /diagrama:svg -->
+</div>
+</body>
+</html>

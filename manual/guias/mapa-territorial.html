@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Usar el mapa territorial · Manual de SIRCOVA</title>
+<link rel="icon" href="../assets/img/sircova.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/manual.css">
+</head>
+<body data-raiz="../" data-tipo="tarea" data-id="mapa-territorial">
+<main>
+<!-- Capturas: node _herramientas/guiones/19-23-consulta.mjs (desde manual/), parte «Guía 21» -->
+<h2>El proceso de un vistazo</h2>
+<figure class="diagrama">
+  <div class="lienzo">
+<!-- diagrama:svg -->
+<svg viewBox="0 0 856 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="mapa-territorial-title mapa-territorial-desc" font-family="'IBM Plex Sans', system-ui, sans-serif">
+  <title id="mapa-territorial-title">Usar el mapa territorial</title>
+  <desc id="mapa-territorial-desc">Usted abre Mapa territorial y elige el año, el mes y la vacuna. Arriba a la derecha elige qué quiere ver: Cobertura, Brecha, Deserción o Estado del reporte. Cada municipio se pinta con un color según la leyenda. Al tocar un municipio en el mapa, o en la lista Clasificación, a la derecha aparece su detalle. Desde ahí, Ver en Indicadores abre la tabla de ese municipio.</desc>
+  <defs>
+    <marker id="mapa-territorial-flecha" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5f6e7d"/></marker>
+    <marker id="mapa-territorial-flecha-acento" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6fa6"/></marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#ffffff"/>
+
+  <!-- Flechas (antes que los nodos) -->
+  <path d="M156 88 L178 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#mapa-territorial-flecha)"/>
+  <path d="M318 88 L340 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#mapa-territorial-flecha)"/>
+  <path d="M512 88 L534 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#mapa-territorial-flecha)"/>
+  <path d="M694 88 L716 88" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#mapa-territorial-flecha-acento)"/>
+  <path d="M778 124 L778 192" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#mapa-territorial-flecha)"/>
+
+  <!-- Etiquetas de flechas y notas -->
+  
+  <text x="16" y="206" fill="#5f6e7d" font-size="12" font-style="italic" text-anchor="start">Los colores siguen la leyenda del mapa:</text>
+  <text x="16" y="221" fill="#5f6e7d" font-size="12" font-style="italic" text-anchor="start">en Cobertura, verde va bien y rojo va atrasado</text>
+  <text x="770" y="162" fill="#5f6e7d" font-size="12" font-style="italic" text-anchor="end">para ver más</text>
+
+  <!-- Nodos -->
+  <rect x="16" y="52" width="140" height="72" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="86" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Abra Mapa</text>
+  <text x="86" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">territorial</text>
+  <text x="86" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">menú de la izquierda</text>
+
+  <rect x="178" y="52" width="140" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="248" y="85" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Elija año,</text>
+  <text x="248" y="102" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">mes y vacuna</text>
+
+  <rect x="340" y="52" width="172" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="426" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Elija qué ver</text>
+  <text x="426" y="94" fill="#5f6e7d" font-size="12" text-anchor="middle">Cobertura, Brecha,</text>
+  <text x="426" y="110" fill="#5f6e7d" font-size="12" text-anchor="middle">Deserción o Estado</text>
+
+  <rect x="534" y="52" width="160" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="614" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Toque un</text>
+  <text x="614" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">municipio</text>
+  <text x="614" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">en el mapa o la lista</text>
+
+  <rect x="716" y="52" width="124" height="72" rx="20" fill="rgba(90,160,208,0.12)" stroke="#2f6fa6" stroke-width="1.4"/>
+  <text x="778" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Vea su</text>
+  <text x="778" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">detalle</text>
+  <text x="778" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">a la derecha</text>
+
+  <rect x="640" y="192" width="200" height="64" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="740" y="220" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">«Ver en Indicadores»</text>
+  <text x="740" y="238" fill="#5f6e7d" font-size="12" text-anchor="middle">la tabla del municipio</text>
+
+  <!-- Leyenda -->
+  <line x1="16" y1="290" x2="840" y2="290" stroke="rgba(44,70,96,0.12)" stroke-width="1"/>
+  <rect x="16" y="304" width="28" height="14" rx="7" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="52" y="315" fill="#5f6e7d" font-size="12">Inicio o fin</text>
+  <rect x="148.8" y="304" width="28" height="14" rx="2" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="184.8" y="315" fill="#5f6e7d" font-size="12">Lo que usted hace</text>
+  <line x1="311.1" y1="311" x2="339.1" y2="311" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#mapa-territorial-flecha-acento)"/>
+  <text x="347.1" y="315" fill="#5f6e7d" font-size="12">Camino esperado</text>
+</svg>
+<!-- /diagrama:svg -->
+  </div>
+  <span class="deslizar">Deslice el diagrama hacia los lados para verlo completo.</span>
+  <figcaption>Elija el mes y qué quiere ver; el mapa pinta cada municipio con un color. Toque un municipio para ver su detalle.</figcaption>
+</figure>
+
+<h2>Antes de empezar</h2>
+<ul class="requisitos">
+  <li>Ver <span class="ui">Mapa territorial</span> en el menú de la izquierda. Lo ven el revisor de la DDRISS, Epidemiología, el Administrador y las Autoridades.</li>
+  <li>Que el mes tenga los indicadores calculados, igual que en <span class="ui">Indicadores</span> (guía <a href="consultar-indicadores.html">19</a>). Para ver el estado de los reportes no hace falta.</li>
+</ul>
+
+<h2>Paso a paso</h2>
+<ol class="pasos">
+  <li>
+    <strong>Abra <span class="ui">Mapa territorial</span></strong>
+    <p>En el menú de la izquierda, presione <span class="ui">Mapa territorial</span>. La pantalla abre con el mes anterior al de hoy:</p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/consulta/110-mapa.png" alt="Pantalla Mapa territorial. Arriba: Mapa territorial, avance de Hexavalente 3.ª dosis contra la meta del mes, enero a agosto de 2026. Título ¿Dónde está el rezago de cobertura? Pestañas Cobertura, Brecha, Deserción y Estado del reporte. Filtros 2026, agosto y Hexavalente. El mapa del departamento con los municipios en verde, naranja y rojo, y la leyenda: 90 % o más, 80 a 89.9 %, Menos de 80 %, Sin datos, Rangos provisionales. A la derecha, el panel con las pestañas Municipio y Clasificación: Sin municipio elegido, Total de la DDRISS, 83.6 %, Dosis aplicadas 13,680, Meta en dosis 16,367, Dosis por aplicar 2,687, Brecha a la meta anual 9,643, Deserción 7.5 %, Reportes de agosto de 2026: 31 de 31 aprobados o cerrados, y el botón Ver en Indicadores">
+        <span class="marca" style="left:68.7%;top:14.3%">1</span>
+        <span class="marca" style="left:55.7%;top:20.1%">2</span>
+        <span class="marca" style="left:46%;top:60.6%">3</span>
+        <span class="marca" style="left:35.1%;top:82.5%">4</span>
+        <span class="marca" style="left:89.4%;top:34.6%">5</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span>Qué quiere ver: <span class="ui">Cobertura</span>, <span class="ui">Brecha</span>, <span class="ui">Deserción</span> o <span class="ui">Estado del reporte</span>.</span></li>
+      <li><span class="n">2</span><span>Año, mes y vacuna.</span></li>
+      <li><span class="n">3</span><span>El mapa: cada municipio tiene el color de su resultado.</span></li>
+      <li><span class="n">4</span><span>La leyenda: qué quiere decir cada color.</span></li>
+      <li><span class="n">5</span><span>El panel con el detalle: al abrir, el total de toda la DDRISS.</span></li>
+    </ol>
+  </li>
+  <li>
+    <strong>Elija el año, el mes y la vacuna</strong>
+    <p>Igual que en <span class="ui">Indicadores</span>, las cifras van de enero al mes que elija. Arriba del título, en letras pequeñas, dice qué indicador y qué meses está viendo.</p>
+    <div class="aviso nota">
+      <span class="t">Autoridades nacionales</span>
+      <p>Si su cuenta no es de una DDRISS, al principio de los filtros aparece la lista <span class="ui">DDRISS</span>. La pantalla abre con la primera; elija la que quiere ver.</p>
+    </div>
+  </li>
+  <li>
+    <strong>Elija qué quiere ver</strong>
+    <p>Con las pestañas de arriba a la derecha, el título cambia a la pregunta que responde el mapa:</p>
+    <ul>
+      <li><span class="ui">Cobertura</span>: <em>¿Dónde está el rezago de cobertura?</em> El avance de cada municipio contra la meta del mes.</li>
+      <li><span class="ui">Brecha</span>: <em>¿Dónde faltan más dosis para la meta?</em></li>
+      <li><span class="ui">Deserción</span>: <em>¿Dónde se pierde más población entre dosis?</em></li>
+      <li><span class="ui">Estado del reporte</span>: <em>¿Dónde faltan reportes del mes?</em> El color dice en qué estado está el reporte de cada municipio:</li>
+    </ul>
+    <figure class="captura" style="max-width:256px">
+      <img src="../capturas/consulta/114-leyenda-estado.png" alt="Leyenda Estado de los reportes de septiembre de 2026: Sin enviar, Corrección solicitada, Enviado, En revisión, Aprobado, Cerrado y Sin datos, cada uno con su color">
+    </figure>
+    <p>Cada pestaña tiene su propia leyenda. Si debajo dice <em>Rangos provisionales</em>, los rangos de colores todavía pueden cambiar (guía <a href="configurar-indicadores.html">24</a>).</p>
+  </li>
+  <li>
+    <strong>Toque un municipio</strong>
+    <p>Toque o haga clic en un municipio del mapa. Queda marcado con un borde oscuro:</p>
+    <figure class="captura" style="max-width:764px">
+      <img src="../capturas/consulta/112-mapa-elegido.png" alt="Mapa de los municipios con El Tumbador marcado con un borde oscuro, y la leyenda Avance contra la meta del mes">
+    </figure>
+    <p>A la derecha, el panel muestra su detalle:</p>
+    <figure class="captura" style="max-width:340px">
+      <span class="anotada">
+        <img src="../capturas/consulta/111-mapa-municipio.png" alt="Panel Municipio seleccionado: El Tumbador, 88.1 %, rango 80 a 89.9 %, una barra con Meta: 100.0 %. Dosis aplicadas 593, Meta en dosis 674, Dosis por aplicar 81, Brecha a la meta anual 367, Deserción 6.6 %, Reportes de agosto de 2026: 1 de 1 aprobados o cerrados. Botón Ver en Indicadores">
+        <span class="marca" style="left:42.8%;top:17.6%">1</span>
+        <span class="marca" style="left:72.4%;top:27.8%">2</span>
+        <span class="marca" style="left:38.7%;top:43.6%">3</span>
+        <span class="marca" style="left:51.3%;top:80.2%">4</span>
+        <span class="marca" style="left:58.5%;top:94.1%">5</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span>El municipio elegido.</span></li>
+      <li><span class="n">2</span><span>Su resultado y su rango de color. La barra muestra cuánto le falta para la meta.</span></li>
+      <li><span class="n">3</span><span>Las cifras: dosis aplicadas, la meta en dosis, las que faltan, la brecha a la meta del año y la deserción.</span></li>
+      <li><span class="n">4</span><span>Cuántos reportes del mes están aprobados o cerrados. Si falta alguno, dice cuál es el más atrasado.</span></li>
+      <li><span class="n">5</span><span><span class="ui">Ver en Indicadores</span>: abre la tabla de ese municipio (guía <a href="consultar-indicadores.html">19</a>).</span></li>
+    </ol>
+    <p>Para volver al total de la DDRISS, presione <span class="ui">Mapa territorial</span> en el menú de la izquierda.</p>
+  </li>
+  <li>
+    <strong>Vea la clasificación</strong>
+    <p>En el panel de la derecha, presione <span class="ui">Clasificación</span>. La lista ordena los municipios <strong>del que necesita más atención al que menos</strong>:</p>
+    <figure class="captura" style="max-width:340px">
+      <img src="../capturas/consulta/113-clasificacion.png" alt="Pestaña Clasificación: lista numerada de municipios con su color y su porcentaje, de menor a mayor: 1 Tajumulco 66.9 %, 2 Ixchiguán 71.1 %, 3 Concepción Tutuapa 72.7 %, hasta 14 Ayutla 82.9 %">
+      <figcaption>En Cobertura, el primero es el municipio más atrasado.</figcaption>
+    </figure>
+    <p>Toque un municipio de la lista para ver su detalle, igual que en el mapa.</p>
+  </li>
+</ol>
+<div class="aviso consejo">
+  <span class="t">Para acercar el mapa</span>
+  <p>Use los botones <span class="ui">+</span> y <span class="ui">−</span> de la esquina del mapa, o la rueda del ratón. En un teléfono, separe dos dedos sobre el mapa.</p>
+</div>
+
+<h2>Si algo sale mal</h2>
+<div class="problemas">
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>No hay un cálculo vigente de …. Ir a Indicadores</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Ese mes no tiene indicadores calculados. Elija otro mes, o presione <span class="ui">Ir a Indicadores</span> para calcularlo si usted puede (guía <a href="consultar-indicadores.html">19</a>, paso 3). La pestaña <span class="ui">Estado del reporte</span> sí funciona.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>… no está en el calendario de la DDRISS.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Ese mes no existe en el sistema. Elija otro.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>La corrida no tiene un indicador de … de …</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Esa vacuna no se mide en esa pestaña. Elija otra pestaña u otra vacuna.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>No hay límites cargados para los municipios de esta DDRISS.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>El sistema no tiene el dibujo de los municipios. Avise al Administrador. Mientras tanto, la <span class="ui">Clasificación</span> sigue funcionando.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">Usted</span><p>Un municipio se ve gris claro.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Es <em>Sin datos</em>: ese municipio no tiene resultado del mes, por ejemplo porque no tiene población registrada. Vea la guía <a href="consultar-indicadores.html">19</a>, «Si algo sale mal».</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>No se pudieron cargar … (con el botón <span class="ui">Reintentar</span>)</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Presione <span class="ui">Reintentar</span>. Si vuelve a salir, revise su conexión a internet y espere unos minutos.</p></div>
+  </div>
+</div>
+</main>
+<script src="../assets/js/indice.js"></script>
+<script src="../assets/js/manual.js"></script>
+</body>
+</html>

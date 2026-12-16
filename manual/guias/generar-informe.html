@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generar un informe · Manual de SIRCOVA</title>
+<link rel="icon" href="../assets/img/sircova.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/manual.css">
+</head>
+<body data-raiz="../" data-tipo="tarea" data-id="generar-informe">
+<main>
+<!-- Capturas: node _herramientas/guiones/19-23-consulta.mjs (desde manual/), parte «Guía 22» -->
+<h2>El proceso de un vistazo</h2>
+<figure class="diagrama">
+  <div class="lienzo">
+<!-- diagrama:svg -->
+<svg viewBox="0 0 856 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="generar-informe-title generar-informe-desc" font-family="'IBM Plex Sans', system-ui, sans-serif">
+  <title id="generar-informe-title">Generar un informe</title>
+  <desc id="generar-informe-desc">Usted abre Informes, elige el tipo de informe y el periodo, desde un mes hasta otro. Después elige el nivel, las vacunas y, si quiere, una red o algunos municipios. Presiona Generar y el informe aparece debajo. Con Agrupar por puede ver las mismas dosis separadas de otra forma, por ejemplo por sexo, sin volver a generar. Los meses que no están cerrados no suman, salvo que marque Incluir aprobados sin cerrar.</desc>
+  <defs>
+    <marker id="generar-informe-flecha" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5f6e7d"/></marker>
+    <marker id="generar-informe-flecha-acento" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6fa6"/></marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#ffffff"/>
+
+  <!-- Flechas (antes que los nodos) -->
+  <path d="M146 88 L168 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#generar-informe-flecha)"/>
+  <path d="M338 88 L360 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#generar-informe-flecha)"/>
+  <path d="M530 88 L552 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#generar-informe-flecha)"/>
+  <path d="M682 88 L704 88" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#generar-informe-flecha-acento)"/>
+  <path d="M772 124 L772 192" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#generar-informe-flecha)"/>
+
+  <!-- Etiquetas de flechas y notas -->
+  
+  <text x="16" y="206" fill="#5f6e7d" font-size="12" font-style="italic" text-anchor="start">Los meses sin cerrar no suman, salvo que marque</text>
+  <text x="16" y="221" fill="#5f6e7d" font-size="12" font-style="italic" text-anchor="start">«Incluir aprobados sin cerrar»</text>
+
+  <!-- Nodos -->
+  <rect x="16" y="52" width="130" height="72" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="81" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Abra</text>
+  <text x="81" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Informes</text>
+  <text x="81" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">menú de la izquierda</text>
+
+  <rect x="168" y="52" width="170" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="253" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Elija el informe</text>
+  <text x="253" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">y el periodo</text>
+  <text x="253" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">Desde y Hasta</text>
+
+  <rect x="360" y="52" width="170" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="445" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Elija nivel,</text>
+  <text x="445" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">vacunas y lugar</text>
+  <text x="445" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">red o municipios</text>
+
+  <rect x="552" y="56" width="130" height="64" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="617" y="85" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Presione</text>
+  <text x="617" y="102" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">«Generar»</text>
+
+  <rect x="704" y="52" width="136" height="72" rx="20" fill="rgba(90,160,208,0.12)" stroke="#2f6fa6" stroke-width="1.4"/>
+  <text x="772" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Lea el</text>
+  <text x="772" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">informe</text>
+  <text x="772" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">debajo de los filtros</text>
+
+  <rect x="640" y="192" width="200" height="64" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="740" y="220" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">«Agrupar por»</text>
+  <text x="740" y="238" fill="#5f6e7d" font-size="12" text-anchor="middle">otra forma de separar</text>
+
+  <!-- Leyenda -->
+  <line x1="16" y1="290" x2="840" y2="290" stroke="rgba(44,70,96,0.12)" stroke-width="1"/>
+  <rect x="16" y="304" width="28" height="14" rx="7" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="52" y="315" fill="#5f6e7d" font-size="12">Inicio o fin</text>
+  <rect x="148.8" y="304" width="28" height="14" rx="2" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="184.8" y="315" fill="#5f6e7d" font-size="12">Lo que usted hace</text>
+  <line x1="311.1" y1="311" x2="339.1" y2="311" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#generar-informe-flecha-acento)"/>
+  <text x="347.1" y="315" fill="#5f6e7d" font-size="12">Camino esperado</text>
+</svg>
+<!-- /diagrama:svg -->
+  </div>
+  <span class="deslizar">Deslice el diagrama hacia los lados para verlo completo.</span>
+  <figcaption>Elija el informe, el periodo y los filtros, y presione «Generar». El informe aparece debajo, listo para leerlo o exportarlo.</figcaption>
+</figure>
+
+<h2>Antes de empezar</h2>
+<ul class="requisitos">
+  <li>Ver <span class="ui">Informes</span> en el menú de la izquierda. Lo ven el revisor de la DDRISS, Epidemiología, el Administrador y las Autoridades.</li>
+  <li>Saber de qué meses quiere el informe. <strong>Solo suman los meses cerrados</strong> (guía <a href="cerrar-periodo.html">17</a>), salvo que marque <span class="ui">Incluir aprobados sin cerrar</span>.</li>
+</ul>
+
+<h2>Paso a paso</h2>
+<ol class="pasos">
+  <li>
+    <strong>Abra <span class="ui">Informes</span></strong>
+    <p>En el menú de la izquierda, presione <span class="ui">Informes</span>. Arriba están los filtros del informe:</p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/consulta/120-informes.png" alt="Pantalla Informes: la producción de la DDRISS por territorio, vacuna y dosis. Filtros: Informe Producción a la población propia; Desde 2026 enero; Hasta 2026 agosto. Debajo: Dosis que cada municipio o establecimiento aplicó a personas de su propio municipio. Nivel Municipio, Vacuna Hexavalente, Red Todas las redes, Municipios Todos (30). Casilla Incluir aprobados sin cerrar y botón Generar">
+        <span class="marca" style="left:37.6%;top:53.7%">1</span>
+        <span class="marca" style="left:47.5%;top:47.1%">2</span>
+        <span class="marca" style="left:65.5%;top:47.1%">3</span>
+        <span class="marca" style="left:27.7%;top:76.5%">4</span>
+        <span class="marca" style="left:44.4%;top:76.5%">5</span>
+        <span class="marca" style="left:36.6%;top:88.1%">6</span>
+        <span class="marca" style="left:89.4%;top:88.1%">7</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span><span class="ui">Informe</span>: qué informe quiere.</span></li>
+      <li><span class="n">2</span><span><span class="ui">Desde</span>: el primer mes (año y mes).</span></li>
+      <li><span class="n">3</span><span><span class="ui">Hasta</span>: el último mes (año y mes).</span></li>
+      <li><span class="n">4</span><span><span class="ui">Nivel</span>: cómo se agrupan las filas.</span></li>
+      <li><span class="n">5</span><span><span class="ui">Vacuna</span>: una, varias o todas.</span></li>
+      <li><span class="n">6</span><span><span class="ui">Incluir aprobados sin cerrar</span>.</span></li>
+      <li><span class="n">7</span><span><span class="ui">Generar</span>.</span></li>
+    </ol>
+  </li>
+  <li>
+    <strong>Elija el informe</strong>
+    <p>En la lista <span class="ui">Informe</span> hay cuatro. Debajo de los filtros, el sistema explica el que eligió:</p>
+    <ul>
+      <li><span class="ui">Producción a la población propia</span>: las dosis que cada municipio o establecimiento aplicó a personas de su propio municipio.</li>
+      <li><span class="ui">Producción total (incluye Migrantes)</span>: todas las dosis que aplicó, sin importar de dónde sea la persona.</li>
+      <li><span class="ui">Dosis por municipio de residencia</span>: las dosis de las personas de cada municipio, sin importar dónde se vacunaron. Es la base de la cobertura.</li>
+      <li><span class="ui">Acumulado anual</span>: las dosis de enero a diciembre de cada municipio, contra su población, con la cobertura y la brecha (paso 7).</li>
+    </ul>
+  </li>
+  <li>
+    <strong>Elija el periodo</strong>
+    <p>En <span class="ui">Desde</span>, elija el año y el mes con que empieza el informe; en <span class="ui">Hasta</span>, el año y el mes con que termina. Para un solo mes, elija el mismo en los dos. Las listas solo ofrecen los meses que existen en el sistema.</p>
+    <p>El <span class="ui">Acumulado anual</span> pide solo el <span class="ui">Año</span>.</p>
+  </li>
+  <li>
+    <strong>Elija el nivel, las vacunas y el lugar</strong>
+    <ul>
+      <li><span class="ui">Nivel</span>: una fila por <span class="ui">Departamento</span>, <span class="ui">Municipio</span>, <span class="ui">Distrito</span> o <span class="ui">Establecimiento</span>. Los niveles que no aplican al informe elegido se ven en gris.</li>
+      <li><span class="ui">Vacuna</span>: presione la lista y marque las que quiere. Puede escribir para buscar una. <span class="ui">Todas las vacunas</span> las incluye todas.</li>
+      <li><span class="ui">Red</span> y <span class="ui">Municipios</span>: para ver solo una parte del departamento.</li>
+    </ul>
+    <p>Si quiere ver también los meses que todavía no se cierran, marque <span class="ui">Incluir aprobados sin cerrar</span>. Esas cifras son preliminares: pueden cambiar hasta que se cierre el mes.</p>
+    <div class="aviso nota">
+      <span class="t">Autoridades nacionales</span>
+      <p>Si su cuenta no es de una DDRISS, al principio de los filtros aparece la lista <span class="ui">DDRISS</span>. La pantalla abre con la primera; elija la que quiere ver.</p>
+    </div>
+  </li>
+  <li>
+    <strong>Presione <span class="ui">Generar</span></strong>
+    <p>Cambiar un filtro no cambia el informe: hay que presionar <span class="ui">Generar</span>. Mientras no lo presione, junto al botón dice <em>«Filtros sin aplicar»</em>.</p>
+  </li>
+  <li>
+    <strong>Lea el informe</strong>
+    <p>El informe aparece debajo de los filtros:</p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/consulta/121-informe.png" alt="Informe Producción a la población propia por Municipio, de enero de 2026 a agosto de 2026. A la derecha, la lista Agrupar por con Sección del 5C y los botones Exportar Excel y Exportar PDF. Tabla: Municipio de aplicación y la columna Hexavalente, Menores de 1 año, con las dosis 1ra, 2da y 3ra. Ayutla 631, 607, 586; Catarina 143, 137, 132; Comitancillo 752, 718, 694; Concepción Tutuapa 779, 740, 722; El Quetzal 389, 380, 361; El Rodeo 256, 245, 233">
+        <span class="marca" style="left:35.1%;top:6.2%">1</span>
+        <span class="marca" style="left:63.7%;top:3%">2</span>
+        <span class="marca" style="left:80.9%;top:3%">3</span>
+        <span class="marca" style="left:69.3%;top:23.6%">4</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span>Qué informe es, por qué nivel, y de qué meses.</span></li>
+      <li><span class="n">2</span><span><span class="ui">Agrupar por</span>: otra forma de separar las dosis.</span></li>
+      <li><span class="n">3</span><span>Los botones para guardarlo en Excel o PDF (guía <a href="exportar-informe.html">23</a>).</span></li>
+      <li><span class="n">4</span><span>Las columnas: cada vacuna, su grupo de edad y sus dosis (1ra, 2da, 3ra; R1 es el primer refuerzo).</span></li>
+    </ol>
+    <p>Con <span class="ui">Agrupar por</span> puede separar las mismas dosis por <span class="ui">Sexo</span>, <span class="ui">Estrategia</span>, <span class="ui">Grupo destino</span> y otras. El informe cambia solo, sin presionar <span class="ui">Generar</span>.</p>
+    <p>Si algún mes del periodo no está cerrado, arriba de la tabla aparece un aviso como <em>«Septiembre de 2026 todavía no está cerrado y no suma en el informe.»</em> Si marcó <span class="ui">Incluir aprobados sin cerrar</span>, dice <em>«Datos preliminares: …»</em>.</p>
+    <p>Una fila con la etiqueta <em>No suma en el consolidado</em> es un establecimiento, como un hospital, cuyas dosis solo cuentan para la cobertura: aparece en el informe, pero no se suma a la producción del municipio.</p>
+  </li>
+  <li>
+    <strong>El acumulado anual</strong>
+    <p>Este informe tiene cuatro filas por municipio:</p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/consulta/122-acumulado.png" alt="Informe Acumulado anual por Municipio, enero a diciembre de 2026, con los botones Exportar Excel y Exportar PDF. Aviso: Septiembre y diciembre de 2026 todavía no están cerrados y no suman en el acumulado. Tabla de Hexavalente por grupo de edad y dosis, con Meta 95 % en cada columna. Para Ayutla: Dosis 631, 607, 586; Población 1,060; Cobertura 59.5 %, 57.3 %, 55.3 %; Brecha 376, 400, 421. Lo mismo para Catarina">
+        <span class="marca" style="left:29.7%;top:65.5%">1</span>
+        <span class="marca" style="left:38.4%;top:46.6%">2</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span>Por cada municipio: <em>Dosis</em>, <em>Población</em>, <em>Cobertura %</em> y <em>Brecha</em> (las dosis que faltan para la meta).</span></li>
+      <li><span class="n">2</span><span>La meta de cada dosis.</span></li>
+    </ol>
+    <p>Debajo de la tabla dice: <em>«En verde, las coberturas que alcanzan su meta (brecha 0).»</em></p>
+  </li>
+</ol>
+
+<h2>Si algo sale mal</h2>
+<div class="problemas">
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>… todavía no está cerrado y no suma en el informe. Marca «Incluir aprobados sin cerrar» para verlos como preliminares.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Si necesita esos meses, marque <span class="ui">Incluir aprobados sin cerrar</span> y presione <span class="ui">Generar</span>. Si no, espere a que se cierre el mes (guía <a href="cerrar-periodo.html">17</a>).</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Filtros sin aplicar (junto a <span class="ui">Generar</span>)</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Cambió un filtro y el informe de abajo todavía es el anterior. Presione <span class="ui">Generar</span>.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">Usted</span><p>El informe salió de un solo mes, y yo quería varios.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Si <span class="ui">Desde</span> queda después de <span class="ui">Hasta</span>, el sistema usa solo el mes de <span class="ui">Hasta</span>. Elija en <span class="ui">Desde</span> un mes anterior y presione <span class="ui">Generar</span>.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Ninguna vacuna de este informe registra …</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Las vacunas elegidas no se separan de esa forma. En <span class="ui">Agrupar por</span>, elija otra opción o <span class="ui">Sección del 5C</span>.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>No se pudo generar el informe: … (con el botón <span class="ui">Reintentar</span>)</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Presione <span class="ui">Reintentar</span>. Si vuelve a salir, revise su conexión a internet y espere unos minutos.</p></div>
+  </div>
+</div>
+</main>
+<script src="../assets/js/indice.js"></script>
+<script src="../assets/js/manual.js"></script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cambiar la contraseña · Manual de SIRCOVA</title>
+<link rel="icon" href="../assets/img/sircova.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/manual.css">
+</head>
+<body data-raiz="../" data-tipo="tarea" data-id="cambiar-contrasena">
+<main>
+<!-- Capturas: node _herramientas/guiones/02-04-primeros-pasos.mjs (desde manual/) -->
+<h2>El proceso de un vistazo</h2>
+<figure class="diagrama">
+  <div class="lienzo">
+<!-- diagrama:svg -->
+<svg viewBox="0 0 856 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="cambiar-contrasena-title cambiar-contrasena-desc" font-family="'IBM Plex Sans', system-ui, sans-serif">
+  <title id="cambiar-contrasena-title">Cambiar la contraseña</title>
+  <desc id="cambiar-contrasena-desc">Usted abre Cambiar contraseña desde el menú de su cuenta, escribe la contraseña actual, la nueva y la confirmación. Si la nueva es fuerte y las dos coinciden, presiona Cambiar contraseña y vuelve a Inicio con el aviso Contraseña cambiada. Si no, sigue lo que dice el medidor y vuelve a escribirla.</desc>
+  <defs>
+    <marker id="cambiar-contrasena-flecha" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5f6e7d"/></marker>
+    <marker id="cambiar-contrasena-flecha-acento" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6fa6"/></marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#ffffff"/>
+
+  <!-- Flechas (antes que los nodos) -->
+  <path d="M156 88 L180 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#cambiar-contrasena-flecha)"/>
+  <path d="M348 88 L372 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#cambiar-contrasena-flecha)"/>
+  <path d="M500 88 L524 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#cambiar-contrasena-flecha)"/>
+  <path d="M676 88 L700 88" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#cambiar-contrasena-flecha-acento)"/>
+  <path d="M436 136 L436 192" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#cambiar-contrasena-flecha)"/>
+  <path d="M356 224 L272 224 Q264 224 264 216 L264 124" fill="none" stroke="#5f6e7d" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#cambiar-contrasena-flecha)"/>
+
+  <!-- Etiquetas de flechas y notas -->
+  <rect x="499.6" y="64" width="24.8" height="16" rx="2" fill="#ffffff"/>
+  <text x="512" y="76" fill="#5f6e7d" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SÍ</text>
+  <rect x="439.6" y="156" width="24.8" height="16" rx="2" fill="#ffffff"/>
+  <text x="452" y="168" fill="#5f6e7d" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">NO</text>
+  
+
+  <!-- Nodos -->
+  <rect x="16" y="52" width="140" height="72" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="86" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Abra Cambiar</text>
+  <text x="86" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">contraseña</text>
+  <text x="86" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">menú de su cuenta</text>
+
+  <rect x="180" y="52" width="168" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="264" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Escriba las tres</text>
+  <text x="264" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">contraseñas</text>
+  <text x="264" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">actual, nueva, confirmar</text>
+
+  <polygon points="436,40 500,88 436,136 372,88" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="436" y="85" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">¿Es fuerte y</text>
+  <text x="436" y="102" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">coincide?</text>
+
+  <rect x="524" y="56" width="152" height="64" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="600" y="85" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Presione «Cambiar</text>
+  <text x="600" y="102" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">contraseña»</text>
+
+  <rect x="700" y="52" width="140" height="72" rx="20" fill="rgba(90,160,208,0.12)" stroke="#2f6fa6" stroke-width="1.4"/>
+  <text x="770" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Vuelve a Inicio</text>
+  <text x="770" y="94" fill="#5f6e7d" font-size="12" text-anchor="middle">«Contraseña</text>
+  <text x="770" y="110" fill="#5f6e7d" font-size="12" text-anchor="middle">cambiada.»</text>
+
+  <rect x="356" y="192" width="160" height="64" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="436" y="220" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Siga el medidor</text>
+  <text x="436" y="238" fill="#5f6e7d" font-size="12" text-anchor="middle">use una frase más larga</text>
+
+  <!-- Leyenda -->
+  <line x1="16" y1="280" x2="840" y2="280" stroke="rgba(44,70,96,0.12)" stroke-width="1"/>
+  <rect x="16" y="294" width="28" height="14" rx="7" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="52" y="305" fill="#5f6e7d" font-size="12">Inicio o fin</text>
+  <rect x="148.8" y="294" width="28" height="14" rx="2" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="184.8" y="305" fill="#5f6e7d" font-size="12">Lo que usted hace</text>
+  <polygon points="315.1,301 329.1,294 343.1,301 329.1,308" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="351.1" y="305" fill="#5f6e7d" font-size="12">Lo que revisa el sistema</text>
+  <line x1="518.7" y1="301" x2="546.7" y2="301" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#cambiar-contrasena-flecha-acento)"/>
+  <text x="554.7" y="305" fill="#5f6e7d" font-size="12">Camino esperado</text>
+  <line x1="669.2" y1="301" x2="697.2" y2="301" stroke="#5f6e7d" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#cambiar-contrasena-flecha)"/>
+  <text x="705.2" y="305" fill="#5f6e7d" font-size="12">Volver a intentar</text>
+</svg>
+<!-- /diagrama:svg -->
+  </div>
+  <span class="deslizar">Deslice el diagrama hacia los lados para verlo completo.</span>
+  <figcaption>El sistema acepta la contraseña nueva cuando el medidor dice «Fuerte» o «Muy fuerte» y las dos veces que la escribió son iguales.</figcaption>
+</figure>
+
+<h2>Antes de empezar</h2>
+<ul class="requisitos">
+  <li>Haber <strong>iniciado sesión</strong> (guía <a href="iniciar-sesion.html">1</a>).</li>
+  <li>Su <strong>contraseña actual</strong>. Si es la primera vez que entra, es la <strong>contraseña temporal</strong> que le dio el administrador del sistema.</li>
+  <li>Pensar una <strong>contraseña nueva</strong> de <strong>al menos 12 caracteres</strong>. Lo más fácil es una frase de varias palabras que usted recuerde, por ejemplo <em>mango verde junto a la ventana</em>. No use esa del ejemplo, ni su nombre, ni su usuario.</li>
+</ul>
+<div class="aviso importante">
+  <span class="t">Su contraseña es solo suya</span>
+  <p>No la comparta ni la deje escrita junto a la computadora. Si cree que otra persona la conoce, cámbiela.</p>
+</div>
+
+<h2>Paso a paso</h2>
+<ol class="pasos">
+  <li>
+    <strong>Abra el menú de su cuenta y elija <span class="ui">Cambiar contraseña</span></strong>
+    <p>Abajo a la izquierda está su nombre. Haga clic ahí: se abre un pequeño menú. Elija <span class="ui">Cambiar contraseña</span>.</p>
+    <figure class="captura" style="max-width:479px">
+      <span class="anotada">
+        <img src="../capturas/primeros-pasos/13-menu-cuenta.png" alt="Menú de la cuenta abierto sobre la parte de abajo del menú lateral: arriba el nombre Héctor Fuentes Miranda y el rol Personal del establecimiento; debajo las opciones Mi perfil, Cambiar contraseña, Créditos y Cerrar sesión. Abajo a la izquierda, el botón con las iniciales HF y el nombre del usuario">
+        <span class="marca" style="left:25.1%;top:61.3%">1</span>
+        <span class="marca" style="left:92.1%;top:53.4%">2</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span>Su nombre y su rol. Al hacer clic aquí se abre el menú.</span></li>
+      <li><span class="n">2</span><span><span class="ui">Cambiar contraseña</span>.</span></li>
+    </ol>
+    <p>También puede llegar desde <span class="ui">Mi perfil</span>, con el botón <span class="ui">Cambiar contraseña</span> de arriba a la derecha (guía <a href="mi-perfil.html">4</a>).</p>
+  </li>
+  <li>
+    <strong>Escriba su contraseña actual</strong>
+    <p>Se abre la pantalla <em>Cambiar contraseña</em>, con tres campos. En el primero, <span class="ui">Contraseña actual</span>, escriba la contraseña con la que entró hoy.</p>
+  </li>
+  <li>
+    <strong>Escriba la contraseña nueva y mire el medidor</strong>
+    <p>En <span class="ui">Contraseña nueva</span> escriba la contraseña que pensó. Debajo aparece una barra que dice qué tan segura es: <em>Muy débil</em>, <em>Débil</em>, <em>Aceptable</em>, <em>Fuerte</em> o <em>Muy fuerte</em>. El sistema solo acepta <strong>Fuerte</strong> o <strong>Muy fuerte</strong>, sin mensajes en rojo debajo.</p>
+    <figure class="captura" style="max-width:568px">
+      <span class="anotada">
+        <img src="../capturas/primeros-pasos/15-contrasena-llena.png" alt="Pantalla Cambiar contraseña con los tres campos llenos con puntos. Debajo de Contraseña nueva, una barra de cuatro partes completa y el texto Fortaleza: Muy fuerte. Abajo, los botones Cambiar contraseña y Cancelar">
+        <span class="marca" style="left:83.1%;top:33%">1</span>
+        <span class="marca" style="left:83.1%;top:48.1%">2</span>
+        <span class="marca" style="left:91.2%;top:55.6%">3</span>
+        <span class="marca" style="left:83.1%;top:78.3%">4</span>
+        <span class="marca" style="left:32.4%;top:85.5%">5</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span><span class="ui">Contraseña actual</span>.</span></li>
+      <li><span class="n">2</span><span><span class="ui">Contraseña nueva</span>.</span></li>
+      <li><span class="n">3</span><span>El medidor. Aquí dice <em>Fortaleza: Muy fuerte</em>.</span></li>
+      <li><span class="n">4</span><span><span class="ui">Confirmar contraseña nueva</span>: la misma contraseña nueva, otra vez.</span></li>
+      <li><span class="n">5</span><span>El botón <span class="ui">Cambiar contraseña</span>.</span></li>
+    </ol>
+    <p>El ojo a la derecha de cada campo muestra lo que escribió, para revisarlo. Tóquelo otra vez para ocultarlo.</p>
+  </li>
+  <li>
+    <strong>Escriba la contraseña nueva otra vez</strong>
+    <p>En <span class="ui">Confirmar contraseña nueva</span> escriba exactamente la misma contraseña nueva. Así el sistema comprueba que no hubo un error al escribirla.</p>
+  </li>
+  <li>
+    <strong>Presione <span class="ui">Cambiar contraseña</span></strong>
+    <p>El sistema lo regresa a la pantalla de <em>Inicio</em> y, arriba a la derecha, aparece por unos segundos el aviso <em>«Contraseña cambiada.»</em>. Usted sigue dentro del sistema. La próxima vez que entre, use la contraseña nueva.</p>
+    <p>Si cambió de idea, presione <span class="ui">Cancelar</span>: vuelve a <em>Inicio</em> y su contraseña no cambia.</p>
+  </li>
+</ol>
+<div class="aviso nota">
+  <span class="t">La primera vez que entra al sistema</span>
+  <p>Si entró con una contraseña temporal, el sistema le muestra esta pantalla sola, sin el menú, con el texto <em>«Debe cambiar la contraseña temporal que le dieron antes de continuar.»</em>. En <span class="ui">Contraseña actual</span> escriba la contraseña temporal y siga los mismos pasos. En lugar de <span class="ui">Cancelar</span>, el segundo botón dice <span class="ui">Cerrar sesión</span>: no podrá usar el sistema hasta poner una contraseña nueva.</p>
+</div>
+
+<h2>Si algo sale mal</h2>
+<p>Los mensajes aparecen en rojo, debajo del campo que hay que corregir:</p>
+<figure class="captura" style="max-width:568px">
+  <img src="../capturas/primeros-pasos/16-contrasena-debil.png" alt="Pantalla Cambiar contraseña con un error. Debajo de Contraseña nueva, la barra con una sola parte en rojo, el texto Fortaleza: Débil y tres mensajes en rojo: Debe tener al menos 12 caracteres, No debe contener su nombre ni su usuario y No debería haber datos personales o relacionados con esta página. Debajo de Confirmar contraseña nueva, el mensaje Las contraseñas no coinciden">
+</figure>
+<div class="problemas">
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Escriba su contraseña actual. · Escriba la contraseña nueva. · Confirme la contraseña nueva.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Quedó un campo vacío. Escriba lo que falta y presione otra vez <span class="ui">Cambiar contraseña</span>.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Debe tener al menos 12 caracteres.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>La contraseña es muy corta. Agréguele palabras hasta tener 12 letras o más (los espacios también cuentan).</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>No debe contener su nombre ni su usuario.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Quite de la contraseña su nombre, sus apellidos y su usuario. Use otras palabras.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Es fácil de adivinar; use una frase más larga. (O el medidor se queda en <em>Débil</em> o <em>Aceptable</em> con otro mensaje, como <em>«No debería haber datos personales o relacionados con esta página.»</em>)</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>La contraseña se parece a palabras o datos muy conocidos. Use una frase de tres o cuatro palabras que no tengan relación entre sí, sin fechas ni nombres, hasta que el medidor diga <em>Fuerte</em> o <em>Muy fuerte</em>.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Las contraseñas no coinciden.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Lo que escribió en <span class="ui">Confirmar contraseña nueva</span> no es igual a la contraseña nueva. Use el ojo para ver los dos campos y escríbala igual.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Debe ser distinta de la actual. · La contraseña nueva debe ser distinta de la actual.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Escribió la misma contraseña que ya tiene. Piense en una nueva.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>La contraseña actual no es correcta.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Revise que la tecla <span class="ui">Bloq Mayús</span> no esté encendida y use el ojo para ver lo que escribió. Este error no bloquea su cuenta. Si no recuerda su contraseña actual, pida al administrador del sistema que la restablezca.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Es demasiado larga.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Use una frase un poco más corta.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>No se pudo cargar el medidor de contraseñas.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Puede ser la conexión a internet. Revísela y presione <span class="ui">Reintentar</span>. Sin el medidor, el sistema no deja cambiar la contraseña.</p></div>
+  </div>
+</div>
+</main>
+<script src="../assets/js/indice.js"></script>
+<script src="../assets/js/manual.js"></script>
+</body>
+</html>

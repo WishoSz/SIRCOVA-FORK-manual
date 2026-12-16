@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La bandeja de revisión · Manual de SIRCOVA</title>
+<link rel="icon" href="../assets/img/sircova.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/manual.css">
+</head>
+<body data-raiz="../" data-tipo="tarea" data-id="bandeja-revision">
+<main>
+<!-- Capturas: node _herramientas/guiones/14-18-revisor.mjs (desde manual/), fase «bandeja» -->
+<h2>El proceso de un vistazo</h2>
+<figure class="diagrama">
+  <div class="lienzo">
+<!-- diagrama:svg -->
+<svg viewBox="0 0 856 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="bandeja-revision-title bandeja-revision-desc" font-family="'IBM Plex Sans', system-ui, sans-serif">
+  <title id="bandeja-revision-title">La bandeja de revisión</title>
+  <desc id="bandeja-revision-desc">Usted abre Revisión y cierre, elige el mes y busca el reporte en el grupo Por atender. En la fila del reporte presiona Asignar. Con Asignármelo, el reporte queda En revisión a su cargo y ya puede revisarlo. Si lo revisará otra persona, la elige en la lista y presiona Asignar.</desc>
+  <defs>
+    <marker id="bandeja-revision-flecha" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5f6e7d"/></marker>
+    <marker id="bandeja-revision-flecha-acento" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6fa6"/></marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#ffffff"/>
+
+  <!-- Flechas (antes que los nodos) -->
+  <path d="M166 88 L190 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#bandeja-revision-flecha)"/>
+  <path d="M330 88 L354 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#bandeja-revision-flecha)"/>
+  <path d="M504 88 L528 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#bandeja-revision-flecha)"/>
+  <path d="M678 88 L702 88" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#bandeja-revision-flecha-acento)"/>
+  <path d="M603 120 L603 192" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#bandeja-revision-flecha)"/>
+
+  <!-- Etiquetas de flechas y notas -->
+  
+  <text x="595" y="154" fill="#5f6e7d" font-size="12" font-style="italic" text-anchor="end">si lo revisará</text>
+  <text x="595" y="169" fill="#5f6e7d" font-size="12" font-style="italic" text-anchor="end">otra persona</text>
+  <text x="16" y="210" fill="#5f6e7d" font-size="12" font-style="italic" text-anchor="start">Si el reporte ya es suyo:</text>
+  <text x="16" y="225" fill="#5f6e7d" font-size="12" font-style="italic" text-anchor="start">«Revisar» (guía 15) o «Reasignar»</text>
+
+  <!-- Nodos -->
+  <rect x="16" y="52" width="150" height="72" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="91" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Abra Revisión</text>
+  <text x="91" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">y cierre</text>
+  <text x="91" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">menú de la izquierda</text>
+
+  <rect x="190" y="56" width="140" height="64" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="260" y="84" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Elija el mes</text>
+  <text x="260" y="102" fill="#5f6e7d" font-size="12" text-anchor="middle">lista Mes</text>
+
+  <rect x="354" y="56" width="150" height="64" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="429" y="84" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Busque el reporte</text>
+  <text x="429" y="102" fill="#5f6e7d" font-size="12" text-anchor="middle">grupo Por atender</text>
+
+  <rect x="528" y="56" width="150" height="64" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="603" y="85" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Presione</text>
+  <text x="603" y="102" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">«Asignar»</text>
+
+  <rect x="702" y="52" width="138" height="72" rx="20" fill="rgba(90,160,208,0.12)" stroke="#2f6fa6" stroke-width="1.4"/>
+  <text x="771" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">«Asignármelo»</text>
+  <text x="771" y="94" fill="#5f6e7d" font-size="12" text-anchor="middle">En revisión,</text>
+  <text x="771" y="110" fill="#5f6e7d" font-size="12" text-anchor="middle">a su cargo</text>
+
+  <rect x="518" y="192" width="170" height="64" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="603" y="220" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Elija otro revisor</text>
+  <text x="603" y="238" fill="#5f6e7d" font-size="12" text-anchor="middle">y presione «Asignar»</text>
+
+  <!-- Leyenda -->
+  <line x1="16" y1="290" x2="840" y2="290" stroke="rgba(44,70,96,0.12)" stroke-width="1"/>
+  <rect x="16" y="304" width="28" height="14" rx="7" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="52" y="315" fill="#5f6e7d" font-size="12">Inicio o fin</text>
+  <rect x="148.8" y="304" width="28" height="14" rx="2" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="184.8" y="315" fill="#5f6e7d" font-size="12">Lo que usted hace</text>
+  <line x1="311.1" y1="311" x2="339.1" y2="311" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#bandeja-revision-flecha-acento)"/>
+  <text x="347.1" y="315" fill="#5f6e7d" font-size="12">Camino esperado</text>
+</svg>
+<!-- /diagrama:svg -->
+  </div>
+  <span class="deslizar">Deslice el diagrama hacia los lados para verlo completo.</span>
+  <figcaption>La bandeja muestra los reportes de un mes. Usted toma un reporte con <span class="ui">Asignar</span> y queda a su cargo para revisarlo.</figcaption>
+</figure>
+
+<h2>Antes de empezar</h2>
+<ul class="requisitos">
+  <li>Una cuenta de <strong>revisor de la DDRISS</strong>. Abajo de su nombre, en el menú, dice <em>Estadígrafa / revisor DDRISS</em>.</li>
+  <li>Que la DDRISS haya <strong>abierto el mes</strong> que va a revisar.</li>
+  <li>Reportes <strong>enviados</strong> por los establecimientos. Mientras un establecimiento no envía su reporte, no hay nada que revisar.</li>
+</ul>
+
+<h2>Paso a paso</h2>
+<ol class="pasos">
+  <li>
+    <strong>Abra la bandeja</strong>
+    <p>En el menú de la izquierda, presione <span class="ui">Revisión y cierre</span>. Se abre la <em>Bandeja de revisión</em>.</p>
+  </li>
+  <li>
+    <strong>Elija el mes</strong>
+    <p>La bandeja muestra un mes a la vez. Al entrar, abre el mes más antiguo que todavía no está cerrado, porque es el que hay que terminar primero. Para ver otro mes, ábralo en la lista <span class="ui">Mes</span>:</p>
+    <figure class="captura" style="max-width:620px">
+      <span class="anotada">
+        <img src="../capturas/revision/60-elegir-mes.png" alt="Lista Mes abierta sobre la bandeja. De arriba abajo: Diciembre, Noviembre, Octubre, Septiembre con una marca de elegido, y Agosto · cerrado, Julio · cerrado y los demás meses hasta Enero · cerrado">
+        <span class="marca" style="left:45.2%;top:9%">1</span>
+        <span class="marca" style="left:45.2%;top:31.4%">2</span>
+        <span class="marca" style="left:48.4%;top:38.8%">3</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span>Diciembre, el mes que se revisa en este ejemplo.</span></li>
+      <li><span class="n">2</span><span>El mes que abrió la bandeja: el más antiguo sin cerrar.</span></li>
+      <li><span class="n">3</span><span>Los meses cerrados dicen <em>· cerrado</em>. Se pueden ver, pero ya no cambian.</span></li>
+    </ol>
+  </li>
+  <li>
+    <strong>Busque el reporte</strong>
+    <p>La bandeja muestra una fila por establecimiento. Al entrar, está elegido el grupo <span class="ui">Por atender</span>: los reportes que esperan revisión.</p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/revision/61-bandeja.png" alt="Bandeja de revisión del periodo diciembre de 2026. Arriba a la derecha, 0 de 31 aprobados o cerrados y el botón gris Cerrar periodo de diciembre. Filtros 2026, Diciembre y Todos los municipios. Botones de grupo: Por atender 4 elegido, Asignados a mí 0, En revisión 0, Enviado 4, Corrección solicitada 0, Sin enviar 27, Aprobado 0, Cerrado 0 y Todos 31. La tabla muestra cuatro reportes enviados el 15/12/2026, todos con 1 advertencia: San Marcos y San Pedro Sacatepéquez con la revisora María José Ramírez Orozco (usted), y Comitancillo y San Miguel Ixtahuacán sin revisor. Cada fila tiene el botón Asignar">
+        <span class="marca" style="left:36.4%;top:30.8%">1</span>
+        <span class="marca" style="left:94.6%;top:37.8%">2</span>
+        <span class="marca" style="left:64.7%;top:74.8%">3</span>
+        <span class="marca" style="left:75.6%;top:74.8%">4</span>
+        <span class="marca" style="left:91.1%;top:74.8%">5</span>
+        <span class="marca" style="left:67.8%;top:18.1%">6</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span>El mes que está viendo.</span></li>
+      <li><span class="n">2</span><span>Los grupos de reportes. El número dice cuántos hay en cada uno.</span></li>
+      <li><span class="n">3</span><span><span class="ui">Validación</span>: las advertencias con que el establecimiento envió el reporte.</span></li>
+      <li><span class="n">4</span><span><span class="ui">Revisor</span>: quién lo revisa. La raya (—) quiere decir que nadie lo ha tomado.</span></li>
+      <li><span class="n">5</span><span><span class="ui">Asignar</span>: toma el reporte para revisarlo.</span></li>
+      <li><span class="n">6</span><span>Cuántos reportes del mes ya están aprobados o cerrados.</span></li>
+    </ol>
+    <p>Si un reporte ya se revisó antes y el establecimiento lo volvió a enviar, la columna <span class="ui">Revisor</span> muestra quién lo revisó, aunque diga <em>Enviado</em>. En el ejemplo, San Marcos y San Pedro Sacatepéquez.</p>
+    <p>Para ver otros reportes, presione el botón de su grupo:</p>
+    <ul>
+      <li><span class="ui">Asignados a mí</span>: los que usted tiene a su cargo.</li>
+      <li><span class="ui">Corrección solicitada</span>: los que se devolvieron y esperan que el establecimiento los corrija.</li>
+      <li><span class="ui">Sin enviar</span>: los establecimientos que todavía no envían el reporte del mes.</li>
+      <li><span class="ui">Aprobado</span> y <span class="ui">Cerrado</span>: los que ya terminaron.</li>
+      <li><span class="ui">Todos</span>: todos los establecimientos de la DDRISS.</li>
+    </ul>
+    <p>Con la lista <span class="ui">Todos los municipios</span> puede ver solo los de un municipio.</p>
+    <div class="aviso consejo">
+      <span class="t">Para mirar un reporte sin tomarlo</span>
+      <p>Haga clic en su fila. El reporte se abre solo para consultarlo, sin cambiar nada. Para regresar, presione <span class="ui">Volver a la bandeja</span>.</p>
+    </div>
+  </li>
+  <li>
+    <strong>Presione <span class="ui">Asignar</span></strong>
+    <p>En la fila del reporte que va a revisar, presione <span class="ui">Asignar</span>. En el ejemplo, el del Centro de Salud Comitancillo. Se abre esta ventana:</p>
+    <figure class="captura" style="max-width:416px">
+      <span class="anotada">
+        <img src="../capturas/revision/62-asignar.png" alt="Ventana Asignar el reporte: El reporte de Centro de Salud Comitancillo pasa a «En revisión» a cargo del revisor que elija. Lista Otro revisor con el texto Elija un revisor, y los botones Cancelar, Asignármelo y Asignar">
+        <span class="marca" style="left:61.1%;top:70.1%">1</span>
+        <span class="marca" style="left:81.7%;top:57.8%">2</span>
+        <span class="marca" style="left:83.8%;top:70.1%">3</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span><span class="ui">Asignármelo</span>: el reporte queda a su cargo.</span></li>
+      <li><span class="n">2</span><span><span class="ui">Otro revisor</span>: para elegir a otra persona de la DDRISS.</span></li>
+      <li><span class="n">3</span><span><span class="ui">Asignar</span>: se lo pasa a la persona elegida.</span></li>
+    </ol>
+    <p>Para revisarlo usted, presione <span class="ui">Asignármelo</span>. Para que lo revise otra persona, elíjala en <span class="ui">Otro revisor</span> y presione <span class="ui">Asignar</span>.</p>
+    <p>Si el reporte ya se revisó antes, la ventana dice <em>«Lo revisó antes: …»</em> con el nombre. Si fue otra persona, ya aparece elegida, para que lo revise quien ya lo conoce.</p>
+  </li>
+  <li>
+    <strong>El reporte queda a su cargo</strong>
+    <p>Arriba a la derecha aparece <em>«El reporte de Centro de Salud Comitancillo quedó asignado a usted.»</em> En la fila, el estado cambia a <em>En revisión</em> y en <span class="ui">Revisor</span> aparece su nombre con <em>(usted)</em>:</p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/revision/63-asignado.png" alt="Tabla de la bandeja. La fila de Comitancillo ahora dice En revisión, con la revisora María José Ramírez Orozco (usted), y tiene los botones Revisar y Reasignar. Las otras tres filas siguen en Enviado con el botón Asignar">
+        <span class="marca" style="left:88%;top:54.3%">1</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span><span class="ui">Revisar</span>: abre el reporte para revisarlo (guía <a href="revisar-reporte.html">15</a>). A su lado está <span class="ui">Reasignar</span>.</span></li>
+    </ol>
+    <p>El reporte también aparece en el grupo <span class="ui">Asignados a mí</span>.</p>
+  </li>
+  <li>
+    <strong>Si no podrá revisarlo, páselo a otro revisor</strong>
+    <p>En la fila del reporte, presione <span class="ui">Reasignar</span>. En la ventana <em>Pasar a otro revisor</em>, elija a la persona en <span class="ui">Revisor nuevo</span> y presione <span class="ui">Reasignar</span>. El reporte sigue en revisión, a cargo de esa persona.</p>
+    <p>Solo puede reasignar los reportes que están a su cargo.</p>
+  </li>
+</ol>
+
+<h2>Si algo sale mal</h2>
+<div class="problemas">
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>No hay reportes en este grupo.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Ningún reporte del mes está en ese grupo. Presione <span class="ui">Todos</span>, o revise que el mes de la lista <span class="ui">Mes</span> sea el correcto.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">Usted</span><p>No encuentra el botón <span class="ui">Asignar</span> en la fila.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p><span class="ui">Asignar</span> solo aparece en los reportes <em>Enviado</em>. Si el reporte dice <em>En revisión</em>, ya lo tiene otro revisor: solo esa persona puede pasárselo, con <span class="ui">Reasignar</span>. Si dice <em>Sin reporte</em> o <em>Borrador</em>, el establecimiento todavía no lo envía.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Elija un revisor.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Presionó <span class="ui">Asignar</span> sin elegir a nadie. Elija a la persona en <span class="ui">Otro revisor</span>, o presione <span class="ui">Asignármelo</span>.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>No hay otros revisores activos en la DDRISS.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Usted es el único revisor activo. Presione <span class="ui">Asignármelo</span>.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>El reporte cambió desde que lo abrió; recárguelo. (con el botón <span class="ui">Recargar</span>)</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Otra persona tomó o cambió el reporte mientras usted tenía la ventana abierta. Presione <span class="ui">Recargar</span> y vea en la columna <span class="ui">Revisor</span> quién lo tiene ahora.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>La DDRISS todavía no ha abierto ningún mes. Se abren en Administración · Periodos.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Los meses se abren en <span class="ui">Administración › Periodos</span>, con el botón <span class="ui">Abrir</span>. Consulte en la DDRISS quién se encarga de abrirlos.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>No se pudo cargar la bandeja: … (con el botón <span class="ui">Reintentar</span>)</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Presione <span class="ui">Reintentar</span>. Si el mensaje sigue, revise su conexión a internet y recargue la página.</p></div>
+  </div>
+</div>
+</main>
+<script src="../assets/js/indice.js"></script>
+<script src="../assets/js/manual.js"></script>
+</body>
+</html>

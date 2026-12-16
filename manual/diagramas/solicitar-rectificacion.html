@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solicitar una rectificación · diagrama</title>
+  <!-- Fuente del diagrama de la guía guias/solicitar-rectificacion.html. Colores de SIRCOVA (PLAN.md, sección 9).
+       Sin fuentes externas: IBM Plex Sans la pone la página del manual (aquí cae a la del sistema).
+       Para actualizar la guía: node _herramientas/insertar-diagramas.js -->
+  <style>
+    body { margin: 0; padding: 32px; background: #f5f8fb; font-family: "IBM Plex Sans", system-ui, sans-serif; }
+    .lienzo { max-width: 920px; margin: 0 auto; background: #fff; border: 1px solid #e0e7ef; border-radius: 12px; padding: 16px; }
+    svg { display: block; width: 100%; height: auto; }
+  </style>
+</head>
+<body>
+<div class="lienzo">
+<!-- diagrama:svg -->
+<svg viewBox="0 0 856 456" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="solicitar-rectificacion-title solicitar-rectificacion-desc" font-family="'IBM Plex Sans', system-ui, sans-serif">
+  <title id="solicitar-rectificacion-title">Solicitar una rectificación</title>
+  <desc id="solicitar-rectificacion-desc">Usted elige el mes cerrado en Mis reportes con Solicitar rectificación, escribe la justificación, cambia las cantidades que están mal y presiona Enviar solicitud y luego Enviar. La solicitud queda Pendiente hasta que la DDRISS decide. Si la aprueba, los cambios se aplican al reporte y la solicitud queda Aplicada. Si la rechaza, queda Rechazada con el motivo.</desc>
+  <defs>
+    <marker id="solicitar-rectificacion-flecha" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5f6e7d"/></marker>
+    <marker id="solicitar-rectificacion-flecha-acento" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6fa6"/></marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#ffffff"/>
+
+  <!-- Flechas (antes que los nodos) -->
+  <path d="M188 88 L212 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#solicitar-rectificacion-flecha)"/>
+  <path d="M382 88 L406 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#solicitar-rectificacion-flecha)"/>
+  <path d="M576 88 L600 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#solicitar-rectificacion-flecha)"/>
+  <path d="M720 124 L720 184" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#solicitar-rectificacion-flecha)"/>
+  <path d="M650 232 L560 232" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#solicitar-rectificacion-flecha-acento)"/>
+  <path d="M720 280 L720 320" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#solicitar-rectificacion-flecha)"/>
+
+  <!-- Etiquetas de flechas y notas -->
+  <rect x="574.1" y="208" width="61.800000000000004" height="16" rx="2" fill="#ffffff"/>
+  <text x="605" y="220" fill="#2f6fa6" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">APRUEBA</text>
+  <rect x="731.1" y="292" width="61.800000000000004" height="16" rx="2" fill="#ffffff"/>
+  <text x="762" y="304" fill="#5f6e7d" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">RECHAZA</text>
+  
+
+  <!-- Nodos -->
+  <rect x="16" y="52" width="172" height="72" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="102" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Elija el mes</text>
+  <text x="102" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">cerrado</text>
+  <text x="102" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">Solicitar rectificación</text>
+
+  <rect x="212" y="52" width="170" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="297" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Escriba la</text>
+  <text x="297" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">justificación</text>
+  <text x="297" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">qué está mal y por qué</text>
+
+  <rect x="406" y="52" width="170" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="491" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Cambie las</text>
+  <text x="491" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">cantidades</text>
+  <text x="491" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">solo las que están mal</text>
+
+  <rect x="600" y="52" width="240" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="720" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Presione «Enviar</text>
+  <text x="720" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">solicitud» y «Enviar»</text>
+  <text x="720" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">queda «Pendiente»</text>
+
+  <polygon points="720,184 790,232 720,280 650,232" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="720" y="229" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">La DDRISS</text>
+  <text x="720" y="246" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">decide</text>
+
+  <rect x="340" y="196" width="220" height="72" rx="20" fill="rgba(90,160,208,0.12)" stroke="#2f6fa6" stroke-width="1.4"/>
+  <text x="450" y="220" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Aplicada</text>
+  <text x="450" y="238" fill="#5f6e7d" font-size="12" text-anchor="middle">el reporte queda corregido</text>
+  <text x="450" y="254" fill="#5f6e7d" font-size="12" text-anchor="middle">y sigue cerrado</text>
+
+  <rect x="630" y="320" width="180" height="64" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="720" y="348" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Rechazada</text>
+  <text x="720" y="366" fill="#5f6e7d" font-size="12" text-anchor="middle">lea el motivo</text>
+
+  <!-- Leyenda -->
+  <line x1="16" y1="416" x2="840" y2="416" stroke="rgba(44,70,96,0.12)" stroke-width="1"/>
+  <rect x="16" y="430" width="28" height="14" rx="7" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="52" y="441" fill="#5f6e7d" font-size="12">Inicio o fin</text>
+  <rect x="148.8" y="430" width="28" height="14" rx="2" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="184.8" y="441" fill="#5f6e7d" font-size="12">Lo que usted hace</text>
+  <polygon points="315.1,437 329.1,430 343.1,437 329.1,444" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="351.1" y="441" fill="#5f6e7d" font-size="12">Lo que decide la DDRISS</text>
+  <line x1="512.8000000000001" y1="437" x2="540.8000000000001" y2="437" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#solicitar-rectificacion-flecha-acento)"/>
+  <text x="548.8000000000001" y="441" fill="#5f6e7d" font-size="12">Camino esperado</text>
+</svg>
+<!-- /diagrama:svg -->
+</div>
+</body>
+</html>

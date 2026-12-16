@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gestionar las redes de municipios · Manual de SIRCOVA</title>
+<link rel="icon" href="../assets/img/sircova.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/manual.css">
+</head>
+<body data-raiz="../" data-tipo="tarea" data-id="redes-municipios">
+<main>
+<!-- Capturas: node _herramientas/guiones/24-25-epidemiologia.mjs (desde manual/), parte «Guía 25» (150 a 154) -->
+<h2>El proceso de un vistazo</h2>
+<figure class="diagrama">
+  <div class="lienzo">
+<!-- diagrama:svg -->
+<svg viewBox="0 0 856 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="redes-municipios-title redes-municipios-desc" font-family="'IBM Plex Sans', system-ui, sans-serif">
+  <title id="redes-municipios-title">Gestionar las redes de municipios</title>
+  <desc id="redes-municipios-desc">Usted abre Administración, Redes. Si la red no existe, presiona Nueva red, escribe su nombre y marca sus municipios. Si ya existe, presiona los tres puntos de su fila y Editar para cambiar sus municipios o sus trazadoras. Al guardar, la red se puede elegir en Indicadores. Cada municipio puede estar en una sola red.</desc>
+  <defs>
+    <marker id="redes-municipios-flecha" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5f6e7d"/></marker>
+    <marker id="redes-municipios-flecha-acento" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6fa6"/></marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#ffffff"/>
+
+  <!-- Flechas (antes que los nodos) -->
+  <path d="M156 88 L174 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#redes-municipios-flecha)"/>
+  <path d="M306 88 L336 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#redes-municipios-flecha)"/>
+  <path d="M240 136 L240 208 Q240 216 248 216 L336 216" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#redes-municipios-flecha)"/>
+  <path d="M486 88 L510 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#redes-municipios-flecha)"/>
+  <path d="M486 216 L510 216" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#redes-municipios-flecha)"/>
+  <path d="M670 88 L694 88" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#redes-municipios-flecha-acento)"/>
+  <path d="M670 216 L759 216 Q767 216 767 208 L767 124" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#redes-municipios-flecha-acento)"/>
+
+  <!-- Etiquetas de flechas y notas -->
+  <rect x="308.6" y="64" width="24.8" height="16" rx="2" fill="#ffffff"/>
+  <text x="321" y="76" fill="#5f6e7d" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">NO</text>
+  <rect x="275.6" y="192" width="24.8" height="16" rx="2" fill="#ffffff"/>
+  <text x="288" y="204" fill="#5f6e7d" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SÍ</text>
+  
+
+  <!-- Nodos -->
+  <rect x="16" y="52" width="140" height="72" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="86" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Abra</text>
+  <text x="86" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Redes</text>
+  <text x="86" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">Administración</text>
+
+  <polygon points="240,40 306,88 240,136 174,88" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="240" y="85" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">¿La red</text>
+  <text x="240" y="102" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">ya existe?</text>
+
+  <rect x="336" y="52" width="150" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="411" y="84" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">«Nueva red»</text>
+  <text x="411" y="102" fill="#5f6e7d" font-size="12" text-anchor="middle">arriba a la derecha</text>
+
+  <rect x="336" y="180" width="150" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="411" y="212" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">⋮ › «Editar»</text>
+  <text x="411" y="230" fill="#5f6e7d" font-size="12" text-anchor="middle">en su fila</text>
+
+  <rect x="510" y="52" width="160" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="590" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Nombre y</text>
+  <text x="590" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">municipios</text>
+  <text x="590" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">marque cada uno</text>
+
+  <rect x="510" y="180" width="160" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="590" y="204" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Cambie</text>
+  <text x="590" y="221" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">municipios</text>
+  <text x="590" y="239" fill="#5f6e7d" font-size="12" text-anchor="middle">o trazadoras</text>
+
+  <rect x="694" y="52" width="146" height="72" rx="20" fill="rgba(90,160,208,0.12)" stroke="#2f6fa6" stroke-width="1.4"/>
+  <text x="767" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Guarde</text>
+  <text x="767" y="94" fill="#5f6e7d" font-size="12" text-anchor="middle">la red sale en</text>
+  <text x="767" y="110" fill="#5f6e7d" font-size="12" text-anchor="middle">Indicadores</text>
+
+  <!-- Leyenda -->
+  <line x1="16" y1="290" x2="840" y2="290" stroke="rgba(44,70,96,0.12)" stroke-width="1"/>
+  <rect x="16" y="304" width="28" height="14" rx="7" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="52" y="315" fill="#5f6e7d" font-size="12">Inicio o fin</text>
+  <rect x="148.8" y="304" width="28" height="14" rx="2" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="184.8" y="315" fill="#5f6e7d" font-size="12">Lo que usted hace</text>
+  <polygon points="315.1,311 329.1,304 343.1,311 329.1,318" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="351.1" y="315" fill="#5f6e7d" font-size="12">Lo que decide usted</text>
+  <line x1="489.20000000000005" y1="311" x2="517.2" y2="311" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#redes-municipios-flecha-acento)"/>
+  <text x="525.2" y="315" fill="#5f6e7d" font-size="12">Camino esperado</text>
+</svg>
+<!-- /diagrama:svg -->
+  </div>
+  <span class="deslizar">Deslice el diagrama hacia los lados para verlo completo.</span>
+  <figcaption>Cree una red con su nombre y sus municipios, o edite una que ya existe. Al guardar, la red se puede elegir en Indicadores.</figcaption>
+</figure>
+
+<h2>Antes de empezar</h2>
+<ul class="requisitos">
+  <li>Entrar con una cuenta de <strong>Epidemiología</strong> o del <strong>Administrador</strong>. El revisor y las Autoridades no ven esta pantalla: solo usan las redes en <span class="ui">Indicadores</span>.</li>
+  <li>Saber para qué sirve una red: agrupa varios municipios para verlos juntos en <span class="ui">Indicadores</span>, con la lista <span class="ui">Red</span> y la pestaña <span class="ui">Redes</span> (guía <a href="consultar-indicadores.html">19</a>).</li>
+  <li>Saber que <strong>cada municipio puede estar en una sola red</strong>.</li>
+</ul>
+
+<h2>Paso a paso</h2>
+<ol class="pasos">
+  <li>
+    <strong>Abra <span class="ui">Redes</span></strong>
+    <p>En el menú de la izquierda, abra <span class="ui">Administración</span> y elija <span class="ui">Redes</span>. Verá las redes de su DDRISS:</p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/administracion/150-redes.png" alt="Pantalla Redes con la tarjeta Redes de municipios: Cada municipio pertenece a una sola red. Las trazadoras son las dosis que se presentan por red. Botón Nueva red, casilla Mostrar inactivas y una tabla con la Red No. 1, código RED_01, municipios Ixchiguán, San José Ojetenam, Sibinal, Tacaná y Tajumulco, 13 trazadoras, estado Activa y el botón de acciones">
+        <span class="marca" style="left:87.9%;top:50.6%">1</span>
+        <span class="marca" style="left:30.5%;top:64.3%">2</span>
+        <span class="marca" style="left:63.7%;top:86.1%">3</span>
+        <span class="marca" style="left:81.7%;top:86.1%">4</span>
+        <span class="marca" style="left:91.9%;top:86.1%">5</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span><span class="ui">Nueva red</span>: para crear una (paso 2).</span></li>
+      <li><span class="n">2</span><span><span class="ui">Mostrar inactivas</span>: para ver también las redes desactivadas (paso 5).</span></li>
+      <li><span class="n">3</span><span>Los municipios de la red.</span></li>
+      <li><span class="n">4</span><span>Cuántas <strong>trazadoras</strong> tiene: las dosis que se muestran en la cobertura de la red.</span></li>
+      <li><span class="n">5</span><span>Los tres puntos: <span class="ui">Editar</span> y <span class="ui">Desactivar</span>. En una red inactiva, <span class="ui">Reactivar</span>.</span></li>
+    </ol>
+  </li>
+  <li>
+    <strong>Cree una red</strong>
+    <p>Presione <span class="ui">Nueva red</span>. Escriba el nombre y marque sus municipios:</p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/administracion/151-nueva-red.png" alt="Formulario Nueva red: Nombre Red No. 2 con la ayuda El código se genera al guardar; la lista de Municipios con Ayutla, Ocós y Pajapita marcados, y en gris Ixchiguán, San José Ojetenam, Sibinal, Tacaná y Tajumulco con la nota Red No. 1; la tarjeta Trazadoras y los botones Registrar red y Cancelar">
+        <span class="marca" style="left:44.5%;top:14.5%">1</span>
+        <span class="marca" style="left:12.8%;top:37.8%">2</span>
+        <span class="marca" style="left:88%;top:45.6%">3</span>
+        <span class="marca" style="left:68.4%;top:86.7%">4</span>
+        <span class="marca" style="left:7.6%;top:92.2%">5</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span><span class="ui">Nombre</span>, de 3 a 120 caracteres: letras, números, espacios y los signos . - ( ). El código, como <em>RED_03</em>, lo pone el sistema al guardar.</span></li>
+      <li><span class="n">2</span><span>Marque cada municipio de la red.</span></li>
+      <li><span class="n">3</span><span>Los municipios en gris ya están en otra red, que se ve a su lado. No se pueden marcar.</span></li>
+      <li><span class="n">4</span><span>La red empieza con las trazadoras de siempre de cada vacuna. Se cambian después, al editarla (paso 3).</span></li>
+      <li><span class="n">5</span><span><span class="ui">Registrar red</span>.</span></li>
+    </ol>
+    <p>El sistema vuelve a la lista y muestra, por ejemplo, <em>«Red No. 2 registrada.»</em> Desde ese momento la red se puede elegir en <span class="ui">Indicadores</span>.</p>
+  </li>
+  <li>
+    <strong>Cambie una red</strong>
+    <p>En la fila de la red, presione los tres puntos y elija <span class="ui">Editar</span>. Arriba están el nombre y los municipios:</p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/administracion/152-editar-red.png" alt="Formulario Editar red: Nombre Red No. 1, Código RED_01, y la lista de Municipios con Ixchiguán, San José Ojetenam, Sibinal, Tacaná y Tajumulco marcados">
+        <span class="marca" style="left:44.5%;top:19.5%">1</span>
+        <span class="marca" style="left:58.7%;top:19.1%">2</span>
+        <span class="marca" style="left:13.3%;top:93%">3</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span><span class="ui">Nombre</span>: puede cambiarlo.</span></li>
+      <li><span class="n">2</span><span><span class="ui">Código</span>: no cambia.</span></li>
+      <li><span class="n">3</span><span>Marque los municipios que entran en la red y quite la marca a los que salen.</span></li>
+    </ol>
+    <p>Más abajo están las <strong>trazadoras</strong>, por vacuna:</p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/administracion/153-trazadoras.png" alt="Tarjeta Trazadoras: Las dosis que se presentan en la cobertura de la red. Botón Restablecer trazadoras por defecto y una fila por vacuna con sus dosis: Hepatitis B (recién nacido) y BCG con UNICA marcada, Polio con D3, R1 y R2, Hexavalente con D3, Rotavirus con D2, Neumococo pediátrico con D2 y R1, Influenza pediátrica con D2, SPR con D1 y DPT con R1 y R2">
+        <span class="marca" style="left:36.2%;top:19%">1</span>
+        <span class="marca" style="left:14.6%;top:51.4%">2</span>
+        <span class="marca" style="left:45.8%;top:57.8%">3</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span><span class="ui">Restablecer trazadoras por defecto</span>: vuelve a marcar solo las de siempre.</span></li>
+      <li><span class="n">2</span><span>Una fila por vacuna, con sus dosis.</span></li>
+      <li><span class="n">3</span><span>Una dosis marcada se muestra en la cobertura de la red, en la pestaña <span class="ui">Redes</span> de <span class="ui">Indicadores</span>.</span></li>
+    </ol>
+    <p>Al final de la página, presione <span class="ui">Guardar cambios</span>. El sistema muestra, por ejemplo, <em>«Red No. 1 actualizada.»</em> Si no cambió nada, dice <em>«No hay cambios que guardar.»</em></p>
+  </li>
+  <li>
+    <strong>Desactive una red que ya no se usa</strong>
+    <p>En los tres puntos de la red, elija <span class="ui">Desactivar</span>. El sistema le explica qué pasa:</p>
+    <figure class="captura" style="max-width:384px">
+      <img src="../capturas/administracion/154-desactivar-red.png" alt="Diálogo ¿Desactivar la Red No. 1? Sus municipios quedan libres para otra red y sus trazadoras se conservan. Para reactivarla habrá que volver a elegir sus municipios. Botones Cancelar y Desactivar">
+    </figure>
+    <p>Presione <span class="ui">Desactivar</span>. La red deja de salir en la lista y en <span class="ui">Indicadores</span>, y sus municipios quedan libres para otra red.</p>
+  </li>
+  <li>
+    <strong>Reactive una red, si la necesita otra vez</strong>
+    <p>Marque <span class="ui">Mostrar inactivas</span>. En los tres puntos de la red, elija <span class="ui">Reactivar</span>. Como la red ya no tiene municipios, marque otra vez los suyos y presione <span class="ui">Reactivar red</span>. Sus trazadoras son las que tenía.</p>
+  </li>
+</ol>
+
+<h2>Si algo sale mal</h2>
+<div class="problemas">
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">Usted</span><p>No veo <span class="ui">Redes</span> en el menú.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Su cuenta no cambia las redes: es el caso del revisor y de las Autoridades. Las redes se ven en <span class="ui">Indicadores</span> (guía <a href="consultar-indicadores.html">19</a>). Si necesita un cambio, pídalo a Epidemiología o al Administrador.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">Usted</span><p>Un municipio está en gris y no lo puedo marcar.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Ya está en la red que dice a su lado. Edite esa red, quítele el municipio y guarde. Después vuelva a esta red y márquelo.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Elija al menos un municipio.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Una red necesita por lo menos un municipio. Marque uno o más.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Elija al menos una trazadora.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Marque al menos una dosis en <span class="ui">Trazadoras</span>, o presione <span class="ui">Restablecer trazadoras por defecto</span>.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>El nombre de la red solo puede tener letras, números, espacios y los signos . - ( ).</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Quite del nombre los otros signos, como la coma o la barra.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Ya hay una red con ese nombre en la DDRISS.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Elija otro nombre. Si no ve la red con ese nombre, marque <span class="ui">Mostrar inactivas</span>: puede estar desactivada, y entonces puede reactivarla (paso 5).</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>… ya pertenece a la …</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Otra persona puso ese municipio en otra red mientras usted llenaba el formulario. Vuelva a la lista para ver cómo quedaron las redes y elija otro municipio, o quítelo primero de la otra red.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">Usted</span><p>La red no aparece en la lista <span class="ui">Red</span> de Indicadores.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>En Indicadores solo salen las redes activas. Revise en esta pantalla que la red diga <em>Activa</em> y tenga municipios.</p></div>
+  </div>
+</div>
+</main>
+<script src="../assets/js/indice.js"></script>
+<script src="../assets/js/manual.js"></script>
+</body>
+</html>

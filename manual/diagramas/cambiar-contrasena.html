@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cambiar la contraseña · diagrama</title>
+  <!-- Fuente del diagrama de la guía guias/cambiar-contrasena.html. Colores de SIRCOVA (PLAN.md, sección 9).
+       Sin fuentes externas: IBM Plex Sans la pone la página del manual (aquí cae a la del sistema).
+       Para actualizar la guía: node _herramientas/insertar-diagramas.js -->
+  <style>
+    body { margin: 0; padding: 32px; background: #f5f8fb; font-family: "IBM Plex Sans", system-ui, sans-serif; }
+    .lienzo { max-width: 920px; margin: 0 auto; background: #fff; border: 1px solid #e0e7ef; border-radius: 12px; padding: 16px; }
+    svg { display: block; width: 100%; height: auto; }
+  </style>
+</head>
+<body>
+<div class="lienzo">
+<!-- diagrama:svg -->
+<svg viewBox="0 0 856 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="cambiar-contrasena-title cambiar-contrasena-desc" font-family="'IBM Plex Sans', system-ui, sans-serif">
+  <title id="cambiar-contrasena-title">Cambiar la contraseña</title>
+  <desc id="cambiar-contrasena-desc">Usted abre Cambiar contraseña desde el menú de su cuenta, escribe la contraseña actual, la nueva y la confirmación. Si la nueva es fuerte y las dos coinciden, presiona Cambiar contraseña y vuelve a Inicio con el aviso Contraseña cambiada. Si no, sigue lo que dice el medidor y vuelve a escribirla.</desc>
+  <defs>
+    <marker id="cambiar-contrasena-flecha" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5f6e7d"/></marker>
+    <marker id="cambiar-contrasena-flecha-acento" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6fa6"/></marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#ffffff"/>
+
+  <!-- Flechas (antes que los nodos) -->
+  <path d="M156 88 L180 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#cambiar-contrasena-flecha)"/>
+  <path d="M348 88 L372 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#cambiar-contrasena-flecha)"/>
+  <path d="M500 88 L524 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#cambiar-contrasena-flecha)"/>
+  <path d="M676 88 L700 88" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#cambiar-contrasena-flecha-acento)"/>
+  <path d="M436 136 L436 192" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#cambiar-contrasena-flecha)"/>
+  <path d="M356 224 L272 224 Q264 224 264 216 L264 124" fill="none" stroke="#5f6e7d" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#cambiar-contrasena-flecha)"/>
+
+  <!-- Etiquetas de flechas y notas -->
+  <rect x="499.6" y="64" width="24.8" height="16" rx="2" fill="#ffffff"/>
+  <text x="512" y="76" fill="#5f6e7d" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SÍ</text>
+  <rect x="439.6" y="156" width="24.8" height="16" rx="2" fill="#ffffff"/>
+  <text x="452" y="168" fill="#5f6e7d" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">NO</text>
+  
+
+  <!-- Nodos -->
+  <rect x="16" y="52" width="140" height="72" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="86" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Abra Cambiar</text>
+  <text x="86" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">contraseña</text>
+  <text x="86" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">menú de su cuenta</text>
+
+  <rect x="180" y="52" width="168" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="264" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Escriba las tres</text>
+  <text x="264" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">contraseñas</text>
+  <text x="264" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">actual, nueva, confirmar</text>
+
+  <polygon points="436,40 500,88 436,136 372,88" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="436" y="85" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">¿Es fuerte y</text>
+  <text x="436" y="102" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">coincide?</text>
+
+  <rect x="524" y="56" width="152" height="64" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="600" y="85" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Presione «Cambiar</text>
+  <text x="600" y="102" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">contraseña»</text>
+
+  <rect x="700" y="52" width="140" height="72" rx="20" fill="rgba(90,160,208,0.12)" stroke="#2f6fa6" stroke-width="1.4"/>
+  <text x="770" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Vuelve a Inicio</text>
+  <text x="770" y="94" fill="#5f6e7d" font-size="12" text-anchor="middle">«Contraseña</text>
+  <text x="770" y="110" fill="#5f6e7d" font-size="12" text-anchor="middle">cambiada.»</text>
+
+  <rect x="356" y="192" width="160" height="64" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="436" y="220" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Siga el medidor</text>
+  <text x="436" y="238" fill="#5f6e7d" font-size="12" text-anchor="middle">use una frase más larga</text>
+
+  <!-- Leyenda -->
+  <line x1="16" y1="280" x2="840" y2="280" stroke="rgba(44,70,96,0.12)" stroke-width="1"/>
+  <rect x="16" y="294" width="28" height="14" rx="7" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="52" y="305" fill="#5f6e7d" font-size="12">Inicio o fin</text>
+  <rect x="148.8" y="294" width="28" height="14" rx="2" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="184.8" y="305" fill="#5f6e7d" font-size="12">Lo que usted hace</text>
+  <polygon points="315.1,301 329.1,294 343.1,301 329.1,308" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="351.1" y="305" fill="#5f6e7d" font-size="12">Lo que revisa el sistema</text>
+  <line x1="518.7" y1="301" x2="546.7" y2="301" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#cambiar-contrasena-flecha-acento)"/>
+  <text x="554.7" y="305" fill="#5f6e7d" font-size="12">Camino esperado</text>
+  <line x1="669.2" y1="301" x2="697.2" y2="301" stroke="#5f6e7d" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#cambiar-contrasena-flecha)"/>
+  <text x="705.2" y="305" fill="#5f6e7d" font-size="12">Volver a intentar</text>
+</svg>
+<!-- /diagrama:svg -->
+</div>
+</body>
+</html>

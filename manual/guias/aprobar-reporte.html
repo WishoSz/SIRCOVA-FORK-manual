@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aprobar un reporte · Manual de SIRCOVA</title>
+<link rel="icon" href="../assets/img/sircova.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/manual.css">
+</head>
+<body data-raiz="../" data-tipo="tarea" data-id="aprobar-reporte">
+<main>
+<!-- Capturas: node _herramientas/guiones/14-18-revisor.mjs (desde manual/), fase «aprobar» -->
+<h2>El proceso de un vistazo</h2>
+<figure class="diagrama">
+  <div class="lienzo">
+<!-- diagrama:svg -->
+<svg viewBox="0 0 856 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="aprobar-reporte-title aprobar-reporte-desc" font-family="'IBM Plex Sans', system-ui, sans-serif">
+  <title id="aprobar-reporte-title">Aprobar un reporte</title>
+  <desc id="aprobar-reporte-desc">Con el reporte a su cargo, usted lo abre con Revisar, revisa los datos y, si lo devolvió antes, las observaciones anteriores. Sin escribir observaciones, presiona Aprobar abajo a la derecha, escribe un comentario si quiere y confirma con Aprobar. El reporte queda Aprobado y ya no se puede editar.</desc>
+  <defs>
+    <marker id="aprobar-reporte-flecha" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5f6e7d"/></marker>
+    <marker id="aprobar-reporte-flecha-acento" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6fa6"/></marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#ffffff"/>
+
+  <!-- Flechas (antes que los nodos) -->
+  <path d="M166 88 L190 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#aprobar-reporte-flecha)"/>
+  <path d="M360 88 L384 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#aprobar-reporte-flecha)"/>
+  <path d="M554 88 L578 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#aprobar-reporte-flecha)"/>
+  <path d="M708 88 L732 88" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#aprobar-reporte-flecha-acento)"/>
+
+  <!-- Etiquetas de flechas y notas -->
+  
+  <text x="469" y="162" fill="#5f6e7d" font-size="12" font-style="italic" text-anchor="middle">Con observaciones escritas, «Aprobar» se apaga:</text>
+  <text x="469" y="177" fill="#5f6e7d" font-size="12" font-style="italic" text-anchor="middle">bórrelas o devuelva el reporte (guía 15)</text>
+
+  <!-- Nodos -->
+  <rect x="16" y="52" width="150" height="72" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="91" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Abra el reporte</text>
+  <text x="91" y="94" fill="#5f6e7d" font-size="12" text-anchor="middle">«Revisar» en la</text>
+  <text x="91" y="110" fill="#5f6e7d" font-size="12" text-anchor="middle">bandeja</text>
+
+  <rect x="190" y="52" width="170" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="275" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Revise los datos</text>
+  <text x="275" y="94" fill="#5f6e7d" font-size="12" text-anchor="middle">y las observaciones</text>
+  <text x="275" y="110" fill="#5f6e7d" font-size="12" text-anchor="middle">anteriores</text>
+
+  <rect x="384" y="52" width="170" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="469" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Presione</text>
+  <text x="469" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">«Aprobar»</text>
+  <text x="469" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">abajo a la derecha</text>
+
+  <rect x="578" y="52" width="130" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="643" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Confirme</text>
+  <text x="643" y="94" fill="#5f6e7d" font-size="12" text-anchor="middle">comentario</text>
+  <text x="643" y="110" fill="#5f6e7d" font-size="12" text-anchor="middle">opcional</text>
+
+  <rect x="732" y="52" width="108" height="72" rx="20" fill="rgba(90,160,208,0.12)" stroke="#2f6fa6" stroke-width="1.4"/>
+  <text x="786" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Aprobado</text>
+  <text x="786" y="94" fill="#5f6e7d" font-size="12" text-anchor="middle">ya no se</text>
+  <text x="786" y="110" fill="#5f6e7d" font-size="12" text-anchor="middle">edita</text>
+
+  <!-- Leyenda -->
+  <line x1="16" y1="250" x2="840" y2="250" stroke="rgba(44,70,96,0.12)" stroke-width="1"/>
+  <rect x="16" y="264" width="28" height="14" rx="7" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="52" y="275" fill="#5f6e7d" font-size="12">Inicio o fin</text>
+  <rect x="148.8" y="264" width="28" height="14" rx="2" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="184.8" y="275" fill="#5f6e7d" font-size="12">Lo que usted hace</text>
+  <line x1="311.1" y1="271" x2="339.1" y2="271" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#aprobar-reporte-flecha-acento)"/>
+  <text x="347.1" y="275" fill="#5f6e7d" font-size="12">Camino esperado</text>
+</svg>
+<!-- /diagrama:svg -->
+  </div>
+  <span class="deslizar">Deslice el diagrama hacia los lados para verlo completo.</span>
+  <figcaption>Cuando el reporte está bien, usted lo aprueba. Desde ese momento ya no se puede editar.</figcaption>
+</figure>
+
+<h2>Antes de empezar</h2>
+<ul class="requisitos">
+  <li>Un reporte <strong>enviado</strong> por el establecimiento, por primera vez o después de una corrección.</li>
+  <li>Los <strong>datos del centro</strong> con que va a comparar, como en la guía <a href="revisar-reporte.html">15</a>.</li>
+</ul>
+
+<h2>Paso a paso</h2>
+<ol class="pasos">
+  <li>
+    <strong>Tome el reporte</strong>
+    <p>Si el reporte ya está <em>En revisión</em> a su cargo, siga al paso 2.</p>
+    <p>Si dice <em>Enviado</em>, presione <span class="ui">Asignar</span> en su fila (guía <a href="bandeja-revision.html">14</a>). Cuando el reporte vuelve después de una corrección, la ventana recuerda quién lo revisó antes:</p>
+    <figure class="captura" style="max-width:416px">
+      <span class="anotada">
+        <img src="../capturas/revision/69-asignar-de-nuevo.png" alt="Ventana Asignar el reporte: El reporte de Centro de Salud San Marcos pasa a «En revisión» a cargo del revisor que elija. Lo revisó antes: María José Ramírez Orozco. Usted revisó este reporte antes. Lista Otro revisor y botones Cancelar, Asignármelo y Asignar">
+        <span class="marca" style="left:51.1%;top:44.8%">1</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span>Quién revisó el reporte la vez anterior.</span></li>
+    </ol>
+    <p>Presione <span class="ui">Asignármelo</span>.</p>
+  </li>
+  <li>
+    <strong>Revise el reporte</strong>
+    <p>En la fila del reporte, presione <span class="ui">Revisar</span> y revise cada vacuna, como en la guía <a href="revisar-reporte.html">15</a>. Si el reporte se devolvió antes, a la derecha aparece también <span class="ui">Observaciones anteriores</span>:</p>
+    <figure class="captura" style="max-width:380px">
+      <span class="anotada">
+        <img src="../capturas/revision/70-validacion-y-anteriores.png" alt="Columna derecha de Revisar reporte. Arriba, Validación automática: Sin errores y una advertencia, La producción de Hexavalente varía 58 % respecto al promedio de los últimos 3 meses. Debajo, Observaciones anteriores: Lo que se pidió corregir en cada devolución. 15/12/2026 00:07 · María José Ramírez Orozco. Cuadro General: Revise la observación de Hexavalente. El resto del reporte está bien. Atendida el 15/12/2026 00:08. Cuadro Hexavalente: En la 1.ª dosis de 1 a menor de 6 años anotaron 9, pero el registro diario del centro dice 12. Corrija esa cantidad y también el total de la tarjeta C. Atendida el 15/12/2026 00:08">
+        <span class="marca" style="left:57.9%;top:5.2%">1</span>
+        <span class="marca" style="left:62.9%;top:53.7%">2</span>
+        <span class="marca" style="left:60.8%;top:75.6%">3</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span>La validación con que se envió el reporte esta vez.</span></li>
+      <li><span class="n">2</span><span>Lo que se pidió corregir en cada devolución, con la fecha y quién lo escribió.</span></li>
+      <li><span class="n">3</span><span><em>Atendida el</em>: cuándo el establecimiento volvió a enviar el reporte.</span></li>
+    </ol>
+    <div class="aviso importante">
+      <span class="t">«Atendida» no quiere decir «corregida»</span>
+      <p>El sistema marca la observación como atendida cuando el establecimiento vuelve a enviar el reporte. Abra la vacuna de cada observación y compruebe que la cantidad ya esté corregida.</p>
+    </div>
+  </li>
+  <li>
+    <strong>Presione <span class="ui">Aprobar</span></strong>
+    <p>Si todo está bien, presione <span class="ui">Aprobar</span>, abajo a la derecha, sin escribir ninguna observación. Si escribió algo, el botón está gris: borre lo escrito o devuelva el reporte (guía <a href="revisar-reporte.html">15</a>).</p>
+    <p>El sistema le pide confirmar:</p>
+    <figure class="captura" style="max-width:416px">
+      <span class="anotada">
+        <img src="../capturas/revision/71-aprobar.png" alt="Ventana ¿Aprobar el reporte? El reporte de Centro de Salud San Marcos queda aprobado y ya no se puede editar. En color café: Tiene 1 advertencia abierta; se aprueba igual. Cuadro Comentario (opcional) con el texto Revisado contra el registro diario del centro, contador 46/1000. Botones Cancelar y Aprobar">
+        <span class="marca" style="left:80.9%;top:34%">1</span>
+        <span class="marca" style="left:84.1%;top:56.3%">2</span>
+        <span class="marca" style="left:83.4%;top:76.8%">3</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span>Cuántas advertencias tiene el reporte. No impiden aprobar.</span></li>
+      <li><span class="n">2</span><span><span class="ui">Comentario (opcional)</span>: queda en el historial del reporte.</span></li>
+      <li><span class="n">3</span><span><span class="ui">Aprobar</span>: confirma.</span></li>
+    </ol>
+    <p>Si quiere, escriba un comentario, de hasta 1000 letras. Presione <span class="ui">Aprobar</span>. Mientras se guarda, el botón dice <em>«Aprobando…»</em>.</p>
+  </li>
+  <li>
+    <strong>El reporte queda aprobado</strong>
+    <p>Arriba a la derecha aparece <em>«Reporte aprobado.»</em> y el sistema lo regresa a la bandeja:</p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/revision/72-aprobado.png" alt="Bandeja de revisión de diciembre de 2026 con el mensaje Reporte aprobado. Arriba a la derecha dice 1 de 31 aprobados o cerrados. Los grupos dicen Por atender 2 y Aprobado 1. En la tabla quedan San Pedro Sacatepéquez y San Miguel Ixtahuacán">
+        <span class="marca" style="left:71.6%;top:10.2%">1</span>
+        <span class="marca" style="left:67.8%;top:21.8%">2</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span>El aviso de que el reporte se aprobó.</span></li>
+      <li><span class="n">2</span><span>El contador del mes sube a 1.</span></li>
+    </ol>
+    <p>El reporte pasa al grupo <span class="ui">Aprobado</span>. Cuando ya no falte ningún reporte por aprobar, el mes se puede cerrar (guía <a href="cerrar-periodo.html">17</a>).</p>
+  </li>
+</ol>
+<div class="aviso importante">
+  <span class="t">Un reporte aprobado ya no se puede editar</span>
+  <p>Si después aparece un error, solo se podrá corregir con una rectificación, cuando el mes ya esté cerrado (guías <a href="solicitar-rectificacion.html">12</a> y <a href="resolver-rectificacion.html">18</a>). Apruebe solo cuando esté seguro.</p>
+</div>
+
+<h2>Si algo sale mal</h2>
+<div class="problemas">
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">Usted</span><p>El botón <span class="ui">Aprobar</span> está gris.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Hay algo escrito en una observación. Revise la observación general y las vacunas con el icono de mensaje, y borre lo escrito. Si el reporte tiene algo mal, devuélvalo (guía <a href="revisar-reporte.html">15</a>).</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">Usted</span><p>No ve los botones <span class="ui">Aprobar</span> ni <span class="ui">Solicitar corrección</span>, y arriba dice <em>Solo consulta</em>.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>El reporte no está a su cargo. Vuelva a la bandeja y tómelo con <span class="ui">Asignar</span> (paso 1). Si lo tiene otro revisor, pídale que se lo pase con <span class="ui">Reasignar</span>.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>El reporte cambió desde que lo abrió; recárguelo. (con el botón <span class="ui">Recargar</span>)</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Alguien cambió el reporte mientras usted lo revisaba. Presione <span class="ui">Recargar</span>, revise el estado y vuelva a intentarlo.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>El reporte no puede pasar de … a Aprobado. (con el botón <span class="ui">Recargar</span>)</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>El reporte ya no está en revisión. Presione <span class="ui">Recargar</span> para ver en qué estado quedó.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Solo el revisor asignado puede hacer esto con el reporte.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Le pasaron el reporte a otro revisor mientras usted lo revisaba. Vuelva a la bandeja para ver quién lo tiene.</p></div>
+  </div>
+</div>
+</main>
+<script src="../assets/js/indice.js"></script>
+<script src="../assets/js/manual.js"></script>
+</body>
+</html>

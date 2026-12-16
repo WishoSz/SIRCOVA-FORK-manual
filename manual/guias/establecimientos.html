@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gestionar los establecimientos · Manual de SIRCOVA</title>
+<link rel="icon" href="../assets/img/sircova.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/manual.css">
+</head>
+<body data-raiz="../" data-tipo="tarea" data-id="establecimientos">
+<main>
+<!-- Capturas: node _herramientas/guiones/29-30-territorio.mjs (desde manual/), capturas 185 a 189 -->
+<h2>El proceso de un vistazo</h2>
+<figure class="diagrama">
+  <div class="lienzo">
+<!-- diagrama:svg -->
+<svg viewBox="0 0 856 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="establecimientos-title establecimientos-desc" font-family="'IBM Plex Sans', system-ui, sans-serif">
+  <title id="establecimientos-title">Gestionar los establecimientos</title>
+  <desc id="establecimientos-desc">Usted abre Administración, Establecimientos. Si el establecimiento no existe, presiona Registrar establecimiento y llena su ubicación, sus datos y sus marcas. Si ya existe, presiona los tres puntos de su fila y Editar para cambiar sus datos o sus marcas. Al guardar, el sistema le da un código. Si un establecimiento cierra, se desactiva desde el mismo menú.</desc>
+  <defs>
+    <marker id="establecimientos-flecha" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5f6e7d"/></marker>
+    <marker id="establecimientos-flecha-acento" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6fa6"/></marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#ffffff"/>
+
+  <!-- Flechas (antes que los nodos) -->
+  <path d="M166 88 L184 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#establecimientos-flecha)"/>
+  <path d="M320 88 L346 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#establecimientos-flecha)"/>
+  <path d="M252 136 L252 208 Q252 216 260 216 L346 216" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#establecimientos-flecha)"/>
+  <path d="M506 88 L528 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#establecimientos-flecha)"/>
+  <path d="M506 216 L528 216" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#establecimientos-flecha)"/>
+  <path d="M684 88 L706 88" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#establecimientos-flecha-acento)"/>
+  <path d="M684 216 L765 216 Q773 216 773 208 L773 124" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#establecimientos-flecha-acento)"/>
+
+  <!-- Etiquetas de flechas y notas -->
+  <rect x="320.6" y="64" width="24.8" height="16" rx="2" fill="#ffffff"/>
+  <text x="333" y="76" fill="#5f6e7d" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">NO</text>
+  <rect x="287.6" y="192" width="24.8" height="16" rx="2" fill="#ffffff"/>
+  <text x="300" y="204" fill="#5f6e7d" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SÍ</text>
+  
+
+  <!-- Nodos -->
+  <rect x="16" y="52" width="150" height="72" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="91" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Abra</text>
+  <text x="91" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Establecimientos</text>
+  <text x="91" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">Administración</text>
+
+  <polygon points="252,40 320,88 252,136 184,88" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="252" y="85" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">¿Ya</text>
+  <text x="252" y="102" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">existe?</text>
+
+  <rect x="346" y="52" width="160" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="426" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">«Registrar</text>
+  <text x="426" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">establecimiento»</text>
+  <text x="426" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">arriba a la derecha</text>
+
+  <rect x="346" y="180" width="160" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="426" y="212" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">⋮ › «Editar»</text>
+  <text x="426" y="230" fill="#5f6e7d" font-size="12" text-anchor="middle">en su fila</text>
+
+  <rect x="528" y="52" width="156" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="606" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Ubicación,</text>
+  <text x="606" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">datos y marcas</text>
+  <text x="606" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">tipo y municipio</text>
+
+  <rect x="528" y="180" width="156" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="606" y="204" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Cambie datos</text>
+  <text x="606" y="221" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">o marcas</text>
+  <text x="606" y="239" fill="#5f6e7d" font-size="12" text-anchor="middle">lo demás es fijo</text>
+
+  <rect x="706" y="52" width="134" height="72" rx="20" fill="rgba(90,160,208,0.12)" stroke="#2f6fa6" stroke-width="1.4"/>
+  <text x="773" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Guarde</text>
+  <text x="773" y="94" fill="#5f6e7d" font-size="12" text-anchor="middle">el código se</text>
+  <text x="773" y="110" fill="#5f6e7d" font-size="12" text-anchor="middle">genera solo</text>
+
+  <!-- Leyenda -->
+  <line x1="16" y1="290" x2="840" y2="290" stroke="rgba(44,70,96,0.12)" stroke-width="1"/>
+  <rect x="16" y="304" width="28" height="14" rx="7" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="52" y="315" fill="#5f6e7d" font-size="12">Inicio o fin</text>
+  <rect x="148.8" y="304" width="28" height="14" rx="2" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="184.8" y="315" fill="#5f6e7d" font-size="12">Lo que usted hace</text>
+  <polygon points="315.1,311 329.1,304 343.1,311 329.1,318" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="351.1" y="315" fill="#5f6e7d" font-size="12">Lo que decide usted</text>
+  <line x1="489.20000000000005" y1="311" x2="517.2" y2="311" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#establecimientos-flecha-acento)"/>
+  <text x="525.2" y="315" fill="#5f6e7d" font-size="12">Camino esperado</text>
+</svg>
+<!-- /diagrama:svg -->
+  </div>
+  <span class="deslizar">Deslice el diagrama hacia los lados para verlo completo.</span>
+  <figcaption>Registre el establecimiento si no existe, o edítelo si ya existe. Al guardar, el sistema le da su código.</figcaption>
+</figure>
+
+<h2>Antes de empezar</h2>
+<ul class="requisitos">
+  <li>Entrar con la cuenta del <strong>Administrador</strong>. Otras cuentas de la DDRISS pueden abrir esta página para consultarla, pero no ven los botones para registrar ni cambiar.</li>
+  <li>Que el municipio y el distrito de salud del establecimiento ya estén registrados y activos (guía <a href="territorio.html">29</a>).</li>
+  <li>Saber si el establecimiento llena su propio reporte o si otro reporta por él, y si es el que envía el 5C del municipio a la DDRISS.</li>
+</ul>
+
+<h2>Paso a paso</h2>
+<ol class="pasos">
+  <li>
+    <strong>Abra Establecimientos</strong>
+    <p>En el menú de la izquierda, abra <span class="ui">Administración</span> y elija <span class="ui">Establecimientos</span>. Para ver solo los que trabajan, elija <span class="ui">Activos</span> en el último filtro:</p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/administracion/185-establecimientos.png" alt="Página Establecimientos: la tarjeta Establecimientos e instituciones, Envían el 5C: 31 establecimientos activos, con el botón Registrar establecimiento; la búsqueda Buscar por código o nombre y los filtros Todos los municipios, Todos los tipos y Activos; y la tabla con las columnas Código, Nombre, Tipo, Municipio, Distrito, Marcas, Estado y Acciones. Las primeras filas son CAP Tajumulco, Centro de Salud Ayutla y Centro de Salud Catarina">
+        <span class="marca" style="left:79.2%;top:42.6%">1</span>
+        <span class="marca" style="left:74.5%;top:55.6%">2</span>
+        <span class="marca" style="left:82.3%;top:66.8%">3</span>
+        <span class="marca" style="left:98.2%;top:76%">4</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span><span class="ui">Registrar establecimiento</span>: para agregar uno (paso 2).</span></li>
+      <li><span class="n">2</span><span>Busque por código o nombre, o filtre por municipio, tipo o estado.</span></li>
+      <li><span class="n">3</span><span><span class="ui">Marcas</span>: cómo reporta cada establecimiento (vea abajo).</span></li>
+      <li><span class="n">4</span><span>Los tres puntos: <span class="ui">Editar</span> y <span class="ui">Desactivar</span> (pasos 4 y 5).</span></li>
+    </ol>
+    <div class="aviso nota"><span class="t">Nota</span><p>En pantallas de computadora no muy anchas, esta página queda un poco más ancha que la ventana y se esconden el botón <span class="ui">Registrar establecimiento</span> y la columna <span class="ui">Acciones</span>. Deslice la pantalla hacia la derecha: con la barra de abajo, o con la rueda del ratón mientras mantiene presionada la tecla <span class="ui">Mayús</span>.</p></div>
+    <p>Las marcas cambian de un establecimiento a otro. Por ejemplo, al buscar «Hospital»:</p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/administracion/186-hospitales.png" alt="Tabla de establecimientos filtrada por Hospital: EXT-COATE Hospital de Coatepeque (externo) con las marcas Externo y Lo consolida otro y sin distrito; HOSP-MAL Hospital de Malacatán con Lo consolida otro; y HOSP-SM Hospital de San Marcos con Envía 5C y Solo cobertura. El menú de HOSP-SM está abierto: Editar, y Desactivar en gris con el texto Tiene cuentas activas">
+        <span class="marca" style="left:77.6%;top:25.6%">1</span>
+        <span class="marca" style="left:72.7%;top:41.2%">2</span>
+        <span class="marca" style="left:77%;top:56.7%">3</span>
+        <span class="marca" style="left:84.7%;top:83.2%">4</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span><em>Externo</em>: está en un municipio de otro departamento, como Coatepeque. No lleva distrito de salud.</span></li>
+      <li><span class="n">2</span><span><em>Lo consolida otro</em>: no llena su propio reporte; otro establecimiento reporta su producción.</span></li>
+      <li><span class="n">3</span><span><em>Envía 5C</em>: manda el 5C a la DDRISS. <em>Solo cobertura</em>: su producción cuenta solo para la cobertura.</span></li>
+      <li><span class="n">4</span><span>Si el establecimiento tiene cuentas activas, <span class="ui">Desactivar</span> sale en gris.</span></li>
+    </ol>
+  </li>
+  <li>
+    <strong>Registre un establecimiento: ubicación y datos</strong>
+    <p>Presione <span class="ui">Registrar establecimiento</span>. Llene las dos primeras tarjetas en este orden:</p>
+    <figure class="captura" style="max-width:752px">
+      <span class="anotada">
+        <img src="../capturas/administracion/187-registrar-establecimiento.png" alt="Formulario Registrar establecimiento. Tarjeta Ubicación y tipo: Tipo Puesto de Salud, Municipio Tacaná y Distrito de salud DS-1207 · Distrito de Salud Tacaná. Tarjeta Datos del establecimiento: Nombre Puesto de Salud Aldea Esquipulas, Tacaná, con la ayuda El código se genera al guardar; Dirección Aldea Esquipulas, Tacaná; Teléfono, Correo y Persona de contacto vacíos">
+        <span class="marca" style="left:12.8%;top:26.9%">1</span>
+        <span class="marca" style="left:64.2%;top:26.9%">2</span>
+        <span class="marca" style="left:23.1%;top:36.5%">3</span>
+        <span class="marca" style="left:15.8%;top:56.9%">4</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span><span class="ui">Tipo</span>: puesto de salud, centro de salud, hospital, CAP, CAIMI u otro.</span></li>
+      <li><span class="n">2</span><span><span class="ui">Municipio</span>: primero salen los de San Marcos y después los de otros departamentos, que son externos.</span></li>
+      <li><span class="n">3</span><span><span class="ui">Distrito de salud</span>: se elige después del municipio. Un externo no lleva distrito.</span></li>
+      <li><span class="n">4</span><span><span class="ui">Nombre</span>: el nombre completo. El código se lo da el sistema al guardar.</span></li>
+    </ol>
+    <p><span class="ui">Dirección</span>, <span class="ui">Teléfono</span>, <span class="ui">Correo</span> y <span class="ui">Persona de contacto</span> son opcionales.</p>
+  </li>
+  <li>
+    <strong>Marque cómo reporta y guarde</strong>
+    <p>Más abajo está la tarjeta <span class="ui">Marcas</span>:</p>
+    <figure class="captura" style="max-width:752px">
+      <span class="anotada">
+        <img src="../capturas/administracion/188-marcas-establecimiento.png" alt="Tarjeta Marcas con tres casillas: Reporta producción, marcada; Envía el 5C a la DDRISS y Su producción solo cuenta para la cobertura, sin marcar. Debajo, los botones Registrar establecimiento y Cancelar">
+        <span class="marca" style="left:26.6%;top:34.1%">1</span>
+        <span class="marca" style="left:29.8%;top:46.2%">2</span>
+        <span class="marca" style="left:47.3%;top:58.4%">3</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span><span class="ui">Reporta producción</span>: déjela marcada si el establecimiento llena su propio reporte. Quítela si otro reporta por él; entonces las otras dos casillas se apagan.</span></li>
+      <li><span class="n">2</span><span><span class="ui">Envía el 5C a la DDRISS</span>: márquela solo si es el que manda el 5C del municipio. El sistema avisa cuando su reporte falta.</span></li>
+      <li><span class="n">3</span><span><span class="ui">Su producción solo cuenta para la cobertura</span>: casi nunca se marca; es el caso del Hospital de San Marcos.</span></li>
+    </ol>
+    <p>Presione <span class="ui">Registrar establecimiento</span>. El sistema dice, por ejemplo, <em>«Establecimiento PS‑1201‑33 registrado.»</em></p>
+    <div class="aviso consejo"><span class="t">Consejo</span><p>Si no está seguro de las marcas, pregunte a la estadígrafa de la DDRISS cómo llega el reporte de ese establecimiento.</p></div>
+  </li>
+  <li>
+    <strong>Edite un establecimiento</strong>
+    <p>En su fila, presione los tres puntos y <span class="ui">Editar</span>. El código, el tipo, el municipio y el distrito salen fijos; puede cambiar el nombre, los datos de contacto y las marcas. Presione <span class="ui">Guardar cambios</span>. El sistema dice <em>«Establecimiento … actualizado.»</em></p>
+  </li>
+  <li>
+    <strong>Desactive un establecimiento que cerró</strong>
+    <p>En su fila, presione los tres puntos y <span class="ui">Desactivar</span>. El sistema le pide confirmar:</p>
+    <figure class="captura" style="max-width:412px">
+      <img src="../capturas/administracion/189-desactivar-establecimiento.png" alt="Diálogo ¿Desactivar el establecimiento PS-1201-33 · Puesto de Salud Aldea Las Lagunas, San Marcos? Su personal no podrá crear reportes nuevos. Botones Cancelar y Desactivar">
+    </figure>
+    <p>Presione <span class="ui">Desactivar</span>. Lo que ya reportó no cambia. Si vuelve a abrir, elija <span class="ui">Inactivos</span> en el filtro, presione los tres puntos y <span class="ui">Reactivar</span>.</p>
+    <div class="aviso importante"><span class="t">Importante</span><p>Antes de desactivarlo, desactive o cambie de establecimiento las cuentas de su personal (guía <a href="editar-usuarios.html">27</a>). Mientras tenga cuentas activas, <span class="ui">Desactivar</span> sale en gris.</p></div>
+  </li>
+</ol>
+
+<h2>Si algo sale mal</h2>
+<div class="problemas">
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">Usted</span><p>No veo el botón <span class="ui">Registrar establecimiento</span> ni los tres puntos.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>La página es un poco más ancha que su ventana. Deslícela hacia la derecha con la barra de abajo (vea la nota del paso 1).</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Ya hay un establecimiento con ese nombre en el municipio.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Ya está registrado. Búsquelo con <span class="ui">Todos</span> en el filtro de estado; si dice <em>Inactivo</em>, reactívelo (paso 5).</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">Usted</span><p>La lista de distritos está vacía o no sale el distrito que busco.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Elija primero el municipio. Solo salen los distritos activos de ese municipio; si falta, regístrelo o reactívelo en <span class="ui">Territorio</span> (guía <a href="territorio.html">29</a>).</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Elija el distrito de salud.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Todo establecimiento de San Marcos lleva distrito. Elíjalo en la tarjeta <span class="ui">Ubicación y tipo</span>.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>El teléfono debe tener 8 dígitos y empezar con 2 a 7.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Escriba los 8 números seguidos, sin el código del país. Si no lo tiene, deje el campo vacío.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>El nombre del establecimiento solo puede tener letras, números, espacios y los signos . , - ( ) / '.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Quite las comillas dobles u otros signos del nombre.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>El establecimiento tiene 1 cuenta activa; muévala o desactívela en Usuarios primero.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Abra <span class="ui">Usuarios</span>, filtre por ese establecimiento y desactive las cuentas o cámbielas de establecimiento (guía <a href="editar-usuarios.html">27</a>). Después desactívelo.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>No hay cambios que guardar.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>No cambió nada desde la última vez. Si quería cambiar el tipo, el municipio o el distrito, eso no se puede: avise al equipo de SIRCOVA.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Hay cambios sin guardar</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Quiso salir del formulario sin guardar. Presione <span class="ui">Seguir editando</span> para volver, o <span class="ui">Salir sin guardar</span> si no quiere los cambios.</p></div>
+  </div>
+</div>
+</main>
+<script src="../assets/js/indice.js"></script>
+<script src="../assets/js/manual.js"></script>
+</body>
+</html>

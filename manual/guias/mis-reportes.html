@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consultar mis reportes y su historial · Manual de SIRCOVA</title>
+<link rel="icon" href="../assets/img/sircova.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/manual.css">
+</head>
+<body data-raiz="../" data-tipo="tarea" data-id="mis-reportes">
+<main>
+<!-- Capturas: node _herramientas/guiones/11-13-despues-de-enviar.mjs (desde manual/) -->
+<h2>El proceso de un vistazo</h2>
+<figure class="diagrama">
+  <div class="lienzo">
+<!-- diagrama:svg -->
+<svg viewBox="0 0 856 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="mis-reportes-title mis-reportes-desc" font-family="'IBM Plex Sans', system-ui, sans-serif">
+  <title id="mis-reportes-title">Consultar mis reportes y su historial</title>
+  <desc id="mis-reportes-desc">Usted abre Mis reportes y busca el mes, con los filtros de año y de estado si hace falta. En la fila del mes puede ver el Historial, para saber quién cambió el estado y cuándo; Abrir el reporte, si el mes sigue abierto; o Solicitar rectificación, si el reporte ya está cerrado.</desc>
+  <defs>
+    <marker id="mis-reportes-flecha" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5f6e7d"/></marker>
+    <marker id="mis-reportes-flecha-acento" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6fa6"/></marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#ffffff"/>
+
+  <!-- Flechas (antes que los nodos) -->
+  <path d="M156 156 L180 156" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#mis-reportes-flecha)"/>
+  <path d="M356 156 L380 156 Q388 156 388 148 L388 74 Q388 66 396 66 L420 66" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#mis-reportes-flecha)"/>
+  <path d="M356 156 L420 156" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#mis-reportes-flecha)"/>
+  <path d="M356 156 L380 156 Q388 156 388 164 L388 238 Q388 246 396 246 L420 246" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#mis-reportes-flecha)"/>
+  <path d="M616 66 L660 66" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#mis-reportes-flecha)"/>
+  <path d="M616 156 L660 156" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#mis-reportes-flecha)"/>
+  <path d="M616 246 L660 246" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#mis-reportes-flecha)"/>
+
+  <!-- Etiquetas de flechas y notas -->
+  
+  
+
+  <!-- Nodos -->
+  <rect x="16" y="124" width="140" height="64" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="86" y="153" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Abra</text>
+  <text x="86" y="170" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Mis reportes</text>
+
+  <rect x="180" y="120" width="176" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="268" y="144" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Busque el mes</text>
+  <text x="268" y="162" fill="#5f6e7d" font-size="12" text-anchor="middle">filtros de año</text>
+  <text x="268" y="178" fill="#5f6e7d" font-size="12" text-anchor="middle">y de estado</text>
+
+  <rect x="420" y="36" width="196" height="60" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="518" y="62" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">«Historial»</text>
+  <text x="518" y="80" fill="#5f6e7d" font-size="12" text-anchor="middle">quién cambió el estado</text>
+
+  <rect x="420" y="126" width="196" height="60" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="518" y="152" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">«Abrir»</text>
+  <text x="518" y="170" fill="#5f6e7d" font-size="12" text-anchor="middle">si el mes sigue abierto</text>
+
+  <rect x="420" y="216" width="196" height="60" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="518" y="242" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">«Solicitar rectificación»</text>
+  <text x="518" y="260" fill="#5f6e7d" font-size="12" text-anchor="middle">si ya está cerrado</text>
+
+  <rect x="660" y="36" width="180" height="60" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="750" y="62" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Ve los cambios</text>
+  <text x="750" y="80" fill="#5f6e7d" font-size="12" text-anchor="middle">y quién los hizo</text>
+
+  <rect x="660" y="126" width="180" height="60" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="750" y="152" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Sigue trabajando</text>
+  <text x="750" y="170" fill="#5f6e7d" font-size="12" text-anchor="middle">guías 6 a 10</text>
+
+  <rect x="660" y="216" width="180" height="60" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="750" y="242" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Pide la corrección</text>
+  <text x="750" y="260" fill="#5f6e7d" font-size="12" text-anchor="middle">guía 12</text>
+
+  <!-- Leyenda -->
+  <line x1="16" y1="292" x2="840" y2="292" stroke="rgba(44,70,96,0.12)" stroke-width="1"/>
+  <rect x="16" y="306" width="28" height="14" rx="7" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="52" y="317" fill="#5f6e7d" font-size="12">Inicio o fin</text>
+  <rect x="148.8" y="306" width="28" height="14" rx="2" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="184.8" y="317" fill="#5f6e7d" font-size="12">Botón de la fila del mes</text>
+</svg>
+<!-- /diagrama:svg -->
+  </div>
+  <span class="deslizar">Deslice el diagrama hacia los lados para verlo completo.</span>
+  <figcaption>En <span class="ui">Mis reportes</span> están todos los reportes de su establecimiento, uno por mes, con su estado. Desde ahí se abre cada uno o se ve su historial.</figcaption>
+</figure>
+
+<h2>Antes de empezar</h2>
+<ul class="requisitos">
+  <li>Haber creado al menos un reporte (guía <a href="crear-reporte.html">5</a>). En la lista solo aparecen los meses que ya tienen reporte.</li>
+</ul>
+
+<h2>Paso a paso</h2>
+<ol class="pasos">
+  <li>
+    <strong>Entre a <span class="ui">Mis reportes</span></strong>
+    <p>Está en el menú de la izquierda. Se abre la lista <em>Reportes mensuales</em>, con el mes más reciente arriba.</p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/registro/30-mis-reportes.png" alt="Lista Reportes mensuales del Centro de Salud San Marcos, con los filtros Todos los años y Todos los estados. Columnas Mes, Estado y Último cambio. Diciembre de 2026 Enviado y octubre de 2026 Borrador, los dos con Historial y Abrir. Septiembre de 2026 Aprobado, solo con Historial. Agosto de 2026 Cerrado, con Historial y Ver solicitud. Julio y junio de 2026 Cerrado, con Historial y Solicitar rectificación">
+        <span class="marca" style="left:42.9%;top:20.9%">1</span>
+        <span class="marca" style="left:33.2%;top:43.6%">2</span>
+        <span class="marca" style="left:89.7%;top:36%">3</span>
+        <span class="marca" style="left:96.4%;top:36%">4</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span>Los filtros de año y de estado (paso 3).</span></li>
+      <li><span class="n">2</span><span>El estado del reporte (paso 2).</span></li>
+      <li><span class="n">3</span><span><span class="ui">Historial</span>: quién cambió el estado y cuándo (paso 5).</span></li>
+      <li><span class="n">4</span><span><span class="ui">Abrir</span>: abre el reporte.</span></li>
+    </ol>
+    <p><em>Último cambio</em> es la fecha y la hora en que el reporte pasó a su estado actual.</p>
+  </li>
+  <li>
+    <strong>Lea el estado de cada mes</strong>
+    <p>El estado dice en qué va su reporte y qué puede hacer usted:</p>
+    <ul>
+      <li><em>Borrador</em>: lo está llenando. Puede seguir con <span class="ui">Abrir</span>.</li>
+      <li><em>Enviado</em>: ya lo envió y espera que la DDRISS lo revise.</li>
+      <li><em>En revisión</em>: la estadígrafa de la DDRISS lo está revisando.</li>
+      <li><em>Corrección solicitada</em>: se lo devolvieron. La fila se ve amarilla, con el comentario de la DDRISS. Siga la guía <a href="corregir-reporte-devuelto.html">10</a>.</li>
+      <li><em>Aprobado</em>: la DDRISS lo aprobó. Ya no necesita hacer nada.</li>
+      <li><em>Cerrado</em>: la DDRISS cerró el mes. Si encuentra un error, pida una rectificación (guía <a href="solicitar-rectificacion.html">12</a>).</li>
+      <li><em>Rectificación</em>: aparece en el historial cuando la DDRISS aplica una rectificación. Enseguida el reporte vuelve a <em>Cerrado</em>.</li>
+    </ul>
+  </li>
+  <li>
+    <strong>Si tiene muchos meses, use los filtros</strong>
+    <p>Arriba de la lista puede elegir un año o un estado. Por ejemplo, para ver solo los reportes devueltos, elija <em>Corrección solicitada</em>:</p>
+    <figure class="captura" style="max-width:496px">
+      <img src="../capturas/registro/31-filtro-estado.png" alt="Lista de estados abierta, con las opciones Todos los estados (marcada), Borrador, Enviado, En revisión, Corrección solicitada, Aprobado, Cerrado y Rectificación">
+    </figure>
+    <p>Para ver todo otra vez, presione <span class="ui">Limpiar filtros</span>, que aparece junto a los filtros.</p>
+  </li>
+  <li>
+    <strong>Use los botones de la fila</strong>
+    <p>Cada fila tiene <span class="ui">Historial</span>. Los otros botones dependen del mes:</p>
+    <ul>
+      <li><span class="ui">Abrir</span> aparece mientras el mes está abierto. Abre el reporte en <span class="ui">Registro de producción</span>. Si ya lo envió, se abre solo para consultar.</li>
+      <li><span class="ui">Solicitar rectificación</span> aparece en los meses cerrados: sirve para corregir uno (guía <a href="solicitar-rectificacion.html">12</a>). Si ya pidió una que la DDRISS no ha resuelto, dice <span class="ui">Ver solicitud</span>.</li>
+    </ul>
+    <p>Abajo de la lista dice cuántos reportes hay, por ejemplo <em>«Mostrando 1 a 11 de 11»</em>. La lista muestra 20 meses a la vez: si hay más, use <span class="ui">Siguiente</span> y <span class="ui">Anterior</span> para pasar de página. En <span class="ui">Filas por página</span> puede elegir ver 10, 20 o 50.</p>
+  </li>
+  <li>
+    <strong>Vea el historial de un reporte</strong>
+    <p>Presione <span class="ui">Historial</span> en la fila del mes. Se abre una ventana con cada cambio de estado, quién lo hizo y cuándo. Si se lo devolvieron, también se ve el comentario de la DDRISS.</p>
+    <figure class="captura" style="max-width:552px">
+      <img src="../capturas/registro/32-historial.png" alt="Ventana Historial · diciembre de 2026: Quién cambió el estado del reporte y cuándo. Una lista de seis cambios: Borrador, Reporte creado, y Enviado desde Borrador, del personal del establecimiento el 14/12/2026 a las 23:58; En revisión desde Enviado y Corrección solicitada desde En revisión, de la estadígrafa de la DDRISS el 15/12/2026 a las 00:07, con el comentario Revise la observación de Hexavalente. El resto del reporte está bien; Borrador desde Corrección solicitada y Enviado desde Borrador, del personal del establecimiento el 15/12/2026">
+    </figure>
+    <p>Para cerrarla, presione la <strong>X</strong> de arriba a la derecha o la tecla <span class="ui">Esc</span>.</p>
+  </li>
+</ol>
+<div class="aviso consejo">
+  <span class="t">El historial también está en el reporte</span>
+  <p>Al final de la pantalla de <span class="ui">Registro de producción</span> está la tarjeta <span class="ui">Historial de estados</span>. Haga clic en su título para abrirla o cerrarla.</p>
+</div>
+
+<h2>Si algo sale mal</h2>
+<div class="problemas">
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>No hay reportes con estos filtros.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Ningún reporte tiene ese año o ese estado. Presione <span class="ui">Limpiar filtros</span> para ver todos.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Todavía no tiene reportes. Cree el del mes en Registro de producción.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Su establecimiento no ha creado ningún reporte. Presione <span class="ui">Ir al registro</span> y siga la guía <a href="crear-reporte.html">5</a>.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">Usted</span><p>No encuentra un mes en la lista.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Ese mes no tiene reporte. Si el mes sigue abierto, créelo (guía <a href="crear-reporte.html">5</a>). Si ya no aparece en <span class="ui">Registro de producción</span>, comuníquese con la DDRISS.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">Usted</span><p>Un mes no tiene el botón <span class="ui">Abrir</span>.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Ese mes ya no está abierto para su establecimiento. Puede ver su <span class="ui">Historial</span>. Si el mes está <em>Cerrado</em> y tiene un error, siga la guía <a href="solicitar-rectificacion.html">12</a>.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>No se pudieron cargar los reportes: … · No se pudieron cargar los años: … · No se pudo cargar el historial: …</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Presione <span class="ui">Reintentar</span>, junto al mensaje. Si sigue, revise su conexión a internet y recargue la página.</p></div>
+  </div>
+</div>
+</main>
+<script src="../assets/js/indice.js"></script>
+<script src="../assets/js/manual.js"></script>
+</body>
+</html>

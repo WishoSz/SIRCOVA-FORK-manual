@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resolver una rectificación · diagrama</title>
+  <!-- Fuente del diagrama de la guía guias/resolver-rectificacion.html. Colores de SIRCOVA (PLAN.md, sección 9).
+       Sin fuentes externas: IBM Plex Sans la pone la página del manual (aquí cae a la del sistema).
+       Para actualizar la guía: node _herramientas/insertar-diagramas.js -->
+  <style>
+    body { margin: 0; padding: 32px; background: #f5f8fb; font-family: "IBM Plex Sans", system-ui, sans-serif; }
+    .lienzo { max-width: 920px; margin: 0 auto; background: #fff; border: 1px solid #e0e7ef; border-radius: 12px; padding: 16px; }
+    svg { display: block; width: 100%; height: auto; }
+  </style>
+</head>
+<body>
+<div class="lienzo">
+<!-- diagrama:svg -->
+<svg viewBox="0 0 856 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="resolver-rectificacion-title resolver-rectificacion-desc" font-family="'IBM Plex Sans', system-ui, sans-serif">
+  <title id="resolver-rectificacion-title">Resolver una rectificación</title>
+  <desc id="resolver-rectificacion-desc">Usted abre Rectificaciones, donde la lista muestra las solicitudes pendientes, y presiona Ver en una. Lee la justificación y compara los cambios con el registro diario del centro. Si los cambios son correctos, presiona Aprobar y luego Aprobar y aplicar: el reporte se corrige, sigue cerrado y la solicitud queda Aplicada. Si no, presiona Rechazar, escribe el motivo y confirma: el reporte no cambia y la solicitud queda Rechazada.</desc>
+  <defs>
+    <marker id="resolver-rectificacion-flecha" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5f6e7d"/></marker>
+    <marker id="resolver-rectificacion-flecha-acento" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6fa6"/></marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#ffffff"/>
+
+  <!-- Flechas (antes que los nodos) -->
+  <path d="M186 88 L210 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#resolver-rectificacion-flecha)"/>
+  <path d="M380 88 L404 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#resolver-rectificacion-flecha)"/>
+  <path d="M509 124 L509 184" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#resolver-rectificacion-flecha)"/>
+  <path d="M593 232 L630 232" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#resolver-rectificacion-flecha-acento)"/>
+  <path d="M735 268 L735 320" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#resolver-rectificacion-flecha-acento)"/>
+  <path d="M425 232 L388 232" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#resolver-rectificacion-flecha)"/>
+  <path d="M289 268 L289 320" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#resolver-rectificacion-flecha)"/>
+
+  <!-- Etiquetas de flechas y notas -->
+  <rect x="598.6" y="208" width="24.8" height="16" rx="2" fill="#ffffff"/>
+  <text x="611" y="220" fill="#2f6fa6" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SÍ</text>
+  <rect x="393.6" y="208" width="24.8" height="16" rx="2" fill="#ffffff"/>
+  <text x="406" y="220" fill="#5f6e7d" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">NO</text>
+  
+
+  <!-- Nodos -->
+  <rect x="16" y="52" width="170" height="72" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="101" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Abra</text>
+  <text x="101" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Rectificaciones</text>
+  <text x="101" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">solicitudes pendientes</text>
+
+  <rect x="210" y="52" width="170" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="295" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Presione «Ver»</text>
+  <text x="295" y="94" fill="#5f6e7d" font-size="12" text-anchor="middle">en la fila de</text>
+  <text x="295" y="110" fill="#5f6e7d" font-size="12" text-anchor="middle">la solicitud</text>
+
+  <rect x="404" y="52" width="210" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="509" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Lea y compare</text>
+  <text x="509" y="94" fill="#5f6e7d" font-size="12" text-anchor="middle">justificación y cambios</text>
+  <text x="509" y="110" fill="#5f6e7d" font-size="12" text-anchor="middle">con el registro diario</text>
+
+  <polygon points="509,184 593,232 509,280 425,232" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="509" y="229" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">¿Los cambios</text>
+  <text x="509" y="246" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">son correctos?</text>
+
+  <rect x="630" y="196" width="210" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="735" y="220" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Presione «Aprobar»</text>
+  <text x="735" y="238" fill="#5f6e7d" font-size="12" text-anchor="middle">y luego</text>
+  <text x="735" y="254" fill="#5f6e7d" font-size="12" text-anchor="middle">«Aprobar y aplicar»</text>
+
+  <rect x="630" y="320" width="210" height="72" rx="20" fill="rgba(90,160,208,0.12)" stroke="#2f6fa6" stroke-width="1.4"/>
+  <text x="735" y="344" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Aplicada</text>
+  <text x="735" y="362" fill="#5f6e7d" font-size="12" text-anchor="middle">el reporte se corrige</text>
+  <text x="735" y="378" fill="#5f6e7d" font-size="12" text-anchor="middle">y sigue cerrado</text>
+
+  <rect x="190" y="196" width="198" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="289" y="220" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Presione</text>
+  <text x="289" y="237" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">«Rechazar»</text>
+  <text x="289" y="255" fill="#5f6e7d" font-size="12" text-anchor="middle">y escriba el motivo</text>
+
+  <rect x="190" y="320" width="198" height="72" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="289" y="352" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Rechazada</text>
+  <text x="289" y="370" fill="#5f6e7d" font-size="12" text-anchor="middle">el reporte no cambia</text>
+
+  <!-- Leyenda -->
+  <line x1="16" y1="420" x2="840" y2="420" stroke="rgba(44,70,96,0.12)" stroke-width="1"/>
+  <rect x="16" y="434" width="28" height="14" rx="7" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="52" y="445" fill="#5f6e7d" font-size="12">Inicio o fin</text>
+  <rect x="148.8" y="434" width="28" height="14" rx="2" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="184.8" y="445" fill="#5f6e7d" font-size="12">Lo que usted hace</text>
+  <polygon points="315.1,441 329.1,434 343.1,441 329.1,448" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="351.1" y="445" fill="#5f6e7d" font-size="12">Lo que decide usted</text>
+  <line x1="489.20000000000005" y1="441" x2="517.2" y2="441" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#resolver-rectificacion-flecha-acento)"/>
+  <text x="525.2" y="445" fill="#5f6e7d" font-size="12">Camino esperado</text>
+</svg>
+<!-- /diagrama:svg -->
+</div>
+</body>
+</html>

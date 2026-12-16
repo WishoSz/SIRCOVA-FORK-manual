@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Configurar los indicadores · diagrama</title>
+  <!-- Fuente del diagrama de la guía guias/configurar-indicadores.html. Colores de SIRCOVA (PLAN.md, sección 9).
+       Sin fuentes externas: IBM Plex Sans la pone la página del manual (aquí cae a la del sistema).
+       Para actualizar la guía: node _herramientas/insertar-diagramas.js -->
+  <style>
+    body { margin: 0; padding: 32px; background: #f5f8fb; font-family: "IBM Plex Sans", system-ui, sans-serif; }
+    .lienzo { max-width: 920px; margin: 0 auto; background: #fff; border: 1px solid #e0e7ef; border-radius: 12px; padding: 16px; }
+    svg { display: block; width: 100%; height: auto; }
+  </style>
+</head>
+<body>
+<div class="lienzo">
+<!-- diagrama:svg -->
+<svg viewBox="0 0 856 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="configurar-indicadores-title configurar-indicadores-desc" font-family="'IBM Plex Sans', system-ui, sans-serif">
+  <title id="configurar-indicadores-title">Configurar los indicadores</title>
+  <desc id="configurar-indicadores-desc">Usted abre Administración, Configuración de indicadores. Si el indicador ya existe, en su fila presiona los tres puntos y Nueva versión; si no existe, presiona Nuevo indicador. Cambia los datos, como la meta o el semáforo, escribe el motivo del cambio y lo publica. La versión nueva aplica solo a su DDRISS y cuenta desde el próximo cálculo de indicadores; los resultados ya calculados no cambian.</desc>
+  <defs>
+    <marker id="configurar-indicadores-flecha" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5f6e7d"/></marker>
+    <marker id="configurar-indicadores-flecha-acento" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6fa6"/></marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#ffffff"/>
+
+  <!-- Flechas (antes que los nodos) -->
+  <path d="M152 88 L170 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#configurar-indicadores-flecha)"/>
+  <path d="M338 88 L362 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#configurar-indicadores-flecha)"/>
+  <path d="M254 136 L254 208 Q254 216 262 216 L362 216" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#configurar-indicadores-flecha)"/>
+  <path d="M512 88 L536 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#configurar-indicadores-flecha)"/>
+  <path d="M512 216 L601 216 Q609 216 609 208 L609 124" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#configurar-indicadores-flecha)"/>
+  <path d="M682 88 L704 88" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#configurar-indicadores-flecha-acento)"/>
+
+  <!-- Etiquetas de flechas y notas -->
+  <rect x="337.6" y="64" width="24.8" height="16" rx="2" fill="#ffffff"/>
+  <text x="350" y="76" fill="#5f6e7d" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SÍ</text>
+  <rect x="293.6" y="192" width="24.8" height="16" rx="2" fill="#ffffff"/>
+  <text x="306" y="204" fill="#5f6e7d" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">NO</text>
+  <text x="640" y="206" fill="#5f6e7d" font-size="12" font-style="italic" text-anchor="start">Aplica solo a su DDRISS.</text>
+  <text x="640" y="221" fill="#5f6e7d" font-size="12" font-style="italic" text-anchor="start">Lo ya calculado no cambia.</text>
+
+  <!-- Nodos -->
+  <rect x="16" y="52" width="136" height="72" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="84" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Abra</text>
+  <text x="84" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Configuración</text>
+  <text x="84" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">de indicadores</text>
+
+  <polygon points="254,40 338,88 254,136 170,88" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="254" y="85" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">¿El indicador</text>
+  <text x="254" y="102" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">ya existe?</text>
+
+  <rect x="362" y="52" width="150" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="437" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">⋮ › «Nueva</text>
+  <text x="437" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">versión»</text>
+  <text x="437" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">en su fila</text>
+
+  <rect x="362" y="180" width="150" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="437" y="204" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">«Nuevo</text>
+  <text x="437" y="221" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">indicador»</text>
+  <text x="437" y="239" fill="#5f6e7d" font-size="12" text-anchor="middle">arriba a la derecha</text>
+
+  <rect x="536" y="52" width="146" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="609" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Cambie los</text>
+  <text x="609" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">datos</text>
+  <text x="609" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">y escriba el motivo</text>
+
+  <rect x="704" y="52" width="136" height="72" rx="20" fill="rgba(90,160,208,0.12)" stroke="#2f6fa6" stroke-width="1.4"/>
+  <text x="772" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Publíquelo</text>
+  <text x="772" y="94" fill="#5f6e7d" font-size="12" text-anchor="middle">cuenta desde el</text>
+  <text x="772" y="110" fill="#5f6e7d" font-size="12" text-anchor="middle">próximo cálculo</text>
+
+  <!-- Leyenda -->
+  <line x1="16" y1="290" x2="840" y2="290" stroke="rgba(44,70,96,0.12)" stroke-width="1"/>
+  <rect x="16" y="304" width="28" height="14" rx="7" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="52" y="315" fill="#5f6e7d" font-size="12">Inicio o fin</text>
+  <rect x="148.8" y="304" width="28" height="14" rx="2" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="184.8" y="315" fill="#5f6e7d" font-size="12">Lo que usted hace</text>
+  <polygon points="315.1,311 329.1,304 343.1,311 329.1,318" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="351.1" y="315" fill="#5f6e7d" font-size="12">Lo que decide usted</text>
+  <line x1="489.20000000000005" y1="311" x2="517.2" y2="311" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#configurar-indicadores-flecha-acento)"/>
+  <text x="525.2" y="315" fill="#5f6e7d" font-size="12">Camino esperado</text>
+</svg>
+<!-- /diagrama:svg -->
+</div>
+</body>
+</html>

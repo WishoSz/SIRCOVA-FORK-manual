@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resolver una rectificación · Manual de SIRCOVA</title>
+<link rel="icon" href="../assets/img/sircova.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/manual.css">
+</head>
+<body data-raiz="../" data-tipo="tarea" data-id="resolver-rectificacion">
+<main>
+<!-- Capturas: node _herramientas/guiones/14-18-revisor.mjs (desde manual/), fase «rectificacion» -->
+<h2>El proceso de un vistazo</h2>
+<figure class="diagrama">
+  <div class="lienzo">
+<!-- diagrama:svg -->
+<svg viewBox="0 0 856 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="resolver-rectificacion-title resolver-rectificacion-desc" font-family="'IBM Plex Sans', system-ui, sans-serif">
+  <title id="resolver-rectificacion-title">Resolver una rectificación</title>
+  <desc id="resolver-rectificacion-desc">Usted abre Rectificaciones, donde la lista muestra las solicitudes pendientes, y presiona Ver en una. Lee la justificación y compara los cambios con el registro diario del centro. Si los cambios son correctos, presiona Aprobar y luego Aprobar y aplicar: el reporte se corrige, sigue cerrado y la solicitud queda Aplicada. Si no, presiona Rechazar, escribe el motivo y confirma: el reporte no cambia y la solicitud queda Rechazada.</desc>
+  <defs>
+    <marker id="resolver-rectificacion-flecha" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5f6e7d"/></marker>
+    <marker id="resolver-rectificacion-flecha-acento" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6fa6"/></marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#ffffff"/>
+
+  <!-- Flechas (antes que los nodos) -->
+  <path d="M186 88 L210 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#resolver-rectificacion-flecha)"/>
+  <path d="M380 88 L404 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#resolver-rectificacion-flecha)"/>
+  <path d="M509 124 L509 184" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#resolver-rectificacion-flecha)"/>
+  <path d="M593 232 L630 232" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#resolver-rectificacion-flecha-acento)"/>
+  <path d="M735 268 L735 320" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#resolver-rectificacion-flecha-acento)"/>
+  <path d="M425 232 L388 232" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#resolver-rectificacion-flecha)"/>
+  <path d="M289 268 L289 320" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#resolver-rectificacion-flecha)"/>
+
+  <!-- Etiquetas de flechas y notas -->
+  <rect x="598.6" y="208" width="24.8" height="16" rx="2" fill="#ffffff"/>
+  <text x="611" y="220" fill="#2f6fa6" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SÍ</text>
+  <rect x="393.6" y="208" width="24.8" height="16" rx="2" fill="#ffffff"/>
+  <text x="406" y="220" fill="#5f6e7d" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">NO</text>
+  
+
+  <!-- Nodos -->
+  <rect x="16" y="52" width="170" height="72" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="101" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Abra</text>
+  <text x="101" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Rectificaciones</text>
+  <text x="101" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">solicitudes pendientes</text>
+
+  <rect x="210" y="52" width="170" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="295" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Presione «Ver»</text>
+  <text x="295" y="94" fill="#5f6e7d" font-size="12" text-anchor="middle">en la fila de</text>
+  <text x="295" y="110" fill="#5f6e7d" font-size="12" text-anchor="middle">la solicitud</text>
+
+  <rect x="404" y="52" width="210" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="509" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Lea y compare</text>
+  <text x="509" y="94" fill="#5f6e7d" font-size="12" text-anchor="middle">justificación y cambios</text>
+  <text x="509" y="110" fill="#5f6e7d" font-size="12" text-anchor="middle">con el registro diario</text>
+
+  <polygon points="509,184 593,232 509,280 425,232" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="509" y="229" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">¿Los cambios</text>
+  <text x="509" y="246" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">son correctos?</text>
+
+  <rect x="630" y="196" width="210" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="735" y="220" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Presione «Aprobar»</text>
+  <text x="735" y="238" fill="#5f6e7d" font-size="12" text-anchor="middle">y luego</text>
+  <text x="735" y="254" fill="#5f6e7d" font-size="12" text-anchor="middle">«Aprobar y aplicar»</text>
+
+  <rect x="630" y="320" width="210" height="72" rx="20" fill="rgba(90,160,208,0.12)" stroke="#2f6fa6" stroke-width="1.4"/>
+  <text x="735" y="344" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Aplicada</text>
+  <text x="735" y="362" fill="#5f6e7d" font-size="12" text-anchor="middle">el reporte se corrige</text>
+  <text x="735" y="378" fill="#5f6e7d" font-size="12" text-anchor="middle">y sigue cerrado</text>
+
+  <rect x="190" y="196" width="198" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="289" y="220" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Presione</text>
+  <text x="289" y="237" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">«Rechazar»</text>
+  <text x="289" y="255" fill="#5f6e7d" font-size="12" text-anchor="middle">y escriba el motivo</text>
+
+  <rect x="190" y="320" width="198" height="72" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="289" y="352" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Rechazada</text>
+  <text x="289" y="370" fill="#5f6e7d" font-size="12" text-anchor="middle">el reporte no cambia</text>
+
+  <!-- Leyenda -->
+  <line x1="16" y1="420" x2="840" y2="420" stroke="rgba(44,70,96,0.12)" stroke-width="1"/>
+  <rect x="16" y="434" width="28" height="14" rx="7" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="52" y="445" fill="#5f6e7d" font-size="12">Inicio o fin</text>
+  <rect x="148.8" y="434" width="28" height="14" rx="2" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="184.8" y="445" fill="#5f6e7d" font-size="12">Lo que usted hace</text>
+  <polygon points="315.1,441 329.1,434 343.1,441 329.1,448" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="351.1" y="445" fill="#5f6e7d" font-size="12">Lo que decide usted</text>
+  <line x1="489.20000000000005" y1="441" x2="517.2" y2="441" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#resolver-rectificacion-flecha-acento)"/>
+  <text x="525.2" y="445" fill="#5f6e7d" font-size="12">Camino esperado</text>
+</svg>
+<!-- /diagrama:svg -->
+  </div>
+  <span class="deslizar">Deslice el diagrama hacia los lados para verlo completo.</span>
+  <figcaption>Un establecimiento pide cambiar cantidades de un mes cerrado. Usted compara el pedido con los datos del centro y lo aprueba o lo rechaza.</figcaption>
+</figure>
+
+<h2>Antes de empezar</h2>
+<ul class="requisitos">
+  <li>Una solicitud de rectificación <strong>pendiente</strong>, que haya enviado un establecimiento (guía <a href="solicitar-rectificacion.html">12</a>).</li>
+  <li>Los <strong>datos del centro</strong> del mes de la solicitud, por ejemplo su registro diario, para comparar.</li>
+</ul>
+
+<h2>Paso a paso</h2>
+<ol class="pasos">
+  <li>
+    <strong>Abra la lista de solicitudes</strong>
+    <p>En el menú de la izquierda, presione <span class="ui">Rectificaciones</span>. La lista muestra las solicitudes <em>Pendiente</em>, de la más nueva a la más antigua:</p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/revision/78-rectificaciones.png" alt="Lista Solicitudes de rectificación: Correcciones pedidas a reportes ya cerrados. El filtro dice Pendiente. Columnas Mes, Establecimiento, Estado, Solicitada por, Fecha y Celdas. Cinco solicitudes pendientes: agosto de 2026 de San Pedro Sacatepéquez con 2 celdas, julio de 2026 de San Marcos, julio de 2026 de Esquipulas Palo Gordo, junio de 2026 de Concepción Tutuapa y agosto de 2026 de San Marcos, con 1 celda cada una. Cada fila tiene el botón Ver">
+        <span class="marca" style="left:16%;top:29.8%">1</span>
+        <span class="marca" style="left:85.7%;top:43.1%">2</span>
+        <span class="marca" style="left:96.1%;top:43.1%">3</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span>El filtro de estado. Con <span class="ui">Todos los estados</span> ve también las ya resueltas.</span></li>
+      <li><span class="n">2</span><span><span class="ui">Celdas</span>: cuántas cantidades pide cambiar.</span></li>
+      <li><span class="n">3</span><span><span class="ui">Ver</span>: abre la solicitud. Está en cada fila.</span></li>
+    </ol>
+    <p>Presione <span class="ui">Ver</span> en la solicitud que va a resolver. En el ejemplo, la de julio de 2026 del Centro de Salud San Marcos.</p>
+  </li>
+  <li>
+    <strong>Lea la solicitud</strong>
+    <p>La solicitud dice quién la pidió, por qué y qué cantidades quiere cambiar:</p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/revision/79-solicitud.png" alt="Rectificación de julio de 2026 del Centro de Salud San Marcos. Arriba a la derecha, Pendiente y los botones Rechazar y Aprobar. Solicitada por Héctor Fuentes Miranda · 15/12/2026 00:19. Reporte CS-1201 · Julio de 2026 · Ver reporte. Justificación: En el registro diario de julio hay 2 dosis más de Hexavalente (primera dosis) que no se pasaron al reporte. Debajo, Solicitudes del establecimiento en diciembre de 2026: 1. Tabla Cambios (1): Hexavalente, Primera dosis, procedencia San Marcos, menor de 1 año, anterior 132, nuevo 134, diferencia +2">
+        <span class="marca" style="left:75.3%;top:32.2%">1</span>
+        <span class="marca" style="left:87.5%;top:40%">2</span>
+        <span class="marca" style="left:95%;top:40%">3</span>
+        <span class="marca" style="left:79.8%;top:47.3%">4</span>
+        <span class="marca" style="left:74%;top:57.2%">5</span>
+        <span class="marca" style="left:45%;top:68.1%">6</span>
+        <span class="marca" style="left:27.3%;top:76.2%">7</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span>El estado de la solicitud.</span></li>
+      <li><span class="n">2</span><span><span class="ui">Rechazar</span> (paso 4).</span></li>
+      <li><span class="n">3</span><span><span class="ui">Aprobar</span> (paso 3).</span></li>
+      <li><span class="n">4</span><span><span class="ui">Ver reporte</span>: abre el reporte de ese mes, solo para consultarlo.</span></li>
+      <li><span class="n">5</span><span>La justificación: por qué piden el cambio.</span></li>
+      <li><span class="n">6</span><span>Cuántas solicitudes hizo el establecimiento este mes.</span></li>
+      <li><span class="n">7</span><span>Los cambios: cada cantidad, con el valor anterior, el nuevo y la diferencia.</span></li>
+    </ol>
+    <p>Compare cada cambio con los datos del centro. Si quiere ver el reporte completo, presione <span class="ui">Ver reporte</span>; para regresar, presione <span class="ui">Volver a la solicitud</span>.</p>
+    <p>Si el establecimiento llega a 5 solicitudes en el mes, esa línea se ve en amarillo y dice <em>«Llega al límite de 5 al mes.»</em> No impide resolver: es un aviso de que está pidiendo muchos cambios.</p>
+    <div class="aviso nota">
+      <span class="t">Si aparece «ya no cuadrará con la suma»</span>
+      <p>Un aviso amarillo como <em>«Hexavalente: el total declarado (…) ya no cuadrará con la suma (…)»</em> quiere decir que, con el cambio, la suma de la vacuna ya no será igual al total que anotó el establecimiento. Revíselo antes de decidir.</p>
+    </div>
+  </li>
+  <li>
+    <strong>Si los cambios son correctos, apruebe</strong>
+    <p>Presione <span class="ui">Aprobar</span>, arriba a la derecha. El sistema le pide confirmar:</p>
+    <figure class="captura" style="max-width:416px">
+      <span class="anotada">
+        <img src="../capturas/revision/80-aprobar-rectificacion.png" alt="Ventana ¿Aprobar y aplicar la rectificación? Se cambiarán 1 celda del reporte de julio de 2026 de Centro de Salud San Marcos y quedará cerrado. Cuadro Comentario (opcional) con el texto Se comprobó con el registro diario de julio, contador 44/500. Botones Cancelar y Aprobar y aplicar">
+        <span class="marca" style="left:84.1%;top:28.7%">1</span>
+        <span class="marca" style="left:84.1%;top:52.8%">2</span>
+        <span class="marca" style="left:76.4%;top:75.1%">3</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span>Cuántas cantidades cambiarán y en qué reporte.</span></li>
+      <li><span class="n">2</span><span><span class="ui">Comentario (opcional)</span>: el establecimiento lo verá en la solicitud.</span></li>
+      <li><span class="n">3</span><span><span class="ui">Aprobar y aplicar</span>: confirma.</span></li>
+    </ol>
+    <p>Si quiere, escriba un comentario, de hasta 500 letras. Presione <span class="ui">Aprobar y aplicar</span>. Mientras se guarda, el botón dice <em>«Aplicando…»</em>.</p>
+    <p>Aparece <em>«Rectificación aplicada.»</em> y la solicitud queda así:</p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/revision/81-aplicada.png" alt="Rectificación de julio de 2026 del Centro de Salud San Marcos, ahora con la etiqueta verde Aplicada y sin los botones Rechazar ni Aprobar. Además de lo anterior, muestra Resuelta por María José Ramírez Orozco · 15/12/2026 09:20 y Comentario de la resolución: Se comprobó con el registro diario de julio">
+        <span class="marca" style="left:90.1%;top:26.4%">1</span>
+        <span class="marca" style="left:33.8%;top:86.5%">2</span>
+        <span class="marca" style="left:78.5%;top:86.5%">3</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span><em>Aplicada</em>: los cambios ya están en el reporte.</span></li>
+      <li><span class="n">2</span><span>Quién la resolvió y cuándo.</span></li>
+      <li><span class="n">3</span><span>Su comentario.</span></li>
+    </ol>
+    <p>Las cantidades del reporte cambian y el reporte sigue cerrado. El sistema vuelve a calcular los indicadores con los datos corregidos.</p>
+  </li>
+  <li>
+    <strong>Si no son correctos, rechace</strong>
+    <p>Presione <span class="ui">Rechazar</span>, arriba a la derecha. Escriba en <span class="ui">Motivo del rechazo</span> por qué no se acepta. Es obligatorio, de hasta 500 letras, y el establecimiento lo leerá en su solicitud:</p>
+    <figure class="captura" style="max-width:416px">
+      <span class="anotada">
+        <img src="../capturas/revision/82-rechazar.png" alt="Ventana ¿Rechazar la solicitud? Los datos del reporte de Centro de Salud Esquipulas Palo Gordo no cambian. El motivo queda en la solicitud. Cuadro Motivo del rechazo con el texto El registro diario de julio confirma las cantidades que ya tiene el reporte, contador 76/500. Botones Cancelar y Rechazar, en rojo">
+        <span class="marca" style="left:86.5%;top:56.1%">1</span>
+        <span class="marca" style="left:82.5%;top:75.1%">2</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span>El motivo del rechazo.</span></li>
+      <li><span class="n">2</span><span><span class="ui">Rechazar</span>: confirma.</span></li>
+    </ol>
+    <p>Presione <span class="ui">Rechazar</span>. Mientras se guarda, el botón dice <em>«Rechazando…»</em>. Aparece <em>«Solicitud rechazada.»</em> y la solicitud queda <em>Rechazada</em>, con su motivo. Los datos del reporte no cambian.</p>
+  </li>
+</ol>
+<div class="aviso nota">
+  <span class="t">Una solicitud resuelta ya no cambia</span>
+  <p>Si el establecimiento necesita otro cambio en el mismo reporte, debe enviar una solicitud nueva (guía <a href="solicitar-rectificacion.html">12</a>).</p>
+</div>
+
+<h2>Si algo sale mal</h2>
+<div class="problemas">
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>No hay solicitudes con este estado.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>No hay solicitudes pendientes. Para ver las ya resueltas, elija <span class="ui">Todos los estados</span> en el filtro.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">Usted</span><p>No ve los botones <span class="ui">Aprobar</span> ni <span class="ui">Rechazar</span>.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>La solicitud ya se resolvió. Mire su estado, <em>Aplicada</em> o <em>Rechazada</em>, y quién la resolvió en <span class="ui">Resuelta por</span>.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Escriba el motivo del rechazo.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Presionó <span class="ui">Rechazar</span> sin escribir el motivo. Escríbalo y presione otra vez.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>La solicitud ya fue resuelta. (con el botón <span class="ui">Recargar</span>)</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Otra persona la resolvió mientras usted la tenía abierta. Presione <span class="ui">Recargar</span> para ver cómo quedó.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Los datos del reporte cambiaron desde la solicitud; rechácela y pida otra. (con el botón <span class="ui">Recargar</span>)</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Las cantidades del reporte ya no son las que vio el establecimiento al pedir el cambio. Rechace la solicitud, explique el motivo y pida al establecimiento que envíe una nueva.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>No se pudo cargar la solicitud: …</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Revise su conexión a internet y recargue la página. Si el mensaje sigue, vuelva a la lista con <span class="ui">Volver a las solicitudes</span> y ábrala otra vez.</p></div>
+  </div>
+</div>
+</main>
+<script src="../assets/js/indice.js"></script>
+<script src="../assets/js/manual.js"></script>
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crear el reporte del mes · Manual de SIRCOVA</title>
+<link rel="icon" href="../assets/img/sircova.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/manual.css">
+</head>
+<body data-raiz="../" data-tipo="tarea" data-id="crear-reporte">
+<main>
+<!-- Capturas: node _herramientas/guiones/05-09-reporte-del-mes.mjs (desde manual/) -->
+<h2>El proceso de un vistazo</h2>
+<figure class="diagrama">
+  <div class="lienzo">
+<!-- diagrama:svg -->
+<svg viewBox="0 0 856 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="crear-reporte-title crear-reporte-desc" font-family="'IBM Plex Sans', system-ui, sans-serif">
+  <title id="crear-reporte-title">Crear el reporte del mes</title>
+  <desc id="crear-reporte-desc">Usted entra a Registro de producción y elige el mes en la lista Mes. Si el mes todavía no tiene reporte, presiona Crear reporte y el reporte queda en Borrador, listo para llenarlo. Si ya tiene reporte, el sistema lo abre para que siga llenándolo.</desc>
+  <defs>
+    <marker id="crear-reporte-flecha" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5f6e7d"/></marker>
+    <marker id="crear-reporte-flecha-acento" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6fa6"/></marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#ffffff"/>
+
+  <!-- Flechas (antes que los nodos) -->
+  <path d="M156 88 L180 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#crear-reporte-flecha)"/>
+  <path d="M330 88 L354 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#crear-reporte-flecha)"/>
+  <path d="M482 88 L506 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#crear-reporte-flecha)"/>
+  <path d="M664 88 L688 88" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#crear-reporte-flecha-acento)"/>
+  <path d="M418 136 L418 192" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#crear-reporte-flecha)"/>
+
+  <!-- Etiquetas de flechas y notas -->
+  <rect x="481.6" y="64" width="24.8" height="16" rx="2" fill="#ffffff"/>
+  <text x="494" y="76" fill="#5f6e7d" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">NO</text>
+  <rect x="421.6" y="156" width="24.8" height="16" rx="2" fill="#ffffff"/>
+  <text x="434" y="168" fill="#5f6e7d" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SÍ</text>
+  
+
+  <!-- Nodos -->
+  <rect x="16" y="52" width="140" height="72" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="86" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Entre a Registro</text>
+  <text x="86" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">de producción</text>
+  <text x="86" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">menú de la izquierda</text>
+
+  <rect x="180" y="56" width="150" height="64" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="255" y="84" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Elija el mes</text>
+  <text x="255" y="102" fill="#5f6e7d" font-size="12" text-anchor="middle">en la lista «Mes»</text>
+
+  <polygon points="418,40 482,88 418,136 354,88" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="418" y="85" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">¿Ya tiene</text>
+  <text x="418" y="102" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">reporte?</text>
+
+  <rect x="506" y="56" width="158" height="64" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="585" y="85" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Presione</text>
+  <text x="585" y="102" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">«Crear reporte»</text>
+
+  <rect x="688" y="52" width="152" height="72" rx="20" fill="rgba(90,160,208,0.12)" stroke="#2f6fa6" stroke-width="1.4"/>
+  <text x="764" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Queda en</text>
+  <text x="764" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Borrador</text>
+  <text x="764" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">listo para llenarlo</text>
+
+  <rect x="330" y="192" width="176" height="64" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="418" y="220" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Se abre el reporte</text>
+  <text x="418" y="238" fill="#5f6e7d" font-size="12" text-anchor="middle">siga llenándolo (guía 6)</text>
+
+  <!-- Leyenda -->
+  <line x1="16" y1="280" x2="840" y2="280" stroke="rgba(44,70,96,0.12)" stroke-width="1"/>
+  <rect x="16" y="294" width="28" height="14" rx="7" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="52" y="305" fill="#5f6e7d" font-size="12">Inicio o fin</text>
+  <rect x="148.8" y="294" width="28" height="14" rx="2" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="184.8" y="305" fill="#5f6e7d" font-size="12">Lo que usted hace</text>
+  <polygon points="315.1,301 329.1,294 343.1,301 329.1,308" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="351.1" y="305" fill="#5f6e7d" font-size="12">Lo que revisa el sistema</text>
+  <line x1="518.7" y1="301" x2="546.7" y2="301" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#crear-reporte-flecha-acento)"/>
+  <text x="554.7" y="305" fill="#5f6e7d" font-size="12">Camino esperado</text>
+</svg>
+<!-- /diagrama:svg -->
+  </div>
+  <span class="deslizar">Deslice el diagrama hacia los lados para verlo completo.</span>
+  <figcaption>Cada establecimiento tiene un solo reporte por mes. Si alguien de su establecimiento ya lo creó, el sistema abre ese mismo reporte.</figcaption>
+</figure>
+
+<h2>Antes de empezar</h2>
+<ul class="requisitos">
+  <li>Haber <strong>iniciado sesión</strong> con su usuario del establecimiento (guía <a href="iniciar-sesion.html">1</a>).</li>
+  <li>Que la DDRISS haya <strong>abierto el mes</strong>. Cada mes tiene una <strong>fecha límite de envío</strong>.</li>
+  <li>Tener a mano el <strong>registro de vacunación del mes</strong> de su establecimiento, del que sacará las cantidades.</li>
+</ul>
+<div class="aviso importante">
+  <span class="t">Cree el reporte antes de la fecha límite</span>
+  <p>Después de la fecha límite el sistema ya no deja crear el reporte de ese mes. Puede crearlo desde el primer día y llenarlo poco a poco (guía <a href="guardar-borrador.html">8</a>).</p>
+</div>
+
+<h2>Paso a paso</h2>
+<ol class="pasos">
+  <li>
+    <strong>Entre a <span class="ui">Registro de producción</span></strong>
+    <p>En el menú de la izquierda, presione <span class="ui">Registro de producción</span>. El sistema abre el <strong>mes pendiente más antiguo</strong>: el primero que todavía no tiene reporte o que tiene su reporte en <em>Borrador</em>. Arriba dice qué mes es y su fecha límite.</p>
+  </li>
+  <li>
+    <strong>Elija el mes en la lista <span class="ui">Mes</span></strong>
+    <p>Si el mes que se abrió no es el que quiere, haga clic en la lista <span class="ui">Mes</span> (debajo del título) y elija el mes que va a reportar.</p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/registro/01-elegir-mes.png" alt="Parte de arriba de Registro de producción: título Reporte mensual de octubre de 2026 con su estado Borrador. Debajo, la lista Mes abierta con dos opciones, octubre de 2026 (marcada) y diciembre de 2026, y a la derecha Fecha límite de envío 10/11/2026, venció hace 34 días, en rojo">
+        <span class="marca" style="left:16.9%;top:61.2%">1</span>
+        <span class="marca" style="left:21.2%;top:78.8%">2</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span>El mes que abrió el sistema: octubre, que tiene un borrador sin enviar y la fecha límite vencida.</span></li>
+      <li><span class="n">2</span><span>El mes que se quiere reportar: diciembre.</span></li>
+    </ol>
+    <p>La lista muestra solo los meses en los que todavía puede trabajar. Los reportes de meses anteriores están en <span class="ui">Mis reportes</span> (guía <a href="mis-reportes.html">11</a>).</p>
+  </li>
+  <li>
+    <strong>Presione <span class="ui">Crear reporte de …</span></strong>
+    <p>Si el mes todavía no tiene reporte, aparece el cuadro <em>«Todavía no hay reporte de diciembre de 2026»</em>. Revise la fecha límite y presione el botón <span class="ui">Crear reporte de diciembre de 2026</span> (el botón dice el mes que eligió).</p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/registro/02-sin-reporte.png" alt="Registro de producción con diciembre de 2026 elegido en la lista Mes y Fecha límite de envío 10/01/2027, vence en 27 días. Debajo, un cuadro: Todavía no hay reporte de diciembre de 2026. Al crearlo, el reporte queda en Borrador con las vacunas y las versiones de formulario vigentes para este mes. Botón Crear reporte de diciembre de 2026">
+        <span class="marca" style="left:27.8%;top:85.6%">1</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span>El botón para crear el reporte.</span></li>
+    </ol>
+  </li>
+  <li>
+    <strong>Listo: el reporte quedó en <em>Borrador</em></strong>
+    <p>El reporte aparece enseguida, listo para llenarlo. No sale ningún mensaje: el formulario es la señal de que se creó.</p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/registro/03-reporte-creado.png" alt="Reporte mensual de diciembre de 2026 recién creado, en Borrador. Arriba a la derecha, los pasos Borrador, Enviado, En revisión, Aprobado y Cerrado, con Borrador resaltado. Debajo, la lista Mes, botones con los nombres de las vacunas (BCG, Polio, Hexavalente, Rotavirus y otras) y Agregar vacuna. Al centro, la tarjeta A de BCG con una casilla vacía. A la derecha, el panel Validación automática con el botón Validar reporte. Abajo, una barra con Guardar borrador y Enviar a revisión">
+        <span class="marca" style="left:54.1%;top:14.2%">1</span>
+        <span class="marca" style="left:66.9%;top:26.9%">2</span>
+        <span class="marca" style="left:47%;top:47.1%">3</span>
+        <span class="marca" style="left:86.1%;top:23.5%">4</span>
+        <span class="marca" style="left:43.2%;top:96.9%">5</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span>El mes del reporte. A la derecha del título, los pasos del reporte, con el estado actual resaltado.</span></li>
+      <li><span class="n">2</span><span>Un botón por cada vacuna del mes. Ya vienen puestas las vacunas que se reportan ese mes.</span></li>
+      <li><span class="n">3</span><span>El formulario de la vacuna elegida, empezando por la tarjeta A.</span></li>
+      <li><span class="n">4</span><span>El panel <em>Validación automática</em>, que se usa al final (guía <a href="enviar-reporte.html">9</a>).</span></li>
+      <li><span class="n">5</span><span>La barra de abajo, con <span class="ui">Guardar borrador</span> y <span class="ui">Enviar a revisión</span>.</span></li>
+    </ol>
+    <p>Siga con la guía <a href="capturar-produccion.html">6. Capturar la producción por vacuna</a>.</p>
+  </li>
+</ol>
+
+<h2>Si algo sale mal</h2>
+<div class="problemas">
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>No hay meses abiertos para reportar. La DDRISS abre cada mes en Configuración.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>La DDRISS todavía no abrió el mes. Espere o consulte con la DDRISS.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>El mes no está abierto para reportes.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Ya pasó la fecha límite de ese mes y no se puede crear su reporte. Comuníquese con la DDRISS.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>El mes ya está cerrado.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Ese mes ya se cerró. Si su establecimiento tiene reporte de ese mes y hay que corregirlo, pida una rectificación (guía <a href="solicitar-rectificacion.html">12</a>). Si no tiene reporte, comuníquese con la DDRISS.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>No hay formularios de captura publicados para este mes.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>El administrador todavía no preparó los formularios de las vacunas de ese mes. Avise a la DDRISS.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Su establecimiento no envía el formulario 5C. · Su establecimiento está desactivado y no puede crear reportes. · Su cuenta no tiene un establecimiento asignado.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Los datos de su establecimiento o de su cuenta no están completos. Avise al administrador del sistema de su DDRISS.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>No se pudieron cargar los meses abiertos: … (con el botón <span class="ui">Reintentar</span>)</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Revise la conexión a internet y presione <span class="ui">Reintentar</span>.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">Usted</span><p>El mes que busca no está en la lista <span class="ui">Mes</span>.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>La lista solo tiene los meses abiertos y los que ya pasaron la fecha límite pero tienen su reporte en <em>Borrador</em> o <em>Corrección solicitada</em>. Si la fecha límite pasó sin que se creara el reporte, el mes ya no aparece y el reporte ya no se puede crear: comuníquese con la DDRISS. Si el reporte ya se envió o el mes se cerró, búsquelo en <span class="ui">Mis reportes</span> (guía <a href="mis-reportes.html">11</a>).</p></div>
+  </div>
+</div>
+</main>
+<script src="../assets/js/indice.js"></script>
+<script src="../assets/js/manual.js"></script>
+</body>
+</html>

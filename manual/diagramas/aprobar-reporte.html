@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aprobar un reporte · diagrama</title>
+  <!-- Fuente del diagrama de la guía guias/aprobar-reporte.html. Colores de SIRCOVA (PLAN.md, sección 9).
+       Sin fuentes externas: IBM Plex Sans la pone la página del manual (aquí cae a la del sistema).
+       Para actualizar la guía: node _herramientas/insertar-diagramas.js -->
+  <style>
+    body { margin: 0; padding: 32px; background: #f5f8fb; font-family: "IBM Plex Sans", system-ui, sans-serif; }
+    .lienzo { max-width: 920px; margin: 0 auto; background: #fff; border: 1px solid #e0e7ef; border-radius: 12px; padding: 16px; }
+    svg { display: block; width: 100%; height: auto; }
+  </style>
+</head>
+<body>
+<div class="lienzo">
+<!-- diagrama:svg -->
+<svg viewBox="0 0 856 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="aprobar-reporte-title aprobar-reporte-desc" font-family="'IBM Plex Sans', system-ui, sans-serif">
+  <title id="aprobar-reporte-title">Aprobar un reporte</title>
+  <desc id="aprobar-reporte-desc">Con el reporte a su cargo, usted lo abre con Revisar, revisa los datos y, si lo devolvió antes, las observaciones anteriores. Sin escribir observaciones, presiona Aprobar abajo a la derecha, escribe un comentario si quiere y confirma con Aprobar. El reporte queda Aprobado y ya no se puede editar.</desc>
+  <defs>
+    <marker id="aprobar-reporte-flecha" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5f6e7d"/></marker>
+    <marker id="aprobar-reporte-flecha-acento" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6fa6"/></marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#ffffff"/>
+
+  <!-- Flechas (antes que los nodos) -->
+  <path d="M166 88 L190 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#aprobar-reporte-flecha)"/>
+  <path d="M360 88 L384 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#aprobar-reporte-flecha)"/>
+  <path d="M554 88 L578 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#aprobar-reporte-flecha)"/>
+  <path d="M708 88 L732 88" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#aprobar-reporte-flecha-acento)"/>
+
+  <!-- Etiquetas de flechas y notas -->
+  
+  <text x="469" y="162" fill="#5f6e7d" font-size="12" font-style="italic" text-anchor="middle">Con observaciones escritas, «Aprobar» se apaga:</text>
+  <text x="469" y="177" fill="#5f6e7d" font-size="12" font-style="italic" text-anchor="middle">bórrelas o devuelva el reporte (guía 15)</text>
+
+  <!-- Nodos -->
+  <rect x="16" y="52" width="150" height="72" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="91" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Abra el reporte</text>
+  <text x="91" y="94" fill="#5f6e7d" font-size="12" text-anchor="middle">«Revisar» en la</text>
+  <text x="91" y="110" fill="#5f6e7d" font-size="12" text-anchor="middle">bandeja</text>
+
+  <rect x="190" y="52" width="170" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="275" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Revise los datos</text>
+  <text x="275" y="94" fill="#5f6e7d" font-size="12" text-anchor="middle">y las observaciones</text>
+  <text x="275" y="110" fill="#5f6e7d" font-size="12" text-anchor="middle">anteriores</text>
+
+  <rect x="384" y="52" width="170" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="469" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Presione</text>
+  <text x="469" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">«Aprobar»</text>
+  <text x="469" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">abajo a la derecha</text>
+
+  <rect x="578" y="52" width="130" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="643" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Confirme</text>
+  <text x="643" y="94" fill="#5f6e7d" font-size="12" text-anchor="middle">comentario</text>
+  <text x="643" y="110" fill="#5f6e7d" font-size="12" text-anchor="middle">opcional</text>
+
+  <rect x="732" y="52" width="108" height="72" rx="20" fill="rgba(90,160,208,0.12)" stroke="#2f6fa6" stroke-width="1.4"/>
+  <text x="786" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Aprobado</text>
+  <text x="786" y="94" fill="#5f6e7d" font-size="12" text-anchor="middle">ya no se</text>
+  <text x="786" y="110" fill="#5f6e7d" font-size="12" text-anchor="middle">edita</text>
+
+  <!-- Leyenda -->
+  <line x1="16" y1="250" x2="840" y2="250" stroke="rgba(44,70,96,0.12)" stroke-width="1"/>
+  <rect x="16" y="264" width="28" height="14" rx="7" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="52" y="275" fill="#5f6e7d" font-size="12">Inicio o fin</text>
+  <rect x="148.8" y="264" width="28" height="14" rx="2" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="184.8" y="275" fill="#5f6e7d" font-size="12">Lo que usted hace</text>
+  <line x1="311.1" y1="271" x2="339.1" y2="271" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#aprobar-reporte-flecha-acento)"/>
+  <text x="347.1" y="275" fill="#5f6e7d" font-size="12">Camino esperado</text>
+</svg>
+<!-- /diagrama:svg -->
+</div>
+</body>
+</html>

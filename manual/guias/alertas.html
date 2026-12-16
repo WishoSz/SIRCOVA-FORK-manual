@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consultar y atender las alertas · Manual de SIRCOVA</title>
+<link rel="icon" href="../assets/img/sircova.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/manual.css">
+</head>
+<body data-raiz="../" data-tipo="tarea" data-id="alertas">
+<main>
+<!-- Capturas: node _herramientas/guiones/11-13-despues-de-enviar.mjs (desde manual/) -->
+<h2>El proceso de un vistazo</h2>
+<figure class="diagrama">
+  <div class="lienzo">
+<!-- diagrama:svg -->
+<svg viewBox="0 0 856 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="alertas-title alertas-desc" font-family="'IBM Plex Sans', system-ui, sans-serif">
+  <title id="alertas-title">Consultar y atender las alertas</title>
+  <desc id="alertas-desc">La campana de arriba a la derecha y la tarjeta Alertas de Inicio muestran cuántas alertas activas tiene. Usted abre Alertas, lee el mensaje y presiona Ver para ir a la pantalla donde se resuelve. Al hacer lo que pide la alerta, por ejemplo enviar el reporte, la alerta se quita sola. Si ya resolvió el asunto por otro medio, presiona Marcar como atendida y la alerta queda Atendida a su nombre.</desc>
+  <defs>
+    <marker id="alertas-flecha" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5f6e7d"/></marker>
+    <marker id="alertas-flecha-acento" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6fa6"/></marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#ffffff"/>
+
+  <!-- Flechas (antes que los nodos) -->
+  <path d="M166 88 L190 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#alertas-flecha)"/>
+  <path d="M340 88 L364 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#alertas-flecha)"/>
+  <path d="M514 88 L538 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#alertas-flecha)"/>
+  <path d="M688 88 L712 88" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#alertas-flecha-acento)"/>
+  <path d="M439 120 L439 192" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#alertas-flecha)"/>
+  <path d="M514 224 L538 224" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#alertas-flecha)"/>
+
+  <!-- Etiquetas de flechas y notas -->
+  
+  <text x="430" y="152" fill="#5f6e7d" font-size="12" font-style="italic" text-anchor="end">si ya lo resolvió</text>
+  <text x="430" y="167" fill="#5f6e7d" font-size="12" font-style="italic" text-anchor="end">por otro medio</text>
+
+  <!-- Nodos -->
+  <rect x="16" y="56" width="150" height="64" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="91" y="84" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Vea la campana</text>
+  <text x="91" y="102" fill="#5f6e7d" font-size="12" text-anchor="middle">o la tarjeta Alertas</text>
+
+  <rect x="190" y="56" width="150" height="64" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="265" y="84" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Abra Alertas</text>
+  <text x="265" y="102" fill="#5f6e7d" font-size="12" text-anchor="middle">menú de la izquierda</text>
+
+  <rect x="364" y="56" width="150" height="64" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="439" y="84" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Lea el mensaje</text>
+  <text x="439" y="102" fill="#5f6e7d" font-size="12" text-anchor="middle">y presione «Ver»</text>
+
+  <rect x="538" y="56" width="150" height="64" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="613" y="84" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Haga lo que pide</text>
+  <text x="613" y="102" fill="#5f6e7d" font-size="12" text-anchor="middle">por ejemplo, enviar</text>
+
+  <rect x="712" y="52" width="128" height="72" rx="20" fill="rgba(90,160,208,0.12)" stroke="#2f6fa6" stroke-width="1.4"/>
+  <text x="776" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">La alerta</text>
+  <text x="776" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">se quita sola</text>
+  <text x="776" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">en menos de 1 hora</text>
+
+  <rect x="364" y="192" width="150" height="64" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="439" y="221" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">«Marcar como</text>
+  <text x="439" y="238" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">atendida»</text>
+
+  <rect x="538" y="192" width="180" height="64" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="628" y="220" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Queda «Atendida»</text>
+  <text x="628" y="238" fill="#5f6e7d" font-size="12" text-anchor="middle">a su nombre</text>
+
+  <!-- Leyenda -->
+  <line x1="16" y1="290" x2="840" y2="290" stroke="rgba(44,70,96,0.12)" stroke-width="1"/>
+  <rect x="16" y="304" width="28" height="14" rx="7" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="52" y="315" fill="#5f6e7d" font-size="12">Inicio o fin</text>
+  <rect x="148.8" y="304" width="28" height="14" rx="2" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="184.8" y="315" fill="#5f6e7d" font-size="12">Lo que usted hace</text>
+  <line x1="311.1" y1="311" x2="339.1" y2="311" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#alertas-flecha-acento)"/>
+  <text x="347.1" y="315" fill="#5f6e7d" font-size="12">Camino esperado</text>
+</svg>
+<!-- /diagrama:svg -->
+  </div>
+  <span class="deslizar">Deslice el diagrama hacia los lados para verlo completo.</span>
+  <figcaption>Una alerta es un aviso del sistema sobre algo que usted tiene pendiente. La mayoría se quita sola cuando usted hace lo que pide.</figcaption>
+</figure>
+
+<h2>Antes de empezar</h2>
+<ul class="requisitos">
+  <li>Haber entrado al sistema con su cuenta (guía <a href="iniciar-sesion.html">1</a>).</li>
+  <li>Cada rol recibe sus propias alertas. Las imágenes muestran las del <strong>personal del establecimiento</strong>; con otro rol, los pasos son los mismos.</li>
+</ul>
+
+<h2>Paso a paso</h2>
+<ol class="pasos">
+  <li>
+    <strong>Fíjese en la campana</strong>
+    <p>Arriba a la derecha, junto a la fecha, está la campana. El número dice cuántas alertas activas tiene. Si alguna es <em>Crítica</em>, el número se ve en rojo.</p>
+    <figure class="captura" style="max-width:520px">
+      <img src="../capturas/alertas/50-campana.png" alt="Parte de arriba a la derecha de la pantalla: la fecha Martes, 15 de diciembre de 2026 y, a su lado, la campana con el número 2 en rojo">
+    </figure>
+    <p>En <span class="ui">Inicio</span>, la tarjeta <span class="ui">Alertas</span> también las cuenta y muestra la más importante.</p>
+  </li>
+  <li>
+    <strong>Abra <span class="ui">Alertas</span></strong>
+    <p>Haga clic en la campana, en <span class="ui">Alertas</span> del menú de la izquierda o en <span class="ui">Ver alertas</span> de la tarjeta de <span class="ui">Inicio</span>. Debajo del título se ve el resumen, por ejemplo <em>«Activas: 2 críticas.»</em></p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/alertas/51-alertas.png" alt="Página Alertas: Activas: 2 críticas. Filtros Activas, Todos los tipos y Todas las severidades. Una tabla con columnas Severidad, Alerta, Periodo, Generada y Estado. Dos alertas Crítica, Reporte sin enviar: CS-1201 Centro de Salud San Marcos no envió el reporte de noviembre de 2026; la fecha límite fue el 10/12/2026, y otra igual de octubre de 2026. Las dos están Activa y tienen los botones Ver y Marcar como atendida">
+        <span class="marca" style="left:64.6%;top:21%">1</span>
+        <span class="marca" style="left:20.8%;top:38.6%">2</span>
+        <span class="marca" style="left:85.1%;top:29.7%">3</span>
+        <span class="marca" style="left:92.4%;top:29.7%">4</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span>Los filtros: estado, tipo y severidad (paso 6).</span></li>
+      <li><span class="n">2</span><span>La severidad: qué tan urgente es.</span></li>
+      <li><span class="n">3</span><span><span class="ui">Ver</span>: lo lleva a donde se resuelve (paso 4).</span></li>
+      <li><span class="n">4</span><span><span class="ui">Marcar como atendida</span> (paso 5).</span></li>
+    </ol>
+  </li>
+  <li>
+    <strong>Lea la alerta</strong>
+    <p>Cada fila dice la <strong>severidad</strong> (<em>Crítica</em>, <em>Advertencia</em> o <em>Informativa</em>), el título, qué pasa, de qué mes es y cuándo se generó.</p>
+    <p>El personal del establecimiento recibe estas dos:</p>
+    <ul>
+      <li><em>Fecha límite próxima</em> (Informativa): faltan 3 días o menos para la fecha límite y su reporte del mes todavía no se ha enviado.</li>
+      <li><em>Reporte sin enviar</em> (Crítica): ya pasó la fecha límite y su reporte del mes no se envió.</li>
+    </ul>
+  </li>
+  <li>
+    <strong>Presione <span class="ui">Ver</span> y haga lo que pide</strong>
+    <p><span class="ui">Ver</span> lo lleva a donde se resuelve. Para el personal del establecimiento, abre <span class="ui">Registro de producción</span> en el mes de la alerta. Por ejemplo, si el reporte no se ha enviado, termínelo y envíelo (guía <a href="enviar-reporte.html">9</a>).</p>
+    <p>Cuando lo resuelve, <strong>la alerta se quita sola</strong> en menos de una hora: el sistema la revisa cada hora y la pasa a <em>Descartada</em>. Una alerta <em>Reporte sin enviar</em> también se quita cuando la DDRISS cierra el mes.</p>
+  </li>
+  <li>
+    <strong>Si la resolvió de otra forma, márquela como atendida</strong>
+    <p>Por ejemplo, si ya habló con la DDRISS. Presione <span class="ui">Marcar como atendida</span>. El sistema le pide confirmar:</p>
+    <figure class="captura" style="max-width:432px">
+      <img src="../capturas/alertas/52-marcar-atendida.png" alt="Ventana ¿Marcar como atendida «Reporte sin enviar»? La alerta quedará como atendida a su nombre y no se puede deshacer. Debajo, el texto de la alerta y los botones Cancelar y Marcar como atendida">
+    </figure>
+    <p>Presione <span class="ui">Marcar como atendida</span>. Arriba a la derecha aparece <em>«Alerta marcada como atendida.»</em> y la alerta sale de la lista de activas. <strong>No se puede deshacer.</strong></p>
+  </li>
+  <li>
+    <strong>Use los filtros para ver otras alertas</strong>
+    <p>La página muestra primero las <em>Activas</em>. En el primer filtro puede elegir <em>Atendidas</em>, <em>Descartadas</em> o <em>Todas</em>. En las atendidas, la columna <em>Estado</em> dice quién la atendió y cuándo. También puede filtrar por tipo y por severidad. Para volver a la lista inicial, presione <span class="ui">Limpiar filtros</span>.</p>
+  </li>
+</ol>
+<div class="aviso nota">
+  <span class="t">Con otros roles</span>
+  <p>La DDRISS, Epidemiología y la administración reciben otras alertas, por ejemplo de reportes sin revisar o de cobertura bajo la meta. <span class="ui">Ver</span> lleva a cada rol a la pantalla donde puede resolverla. Si su rol no puede marcar alertas como atendidas, no verá ese botón.</p>
+</div>
+
+<h2>Si algo sale mal</h2>
+<div class="problemas">
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">Usted</span><p>Ya envió el reporte, pero la alerta sigue.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Espere: el sistema revisa las alertas cada hora y la quitará sola. Si sigue después de una hora, revise en <span class="ui">Mis reportes</span> que el reporte diga <em>Enviado</em>.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">Usted</span><p>Presiona <span class="ui">Ver</span> en una alerta <em>Reporte sin enviar</em> y el sistema abre otro mes.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Ese mes pasó su fecha límite sin que se creara el reporte, y el sistema ya no deja crearlo. Comuníquese con la DDRISS. La alerta se quita cuando la DDRISS cierre el mes; después de hablar con la DDRISS, puede marcarla como atendida (paso 5).</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>La alerta ya no está activa.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Alguien más la atendió o el sistema la quitó mientras usted la veía. No tiene que hacer nada: la lista se actualiza sola.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>No hay alertas activas. · No tiene alertas activas.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>No tiene nada pendiente. Para ver las anteriores, elija <em>Todas</em> en el primer filtro.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>No hay alertas con estos filtros.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Ninguna alerta cumple lo que eligió. Presione <span class="ui">Limpiar filtros</span>.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>No se pudieron cargar las alertas: …</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Presione <span class="ui">Reintentar</span>. Si sigue, revise su conexión a internet y recargue la página.</p></div>
+  </div>
+</div>
+</main>
+<script src="../assets/js/indice.js"></script>
+<script src="../assets/js/manual.js"></script>
+</body>
+</html>

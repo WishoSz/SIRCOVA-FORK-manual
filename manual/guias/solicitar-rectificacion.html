@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solicitar una rectificación · Manual de SIRCOVA</title>
+<link rel="icon" href="../assets/img/sircova.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/manual.css">
+</head>
+<body data-raiz="../" data-tipo="tarea" data-id="solicitar-rectificacion">
+<main>
+<!-- Capturas: node _herramientas/guiones/11-13-despues-de-enviar.mjs (desde manual/) -->
+<h2>El proceso de un vistazo</h2>
+<figure class="diagrama">
+  <div class="lienzo">
+<!-- diagrama:svg -->
+<svg viewBox="0 0 856 456" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="solicitar-rectificacion-title solicitar-rectificacion-desc" font-family="'IBM Plex Sans', system-ui, sans-serif">
+  <title id="solicitar-rectificacion-title">Solicitar una rectificación</title>
+  <desc id="solicitar-rectificacion-desc">Usted elige el mes cerrado en Mis reportes con Solicitar rectificación, escribe la justificación, cambia las cantidades que están mal y presiona Enviar solicitud y luego Enviar. La solicitud queda Pendiente hasta que la DDRISS decide. Si la aprueba, los cambios se aplican al reporte y la solicitud queda Aplicada. Si la rechaza, queda Rechazada con el motivo.</desc>
+  <defs>
+    <marker id="solicitar-rectificacion-flecha" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5f6e7d"/></marker>
+    <marker id="solicitar-rectificacion-flecha-acento" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6fa6"/></marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#ffffff"/>
+
+  <!-- Flechas (antes que los nodos) -->
+  <path d="M188 88 L212 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#solicitar-rectificacion-flecha)"/>
+  <path d="M382 88 L406 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#solicitar-rectificacion-flecha)"/>
+  <path d="M576 88 L600 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#solicitar-rectificacion-flecha)"/>
+  <path d="M720 124 L720 184" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#solicitar-rectificacion-flecha)"/>
+  <path d="M650 232 L560 232" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#solicitar-rectificacion-flecha-acento)"/>
+  <path d="M720 280 L720 320" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#solicitar-rectificacion-flecha)"/>
+
+  <!-- Etiquetas de flechas y notas -->
+  <rect x="574.1" y="208" width="61.800000000000004" height="16" rx="2" fill="#ffffff"/>
+  <text x="605" y="220" fill="#2f6fa6" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">APRUEBA</text>
+  <rect x="731.1" y="292" width="61.800000000000004" height="16" rx="2" fill="#ffffff"/>
+  <text x="762" y="304" fill="#5f6e7d" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">RECHAZA</text>
+  
+
+  <!-- Nodos -->
+  <rect x="16" y="52" width="172" height="72" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="102" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Elija el mes</text>
+  <text x="102" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">cerrado</text>
+  <text x="102" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">Solicitar rectificación</text>
+
+  <rect x="212" y="52" width="170" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="297" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Escriba la</text>
+  <text x="297" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">justificación</text>
+  <text x="297" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">qué está mal y por qué</text>
+
+  <rect x="406" y="52" width="170" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="491" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Cambie las</text>
+  <text x="491" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">cantidades</text>
+  <text x="491" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">solo las que están mal</text>
+
+  <rect x="600" y="52" width="240" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="720" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Presione «Enviar</text>
+  <text x="720" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">solicitud» y «Enviar»</text>
+  <text x="720" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">queda «Pendiente»</text>
+
+  <polygon points="720,184 790,232 720,280 650,232" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="720" y="229" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">La DDRISS</text>
+  <text x="720" y="246" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">decide</text>
+
+  <rect x="340" y="196" width="220" height="72" rx="20" fill="rgba(90,160,208,0.12)" stroke="#2f6fa6" stroke-width="1.4"/>
+  <text x="450" y="220" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Aplicada</text>
+  <text x="450" y="238" fill="#5f6e7d" font-size="12" text-anchor="middle">el reporte queda corregido</text>
+  <text x="450" y="254" fill="#5f6e7d" font-size="12" text-anchor="middle">y sigue cerrado</text>
+
+  <rect x="630" y="320" width="180" height="64" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="720" y="348" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Rechazada</text>
+  <text x="720" y="366" fill="#5f6e7d" font-size="12" text-anchor="middle">lea el motivo</text>
+
+  <!-- Leyenda -->
+  <line x1="16" y1="416" x2="840" y2="416" stroke="rgba(44,70,96,0.12)" stroke-width="1"/>
+  <rect x="16" y="430" width="28" height="14" rx="7" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="52" y="441" fill="#5f6e7d" font-size="12">Inicio o fin</text>
+  <rect x="148.8" y="430" width="28" height="14" rx="2" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="184.8" y="441" fill="#5f6e7d" font-size="12">Lo que usted hace</text>
+  <polygon points="315.1,437 329.1,430 343.1,437 329.1,444" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="351.1" y="441" fill="#5f6e7d" font-size="12">Lo que decide la DDRISS</text>
+  <line x1="512.8000000000001" y1="437" x2="540.8000000000001" y2="437" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#solicitar-rectificacion-flecha-acento)"/>
+  <text x="548.8000000000001" y="441" fill="#5f6e7d" font-size="12">Camino esperado</text>
+</svg>
+<!-- /diagrama:svg -->
+  </div>
+  <span class="deslizar">Deslice el diagrama hacia los lados para verlo completo.</span>
+  <figcaption>Una rectificación corrige un reporte de un mes ya cerrado. Usted la pide y la DDRISS decide: si la aprueba, el reporte queda con las cantidades nuevas y sigue cerrado.</figcaption>
+</figure>
+
+<h2>Antes de empezar</h2>
+<ul class="requisitos">
+  <li>El reporte del mes está <strong>Cerrado</strong>: así lo dice <span class="ui">Mis reportes</span> (guía <a href="mis-reportes.html">11</a>). Si todavía no está cerrado, no se puede rectificar.</li>
+  <li>Su <strong>registro de vacunación</strong> a mano, con las cantidades correctas y de dónde salen.</li>
+  <li>Cada reporte puede tener <strong>una sola solicitud pendiente</strong>. Si ya pidió una, espere a que la DDRISS la resuelva.</li>
+</ul>
+
+<h2>Paso a paso</h2>
+<ol class="pasos">
+  <li>
+    <strong>Abra la solicitud del mes</strong>
+    <p>En <span class="ui">Mis reportes</span>, en la fila del mes cerrado, presione <span class="ui">Solicitar rectificación</span>.</p>
+    <p>También puede entrar a <span class="ui">Rectificaciones</span> en el menú de la izquierda y presionar <span class="ui">Nueva solicitud</span>. Se abre la lista de sus reportes cerrados, con el texto <em>«Elija el reporte cerrado que quiere corregir.»</em>: presione <span class="ui">Solicitar</span> en el mes que quiere corregir.</p>
+  </li>
+  <li>
+    <strong>Escriba la justificación</strong>
+    <p>Se abre <em>Nueva solicitud de rectificación</em>, con el nombre de su establecimiento y el mes. En <span class="ui">Justificación</span> explique <strong>qué está mal y de dónde salen los datos correctos</strong>. Puede escribir hasta 1000 letras; el contador de abajo a la derecha le dice cuántas lleva.</p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/rectificaciones/40-nueva-solicitud.png" alt="Nueva solicitud de rectificación, Centro de Salud San Marcos · Julio de 2026. Un aviso: Cambie las cantidades que están mal; las casillas cambiadas se resaltan. El reporte sigue cerrado y sin cambios hasta que la DDRISS autorice la rectificación. Debajo, el campo Justificación vacío con el texto de ayuda Qué está mal y de dónde salen los datos correctos, el contador 0/1000 y el botón de la vacuna Hexavalente">
+        <span class="marca" style="left:95.9%;top:63.3%">1</span>
+        <span class="marca" style="left:11.4%;top:89.9%">2</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span>El campo <span class="ui">Justificación</span>.</span></li>
+      <li><span class="n">2</span><span>Las vacunas del reporte, una por botón.</span></li>
+    </ol>
+    <p>Por ejemplo: <em>«En el registro diario de julio hay 2 dosis más de Hexavalente (primera dosis) que no se pasaron al reporte.»</em></p>
+  </li>
+  <li>
+    <strong>Cambie solo las cantidades que están mal</strong>
+    <p>Haga clic en el botón de la vacuna. Se ven sus tarjetas con las cantidades que tiene el reporte. Borre la cantidad equivocada y escriba la correcta. La casilla cambiada se pone <strong>amarilla</strong>, el botón de la vacuna muestra cuántas cambió y, abajo, la tabla <em>Cambios</em> muestra cada cambio:</p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/rectificaciones/42-cambio.png" alt="La vacuna Hexavalente con el número 1 en amarillo en su botón. En la tarjeta A, la casilla de Primera dosis dice 134 y está amarilla; Segunda dosis 130 y Tercera dosis 124, sin cambios. Debajo, la tarjeta B con la fila Otros municipios. Más abajo, Cambios (1): una tabla con Vacuna Hexavalente, Dosis Primera dosis, Procedencia San Marcos, Combinación menor de 1 año, Anterior 132, Nuevo 134, Diferencia +2. Debajo, en rojo, Cambie al menos una cantidad, y los botones Cancelar y Enviar solicitud">
+        <span class="marca" style="left:14%;top:3.6%">1</span>
+        <span class="marca" style="left:69.2%;top:24.7%">2</span>
+        <span class="marca" style="left:12.7%;top:77.8%">3</span>
+        <span class="marca" style="left:94.3%;top:92.4%">4</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span>Cuántas casillas cambió en esa vacuna.</span></li>
+      <li><span class="n">2</span><span>La casilla cambiada, en amarillo.</span></li>
+      <li><span class="n">3</span><span><em>Cambios</em>: la cantidad anterior, la nueva y la diferencia.</span></li>
+      <li><span class="n">4</span><span><span class="ui">Enviar solicitud</span>.</span></li>
+    </ol>
+    <p>Si cambió una casilla por error, escriba otra vez la cantidad que tenía: el cambio desaparece de la tabla.</p>
+    <div class="aviso nota">
+      <span class="t">El mensaje en rojo de la imagen</span>
+      <p><em>«Cambie al menos una cantidad.»</em> quedó de un intento anterior, cuando se presionó <span class="ui">Enviar solicitud</span> sin cambios. Los mensajes en rojo se actualizan cada vez que presiona <span class="ui">Enviar solicitud</span>.</p>
+    </div>
+  </li>
+  <li>
+    <strong>Presione <span class="ui">Enviar solicitud</span> y confirme</strong>
+    <p>Si falta algo, el sistema lo dice en rojo y no envía. Por ejemplo, sin justificación:</p>
+    <figure class="captura">
+      <img src="../capturas/rectificaciones/41-faltan-datos.png" alt="El campo Justificación vacío, con borde rojo y debajo el mensaje en rojo Escriba la justificación">
+    </figure>
+    <p>Si todo está bien, el sistema le muestra los cambios para que los revise:</p>
+    <figure class="captura" style="max-width:816px">
+      <img src="../capturas/rectificaciones/43-confirmar.png" alt="Ventana ¿Enviar la solicitud de rectificación? Se pide cambiar 1 celda del reporte de Centro de Salud San Marcos. La DDRISS la revisa antes de aplicarla. Una tabla con el cambio de Hexavalente, Primera dosis, de 132 a 134, diferencia +2. Botones Cancelar y Enviar">
+    </figure>
+    <p>Revise que los números estén bien y presione <span class="ui">Enviar</span>. Si quiere cambiar algo, presione <span class="ui">Cancelar</span>.</p>
+  </li>
+  <li>
+    <strong>Listo: la solicitud queda <em>Pendiente</em></strong>
+    <p>Aparece arriba a la derecha <em>«Solicitud de rectificación enviada.»</em> y se abre la solicitud:</p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/rectificaciones/44-detalle.png" alt="Página Rectificación de julio de 2026, Centro de Salud San Marcos, con la etiqueta amarilla Pendiente. Solicitada por el personal del establecimiento el 15/12/2026 a las 00:19. Reporte CS-1201 · Julio de 2026. La justificación. Solicitudes del establecimiento en diciembre de 2026: 1. Cambios (1) con el cambio de Hexavalente de 132 a 134. Arriba, el enlace Volver a las solicitudes">
+        <span class="marca" style="left:90.1%;top:21.4%">1</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span>El estado de la solicitud: <em>Pendiente</em>.</span></li>
+    </ol>
+    <p>Mientras la DDRISS no la resuelva, el reporte sigue <strong>cerrado y sin cambios</strong>.</p>
+  </li>
+  <li>
+    <strong>Siga su solicitud en <span class="ui">Rectificaciones</span></strong>
+    <p>En el menú de la izquierda, <span class="ui">Rectificaciones</span> muestra todas las solicitudes de su establecimiento. Presione <span class="ui">Ver</span> para abrir una.</p>
+    <figure class="captura">
+      <img src="../capturas/rectificaciones/45-lista.png" alt="Página Solicitudes de rectificación: Correcciones pedidas a reportes ya cerrados. Botón Nueva solicitud y filtro Todos los estados. Una tabla con dos solicitudes Pendiente del Centro de Salud San Marcos, de julio y agosto de 2026, con quién las pidió, la fecha, 1 celda cada una y el botón Ver">
+    </figure>
+    <p>El estado le dice qué pasó:</p>
+    <ul>
+      <li><em>Pendiente</em>: la DDRISS todavía no la revisa.</li>
+      <li><em>Aplicada</em>: la DDRISS la aprobó y el reporte ya tiene las cantidades nuevas. Sigue <em>Cerrado</em>.</li>
+      <li><em>Rechazada</em>: la DDRISS no la aprobó. Abra la solicitud y lea el motivo en <em>Comentario de la resolución</em>.</li>
+    </ul>
+    <p>En las solicitudes resueltas, <em>Resuelta por</em> dice quién la resolvió y cuándo. El filtro de estados también tiene <em>Autorizada</em>; las solicitudes que la DDRISS aprueba quedan como <em>Aplicada</em>.</p>
+  </li>
+</ol>
+<div class="aviso importante">
+  <span class="t">Una solicitud enviada no se puede cambiar</span>
+  <p>Si se equivocó, comuníquese con la DDRISS para que la rechace. Después puede enviar una nueva.</p>
+</div>
+<div class="aviso nota">
+  <span class="t">Si su establecimiento pide muchas en un mes</span>
+  <p>A partir de la quinta solicitud en el mismo mes, el sistema avisa antes de enviar, por ejemplo: <em>«El establecimiento lleva 4 solicitudes de rectificación en diciembre; esta será la 5.ª»</em>. Puede enviarla igual.</p>
+</div>
+
+<h2>Si algo sale mal</h2>
+<div class="problemas">
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Escriba la justificación.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Escriba en <span class="ui">Justificación</span> qué está mal y de dónde salen los datos correctos.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Cambie al menos una cantidad.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Cambie la cantidad que está mal. Si ya la cambió y la tabla <em>Cambios</em> la muestra, presione <span class="ui">Enviar solicitud</span> otra vez.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>…: Escriba 0 para dejarla en cero.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Dejó vacía una casilla que tenía cantidad. Escriba 0 si no hubo dosis, o la cantidad que tenía.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>…: Escriba un número entero, de 0 en adelante.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Una casilla tiene letras, decimales o un número negativo. Escriba solo números enteros.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>El reporte ya tiene una solicitud de rectificación pendiente.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Ya hay una solicitud de ese mes esperando a la DDRISS. Presione <span class="ui">Recargar</span>. Puede verla con <span class="ui">Ver solicitud</span> en <span class="ui">Mis reportes</span>. Si necesita cambiar algo más, espere a que la resuelvan.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Solo se rectifican reportes cerrados. · Este reporte no está cerrado: solo se rectifican reportes cerrados.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>El mes todavía no está cerrado. Si el reporte está en <em>Borrador</em>, corríjalo en <span class="ui">Registro de producción</span> (guía <a href="capturar-produccion.html">6</a>). Si ya lo envió, comuníquese con la DDRISS.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>El reporte cambió desde que lo abrió; recárguelo.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>La DDRISS cambió el reporte mientras usted escribía. Presione <span class="ui">Recargar</span>, revise las cantidades y vuelva a escribir sus cambios si se borraron.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>La celda … ya tiene esa cantidad.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Escribió la misma cantidad que ya tiene el reporte. Esa casilla no necesita corrección.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Hay cambios sin guardar. Si sale ahora, se pierden la justificación y las cantidades que cambió.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Salió de la página antes de enviar. Presione <span class="ui">Seguir editando</span> para volver y terminar, o <span class="ui">Salir sin guardar</span> si no quiere enviarla.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>No hay reportes cerrados.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Su establecimiento no tiene meses cerrados todavía. Solo se rectifican meses que la DDRISS ya cerró.</p></div>
+  </div>
+</div>
+</main>
+<script src="../assets/js/indice.js"></script>
+<script src="../assets/js/manual.js"></script>
+</body>
+</html>

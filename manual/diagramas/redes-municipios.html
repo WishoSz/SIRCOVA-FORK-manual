@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestionar las redes de municipios · diagrama</title>
+  <!-- Fuente del diagrama de la guía guias/redes-municipios.html. Colores de SIRCOVA (PLAN.md, sección 9).
+       Sin fuentes externas: IBM Plex Sans la pone la página del manual (aquí cae a la del sistema).
+       Para actualizar la guía: node _herramientas/insertar-diagramas.js -->
+  <style>
+    body { margin: 0; padding: 32px; background: #f5f8fb; font-family: "IBM Plex Sans", system-ui, sans-serif; }
+    .lienzo { max-width: 920px; margin: 0 auto; background: #fff; border: 1px solid #e0e7ef; border-radius: 12px; padding: 16px; }
+    svg { display: block; width: 100%; height: auto; }
+  </style>
+</head>
+<body>
+<div class="lienzo">
+<!-- diagrama:svg -->
+<svg viewBox="0 0 856 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="redes-municipios-title redes-municipios-desc" font-family="'IBM Plex Sans', system-ui, sans-serif">
+  <title id="redes-municipios-title">Gestionar las redes de municipios</title>
+  <desc id="redes-municipios-desc">Usted abre Administración, Redes. Si la red no existe, presiona Nueva red, escribe su nombre y marca sus municipios. Si ya existe, presiona los tres puntos de su fila y Editar para cambiar sus municipios o sus trazadoras. Al guardar, la red se puede elegir en Indicadores. Cada municipio puede estar en una sola red.</desc>
+  <defs>
+    <marker id="redes-municipios-flecha" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5f6e7d"/></marker>
+    <marker id="redes-municipios-flecha-acento" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6fa6"/></marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#ffffff"/>
+
+  <!-- Flechas (antes que los nodos) -->
+  <path d="M156 88 L174 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#redes-municipios-flecha)"/>
+  <path d="M306 88 L336 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#redes-municipios-flecha)"/>
+  <path d="M240 136 L240 208 Q240 216 248 216 L336 216" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#redes-municipios-flecha)"/>
+  <path d="M486 88 L510 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#redes-municipios-flecha)"/>
+  <path d="M486 216 L510 216" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#redes-municipios-flecha)"/>
+  <path d="M670 88 L694 88" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#redes-municipios-flecha-acento)"/>
+  <path d="M670 216 L759 216 Q767 216 767 208 L767 124" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#redes-municipios-flecha-acento)"/>
+
+  <!-- Etiquetas de flechas y notas -->
+  <rect x="308.6" y="64" width="24.8" height="16" rx="2" fill="#ffffff"/>
+  <text x="321" y="76" fill="#5f6e7d" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">NO</text>
+  <rect x="275.6" y="192" width="24.8" height="16" rx="2" fill="#ffffff"/>
+  <text x="288" y="204" fill="#5f6e7d" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SÍ</text>
+  
+
+  <!-- Nodos -->
+  <rect x="16" y="52" width="140" height="72" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="86" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Abra</text>
+  <text x="86" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Redes</text>
+  <text x="86" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">Administración</text>
+
+  <polygon points="240,40 306,88 240,136 174,88" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="240" y="85" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">¿La red</text>
+  <text x="240" y="102" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">ya existe?</text>
+
+  <rect x="336" y="52" width="150" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="411" y="84" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">«Nueva red»</text>
+  <text x="411" y="102" fill="#5f6e7d" font-size="12" text-anchor="middle">arriba a la derecha</text>
+
+  <rect x="336" y="180" width="150" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="411" y="212" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">⋮ › «Editar»</text>
+  <text x="411" y="230" fill="#5f6e7d" font-size="12" text-anchor="middle">en su fila</text>
+
+  <rect x="510" y="52" width="160" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="590" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Nombre y</text>
+  <text x="590" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">municipios</text>
+  <text x="590" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">marque cada uno</text>
+
+  <rect x="510" y="180" width="160" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="590" y="204" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Cambie</text>
+  <text x="590" y="221" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">municipios</text>
+  <text x="590" y="239" fill="#5f6e7d" font-size="12" text-anchor="middle">o trazadoras</text>
+
+  <rect x="694" y="52" width="146" height="72" rx="20" fill="rgba(90,160,208,0.12)" stroke="#2f6fa6" stroke-width="1.4"/>
+  <text x="767" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Guarde</text>
+  <text x="767" y="94" fill="#5f6e7d" font-size="12" text-anchor="middle">la red sale en</text>
+  <text x="767" y="110" fill="#5f6e7d" font-size="12" text-anchor="middle">Indicadores</text>
+
+  <!-- Leyenda -->
+  <line x1="16" y1="290" x2="840" y2="290" stroke="rgba(44,70,96,0.12)" stroke-width="1"/>
+  <rect x="16" y="304" width="28" height="14" rx="7" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="52" y="315" fill="#5f6e7d" font-size="12">Inicio o fin</text>
+  <rect x="148.8" y="304" width="28" height="14" rx="2" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="184.8" y="315" fill="#5f6e7d" font-size="12">Lo que usted hace</text>
+  <polygon points="315.1,311 329.1,304 343.1,311 329.1,318" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="351.1" y="315" fill="#5f6e7d" font-size="12">Lo que decide usted</text>
+  <line x1="489.20000000000005" y1="311" x2="517.2" y2="311" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#redes-municipios-flecha-acento)"/>
+  <text x="525.2" y="315" fill="#5f6e7d" font-size="12">Camino esperado</text>
+</svg>
+<!-- /diagrama:svg -->
+</div>
+</body>
+</html>

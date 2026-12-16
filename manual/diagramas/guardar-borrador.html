@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guardar el borrador y continuar después · diagrama</title>
+  <!-- Fuente del diagrama de la guía guias/guardar-borrador.html. Colores de SIRCOVA (PLAN.md, sección 9).
+       Sin fuentes externas: IBM Plex Sans la pone la página del manual (aquí cae a la del sistema).
+       Para actualizar la guía: node _herramientas/insertar-diagramas.js -->
+  <style>
+    body { margin: 0; padding: 32px; background: #f5f8fb; font-family: "IBM Plex Sans", system-ui, sans-serif; }
+    .lienzo { max-width: 920px; margin: 0 auto; background: #fff; border: 1px solid #e0e7ef; border-radius: 12px; padding: 16px; }
+    svg { display: block; width: 100%; height: auto; }
+  </style>
+</head>
+<body>
+<div class="lienzo">
+<!-- diagrama:svg -->
+<svg viewBox="0 0 856 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="guardar-borrador-title guardar-borrador-desc" font-family="'IBM Plex Sans', system-ui, sans-serif">
+  <title id="guardar-borrador-title">Guardar el borrador y continuar después</title>
+  <desc id="guardar-borrador-desc">Al escribir cantidades, la barra de abajo dice Cambios sin guardar. Usted presiona Guardar borrador o las teclas Ctrl y S. Si todas las cantidades son números válidos, el sistema guarda y la barra dice Guardado a las y la hora. Si hay casillas en rojo, las corrige y vuelve a guardar. Otro día, entra a Registro de producción o a Mis reportes y sigue donde se quedó.</desc>
+  <defs>
+    <marker id="guardar-borrador-flecha" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5f6e7d"/></marker>
+    <marker id="guardar-borrador-flecha-acento" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6fa6"/></marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#ffffff"/>
+
+  <!-- Flechas (antes que los nodos) -->
+  <path d="M156 88 L180 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#guardar-borrador-flecha)"/>
+  <path d="M350 88 L374 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#guardar-borrador-flecha)"/>
+  <path d="M544 88 L568 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#guardar-borrador-flecha)"/>
+  <path d="M696 88 L720 88" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#guardar-borrador-flecha-acento)"/>
+  <path d="M632 136 L632 192" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#guardar-borrador-flecha)"/>
+  <path d="M552 224 L467 224 Q459 224 459 216 L459 124" fill="none" stroke="#5f6e7d" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#guardar-borrador-flecha)"/>
+  <path d="M236 348 L284 348" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#guardar-borrador-flecha-acento)"/>
+
+  <!-- Etiquetas de flechas y notas -->
+  <rect x="695.6" y="64" width="24.8" height="16" rx="2" fill="#ffffff"/>
+  <text x="708" y="76" fill="#2f6fa6" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SÍ</text>
+  <rect x="635.6" y="156" width="24.8" height="16" rx="2" fill="#ffffff"/>
+  <text x="648" y="168" fill="#5f6e7d" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">NO</text>
+  <text x="16" y="296" fill="#5f6e7d" font-size="12" font-style="italic" text-anchor="start">Para seguir otro día</text>
+
+  <!-- Nodos -->
+  <rect x="16" y="56" width="140" height="64" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="86" y="85" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Escriba</text>
+  <text x="86" y="102" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">cantidades</text>
+
+  <rect x="180" y="56" width="170" height="64" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="265" y="84" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">La barra dice</text>
+  <text x="265" y="102" fill="#5f6e7d" font-size="12" text-anchor="middle">«Cambios sin guardar»</text>
+
+  <rect x="374" y="52" width="170" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="459" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Presione «Guardar</text>
+  <text x="459" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">borrador»</text>
+  <text x="459" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">o las teclas Ctrl + S</text>
+
+  <polygon points="632,40 696,88 632,136 568,88" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="632" y="85" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">¿Cantidades</text>
+  <text x="632" y="102" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">válidas?</text>
+
+  <rect x="720" y="52" width="120" height="72" rx="20" fill="rgba(90,160,208,0.12)" stroke="#2f6fa6" stroke-width="1.4"/>
+  <text x="780" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Queda</text>
+  <text x="780" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">guardado</text>
+  <text x="780" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">la barra lo dice</text>
+
+  <rect x="552" y="192" width="160" height="64" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="632" y="221" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Corrija las</text>
+  <text x="632" y="238" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">casillas en rojo</text>
+
+  <rect x="16" y="312" width="220" height="72" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="126" y="336" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Otro día: Registro de</text>
+  <text x="126" y="353" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">producción</text>
+  <text x="126" y="371" fill="#5f6e7d" font-size="12" text-anchor="middle">o Mis reportes › Abrir</text>
+
+  <rect x="284" y="316" width="180" height="64" rx="20" fill="rgba(90,160,208,0.12)" stroke="#2f6fa6" stroke-width="1.4"/>
+  <text x="374" y="345" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Siga donde</text>
+  <text x="374" y="362" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">se quedó</text>
+
+  <!-- Leyenda -->
+  <line x1="16" y1="400" x2="840" y2="400" stroke="rgba(44,70,96,0.12)" stroke-width="1"/>
+  <rect x="16" y="414" width="28" height="14" rx="7" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="52" y="425" fill="#5f6e7d" font-size="12">Inicio o fin</text>
+  <rect x="148.8" y="414" width="28" height="14" rx="2" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="184.8" y="425" fill="#5f6e7d" font-size="12">Lo que usted hace</text>
+  <polygon points="315.1,421 329.1,414 343.1,421 329.1,428" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="351.1" y="425" fill="#5f6e7d" font-size="12">Lo que revisa el sistema</text>
+  <line x1="518.7" y1="421" x2="546.7" y2="421" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#guardar-borrador-flecha-acento)"/>
+  <text x="554.7" y="425" fill="#5f6e7d" font-size="12">Camino esperado</text>
+  <line x1="669.2" y1="421" x2="697.2" y2="421" stroke="#5f6e7d" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#guardar-borrador-flecha)"/>
+  <text x="705.2" y="425" fill="#5f6e7d" font-size="12">Volver a intentar</text>
+</svg>
+<!-- /diagrama:svg -->
+</div>
+</body>
+</html>

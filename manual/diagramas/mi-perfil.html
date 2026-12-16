@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi perfil y cerrar sesión · diagrama</title>
+  <!-- Fuente del diagrama de la guía guias/mi-perfil.html. Colores de SIRCOVA (PLAN.md, sección 9).
+       Sin fuentes externas: IBM Plex Sans la pone la página del manual (aquí cae a la del sistema).
+       Para actualizar la guía: node _herramientas/insertar-diagramas.js -->
+  <style>
+    body { margin: 0; padding: 32px; background: #f5f8fb; font-family: "IBM Plex Sans", system-ui, sans-serif; }
+    .lienzo { max-width: 920px; margin: 0 auto; background: #fff; border: 1px solid #e0e7ef; border-radius: 12px; padding: 16px; }
+    svg { display: block; width: 100%; height: auto; }
+  </style>
+</head>
+<body>
+<div class="lienzo">
+<!-- diagrama:svg -->
+<svg viewBox="0 0 856 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="mi-perfil-title mi-perfil-desc" font-family="'IBM Plex Sans', system-ui, sans-serif">
+  <title id="mi-perfil-title">Mi perfil y cerrar sesión</title>
+  <desc id="mi-perfil-desc">Desde el menú de su cuenta usted puede abrir Mi perfil, para ver sus datos y su rol, o Cerrar sesión. Si un dato de su perfil está mal, avisa al administrador del sistema. Al cerrar sesión, si hay cambios sin guardar, el sistema le avisa: puede seguir editando y guardar, o salir sin guardar. Si no hay cambios pendientes, vuelve a la pantalla Iniciar sesión.</desc>
+  <defs>
+    <marker id="mi-perfil-flecha" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5f6e7d"/></marker>
+    <marker id="mi-perfil-flecha-acento" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6fa6"/></marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#ffffff"/>
+
+  <!-- Flechas (antes que los nodos) -->
+  <path d="M166 88 L214 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#mi-perfil-flecha)"/>
+  <path d="M364 88 L412 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#mi-perfil-flecha)"/>
+  <path d="M91 124 L91 216 Q91 224 99 224 L214 224" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#mi-perfil-flecha)"/>
+  <path d="M364 224 L412 224" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#mi-perfil-flecha)"/>
+  <path d="M540 224 L700 224" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#mi-perfil-flecha-acento)"/>
+  <path d="M476 272 L476 320" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#mi-perfil-flecha)"/>
+  <path d="M396 352 L297 352 Q289 352 289 344 L289 252" fill="none" stroke="#5f6e7d" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#mi-perfil-flecha)"/>
+
+  <!-- Etiquetas de flechas y notas -->
+  <rect x="607.6" y="200" width="24.8" height="16" rx="2" fill="#ffffff"/>
+  <text x="620" y="212" fill="#2f6fa6" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">NO</text>
+  <rect x="479.6" y="288" width="24.8" height="16" rx="2" fill="#ffffff"/>
+  <text x="492" y="300" fill="#5f6e7d" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SÍ</text>
+  
+
+  <!-- Nodos -->
+  <rect x="16" y="52" width="150" height="72" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="91" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Abra el menú</text>
+  <text x="91" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">de su cuenta</text>
+  <text x="91" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">abajo a la izquierda</text>
+
+  <rect x="214" y="56" width="150" height="64" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="289" y="84" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Mi perfil</text>
+  <text x="289" y="102" fill="#5f6e7d" font-size="12" text-anchor="middle">vea sus datos y su rol</text>
+
+  <rect x="412" y="56" width="200" height="64" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="512" y="84" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Si un dato está mal,</text>
+  <text x="512" y="102" fill="#5f6e7d" font-size="12" text-anchor="middle">avise al administrador</text>
+
+  <rect x="214" y="196" width="150" height="56" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="289" y="229" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Cerrar sesión</text>
+
+  <polygon points="476,176 540,224 476,272 412,224" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="476" y="221" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">¿Cambios sin</text>
+  <text x="476" y="238" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">guardar?</text>
+
+  <rect x="700" y="188" width="140" height="72" rx="20" fill="rgba(90,160,208,0.12)" stroke="#2f6fa6" stroke-width="1.4"/>
+  <text x="770" y="221" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Vuelve a</text>
+  <text x="770" y="238" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Iniciar sesión</text>
+
+  <rect x="396" y="320" width="160" height="64" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="476" y="348" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Guarde sus cambios</text>
+  <text x="476" y="366" fill="#5f6e7d" font-size="12" text-anchor="middle">«Seguir editando»</text>
+
+  <!-- Leyenda -->
+  <line x1="16" y1="404" x2="840" y2="404" stroke="rgba(44,70,96,0.12)" stroke-width="1"/>
+  <rect x="16" y="418" width="28" height="14" rx="7" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="52" y="429" fill="#5f6e7d" font-size="12">Inicio o fin</text>
+  <rect x="148.8" y="418" width="28" height="14" rx="2" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="184.8" y="429" fill="#5f6e7d" font-size="12">Lo que usted hace</text>
+  <polygon points="315.1,425 329.1,418 343.1,425 329.1,432" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="351.1" y="429" fill="#5f6e7d" font-size="12">Lo que revisa el sistema</text>
+  <line x1="518.7" y1="425" x2="546.7" y2="425" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#mi-perfil-flecha-acento)"/>
+  <text x="554.7" y="429" fill="#5f6e7d" font-size="12">Camino esperado</text>
+  <line x1="669.2" y1="425" x2="697.2" y2="425" stroke="#5f6e7d" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#mi-perfil-flecha)"/>
+  <text x="705.2" y="429" fill="#5f6e7d" font-size="12">Volver atrás</text>
+</svg>
+<!-- /diagrama:svg -->
+</div>
+</body>
+</html>

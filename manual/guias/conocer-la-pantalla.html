@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conocer la pantalla principal · Manual de SIRCOVA</title>
+<link rel="icon" href="../assets/img/sircova.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/manual.css">
+</head>
+<body data-raiz="../" data-tipo="tarea" data-id="conocer-la-pantalla">
+<main>
+<!-- Capturas: node _herramientas/guiones/02-04-primeros-pasos.mjs (desde manual/) -->
+<h2>El proceso de un vistazo</h2>
+<figure class="diagrama">
+  <div class="lienzo">
+<!-- diagrama:svg -->
+<svg viewBox="0 0 856 344" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="conocer-la-pantalla-title conocer-la-pantalla-desc" font-family="'IBM Plex Sans', system-ui, sans-serif">
+  <title id="conocer-la-pantalla-title">El ciclo del reporte mensual</title>
+  <desc id="conocer-la-pantalla-desc">El reporte de cada mes pasa por estos estados: Borrador, mientras el establecimiento lo llena; Enviado, cuando llega a la DDRISS; En revisión, mientras la DDRISS lo revisa; Aprobado; y Cerrado, cuando se cierra el mes. Si la DDRISS pide una corrección, el reporte vuelve a Borrador para corregirlo y enviarlo otra vez. Un reporte cerrado solo se corrige con una rectificación autorizada por la DDRISS, y después vuelve a Cerrado.</desc>
+  <defs>
+    <marker id="conocer-la-pantalla-flecha" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5f6e7d"/></marker>
+    <marker id="conocer-la-pantalla-flecha-acento" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6fa6"/></marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#ffffff"/>
+
+  <!-- Flechas (antes que los nodos) -->
+  <path d="M152 88 L188 88" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#conocer-la-pantalla-flecha-acento)"/>
+  <path d="M324 88 L360 88" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#conocer-la-pantalla-flecha-acento)"/>
+  <path d="M496 88 L532 88" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#conocer-la-pantalla-flecha-acento)"/>
+  <path d="M668 88 L704 88" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#conocer-la-pantalla-flecha-acento)"/>
+  <path d="M428 120 L428 196" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#conocer-la-pantalla-flecha)"/>
+  <path d="M340 228 L92 228 Q84 228 84 220 L84 120" fill="none" stroke="#5f6e7d" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#conocer-la-pantalla-flecha)"/>
+  <path d="M750 120 L750 196" fill="none" stroke="#5f6e7d" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#conocer-la-pantalla-flecha)"/>
+  <path d="M794 196 L794 120" fill="none" stroke="#5f6e7d" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#conocer-la-pantalla-flecha)"/>
+
+  <!-- Etiquetas de flechas y notas -->
+  
+  <text x="212" y="250" fill="#5f6e7d" font-size="12" font-style="italic" text-anchor="middle">usted lo corrige y lo envía otra vez</text>
+  <text x="84" y="36" fill="#5f6e7d" font-size="12" font-style="italic" text-anchor="middle">Establecimiento</text>
+  <text x="514" y="36" fill="#5f6e7d" font-size="12" font-style="italic" text-anchor="middle">DDRISS</text>
+  <text x="688" y="160" fill="#5f6e7d" font-size="12" font-style="italic" text-anchor="end">pide y</text>
+  <text x="688" y="175" fill="#5f6e7d" font-size="12" font-style="italic" text-anchor="end">autoriza</text>
+
+  <!-- Nodos -->
+  <rect x="16" y="56" width="136" height="64" rx="14" fill="#f0f4f8" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="84" y="84" fill="#3d5167" font-size="14" font-weight="600" text-anchor="middle">Borrador</text>
+  <text x="84" y="102" fill="#3d5167" font-size="12" text-anchor="middle">lo llena usted</text>
+
+  <rect x="188" y="56" width="136" height="64" rx="14" fill="#e3e6e4" stroke="none" stroke-width="1"/>
+  <text x="256" y="84" fill="#2b3a48" font-size="14" font-weight="600" text-anchor="middle">Enviado</text>
+  <text x="256" y="102" fill="#2b3a48" font-size="12" text-anchor="middle">llegó a la DDRISS</text>
+
+  <rect x="360" y="56" width="136" height="64" rx="14" fill="#b5d4ee" stroke="none" stroke-width="1"/>
+  <text x="428" y="84" fill="#143d63" font-size="14" font-weight="600" text-anchor="middle">En revisión</text>
+  <text x="428" y="102" fill="#143d63" font-size="12" text-anchor="middle">la DDRISS lo revisa</text>
+
+  <rect x="532" y="56" width="136" height="64" rx="14" fill="#7fb2dc" stroke="none" stroke-width="1"/>
+  <text x="600" y="84" fill="#0f2b46" font-size="14" font-weight="600" text-anchor="middle">Aprobado</text>
+  <text x="600" y="102" fill="#0f2b46" font-size="12" text-anchor="middle">la DDRISS lo aprobó</text>
+
+  <rect x="704" y="56" width="136" height="64" rx="14" fill="#2f5f8a" stroke="none" stroke-width="1"/>
+  <text x="772" y="84" fill="#ffffff" font-size="14" font-weight="600" text-anchor="middle">Cerrado</text>
+  <text x="772" y="102" fill="#ffffff" font-size="12" text-anchor="middle">el mes se cerró</text>
+
+  <rect x="340" y="196" width="176" height="64" rx="14" fill="#f6d4bb" stroke="none" stroke-width="1"/>
+  <text x="428" y="225" fill="#6b3311" font-size="14" font-weight="600" text-anchor="middle">Corrección</text>
+  <text x="428" y="242" fill="#6b3311" font-size="14" font-weight="600" text-anchor="middle">solicitada</text>
+
+  <rect x="704" y="196" width="136" height="64" rx="14" fill="#fff5dd" stroke="rgba(122,74,6,0.25)" stroke-width="1"/>
+  <text x="772" y="224" fill="#7a4a06" font-size="14" font-weight="600" text-anchor="middle">Rectificación</text>
+  <text x="772" y="242" fill="#7a4a06" font-size="12" text-anchor="middle">corrección autorizada</text>
+
+  <!-- Leyenda -->
+  <line x1="16" y1="304" x2="840" y2="304" stroke="rgba(44,70,96,0.12)" stroke-width="1"/>
+  <line x1="16" y1="325" x2="44" y2="325" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#conocer-la-pantalla-flecha-acento)"/>
+  <text x="52" y="329" fill="#5f6e7d" font-size="12">Camino de cada mes</text>
+  <line x1="184.2" y1="325" x2="212.2" y2="325" stroke="#5f6e7d" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#conocer-la-pantalla-flecha)"/>
+  <text x="220.2" y="329" fill="#5f6e7d" font-size="12">Corrección o rectificación</text>
+</svg>
+<!-- /diagrama:svg -->
+  </div>
+  <span class="deslizar">Deslice el diagrama hacia los lados para verlo completo.</span>
+  <figcaption>El ciclo del reporte de cada mes. Los colores son los mismos que usa el sistema para mostrar el estado de un reporte.</figcaption>
+</figure>
+
+<h2>Antes de empezar</h2>
+<ul class="requisitos">
+  <li>Haber <strong>iniciado sesión</strong> (guía <a href="iniciar-sesion.html">1</a>).</li>
+</ul>
+<div class="aviso nota">
+  <span class="t">Cada rol ve su propia pantalla de Inicio</span>
+  <p>Las imágenes muestran la del <strong>personal del establecimiento</strong>. Si usted tiene otro rol, el menú y las tarjetas del resumen cambian, pero la barra de arriba, el menú de la izquierda y el botón de su cuenta funcionan igual.</p>
+</div>
+
+<h2>Paso a paso</h2>
+<ol class="pasos">
+  <li>
+    <strong>Conozca las partes de la pantalla</strong>
+    <p>Al entrar, el sistema abre la pantalla de <em>Inicio</em>. Tiene estas partes:</p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/primeros-pasos/10-inicio-partes.png" alt="Pantalla de Inicio del personal del establecimiento. A la izquierda, el menú azul con Inicio, Registro de producción, Mis reportes, Rectificaciones y Alertas, y abajo el botón de la cuenta con el nombre Héctor Fuentes Miranda. Arriba, una barra con el botón para ocultar el menú, la palabra Inicio, la fecha de hoy y una campana con el número 2. Al centro, el saludo Buenas noches, el resumen con cinco tarjetas y los accesos rápidos">
+        <span class="marca" style="left:12.4%;top:10%">1</span>
+        <span class="marca" style="left:18.5%;top:7.4%">2</span>
+        <span class="marca" style="left:25.6%;top:3.5%">3</span>
+        <span class="marca" style="left:78.5%;top:3.5%">4</span>
+        <span class="marca" style="left:97.8%;top:7.6%">5</span>
+        <span class="marca" style="left:26%;top:35.7%">6</span>
+        <span class="marca" style="left:8.3%;top:90.6%">7</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span>El <strong>menú</strong>. Tiene solo las opciones de su rol. La opción en la que usted está se ve resaltada.</span></li>
+      <li><span class="n">2</span><span>El botón para <strong>ocultar o mostrar el menú</strong> (paso 4).</span></li>
+      <li><span class="n">3</span><span>El nombre de la pantalla en la que está.</span></li>
+      <li><span class="n">4</span><span>La fecha de hoy.</span></li>
+      <li><span class="n">5</span><span>La <strong>campana</strong>. El número rojo dice cuántas alertas tiene sin atender. Al presionarla se abre <span class="ui">Alertas</span> (guía <a href="alertas.html">13</a>).</span></li>
+      <li><span class="n">6</span><span>El <strong>resumen</strong> de lo que tiene pendiente (paso 2).</span></li>
+      <li><span class="n">7</span><span>Su nombre y su rol. Aquí se abre el menú de su cuenta, con <span class="ui">Mi perfil</span>, <span class="ui">Cambiar contraseña</span> y <span class="ui">Cerrar sesión</span> (guía <a href="mi-perfil.html">4</a>).</span></li>
+    </ol>
+    <p>Arriba del resumen, el sistema lo saluda con su nombre y su rol.</p>
+  </li>
+  <li>
+    <strong>Lea el resumen</strong>
+    <p>Las tarjetas del resumen le dicen, de un vistazo, cómo va su reporte del mes. Para el personal del establecimiento son estas:</p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/primeros-pasos/11-inicio-resumen.png" alt="Resumen del Inicio. Tarjeta Estado y fecha límite de mi reporte: Octubre de 2026, Borrador, Fecha límite 10/11/2026, venció hace 34 días, en rojo, y el enlace Ir al registro. Tarjeta Validaciones pendientes: 8 errores y 0 advertencias. Tarjeta Alertas: 2, 2 críticas, con la más reciente y el enlace Ver alertas. Tarjeta Cobertura de mi municipio: Sin datos todavía. Tarjeta Tendencia mensual: Sin datos todavía. Abajo, Accesos rápidos con Registro de producción, Mis reportes, Rectificaciones y Alertas">
+        <span class="marca" style="left:24.5%;top:13.6%">1</span>
+        <span class="marca" style="left:49.2%;top:13.6%">2</span>
+        <span class="marca" style="left:73.8%;top:13.6%">3</span>
+        <span class="marca" style="left:98.5%;top:13.6%">4</span>
+        <span class="marca" style="left:15.6%;top:69.2%">5</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span><strong>Estado y fecha límite de mi reporte</strong>: el mes que tiene pendiente, el estado de su reporte (o <em>Sin crear</em>) y la fecha límite para enviarlo. Si la fecha ya pasó, se ve en rojo. <span class="ui">Ir al registro</span> abre ese reporte.</span></li>
+      <li><span class="n">2</span><span><strong>Validaciones pendientes</strong>: los errores y las advertencias que encontró la última vez que se validó ese reporte (guía <a href="enviar-reporte.html">9</a>).</span></li>
+      <li><span class="n">3</span><span><strong>Alertas</strong>: cuántas alertas tiene y la más reciente. <span class="ui">Ver alertas</span> abre la lista.</span></li>
+      <li><span class="n">4</span><span><strong>Cobertura de mi municipio</strong> y, debajo, <strong>Tendencia mensual</strong>. Por ahora dicen <em>«Sin datos todavía»</em>.</span></li>
+      <li><span class="n">5</span><span><strong>Accesos rápidos</strong>: llevan a las mismas pantallas del menú, con una explicación corta de cada una.</span></li>
+    </ol>
+  </li>
+  <li>
+    <strong>Muévase con el menú</strong>
+    <p>Haga clic en una opción del menú de la izquierda para abrir esa pantalla. Para el personal del establecimiento:</p>
+    <ul>
+      <li><span class="ui">Inicio</span>: esta pantalla.</li>
+      <li><span class="ui">Registro de producción</span>: el reporte del mes (guías <a href="crear-reporte.html">5</a> a <a href="enviar-reporte.html">9</a>).</li>
+      <li><span class="ui">Mis reportes</span>: todos los reportes de su establecimiento y su historial (guía <a href="mis-reportes.html">11</a>).</li>
+      <li><span class="ui">Rectificaciones</span>: las correcciones pedidas a reportes ya cerrados (guía <a href="solicitar-rectificacion.html">12</a>).</li>
+      <li><span class="ui">Alertas</span>: los avisos del sistema (guía <a href="alertas.html">13</a>).</li>
+    </ul>
+  </li>
+  <li>
+    <strong>Oculte el menú si necesita más espacio</strong>
+    <p>Presione el botón de arriba a la izquierda (marca 2 del paso 1). El menú se esconde y el contenido ocupa toda la pantalla. Para que vuelva a aparecer, presione el mismo botón.</p>
+    <figure class="captura" style="max-width:720px">
+      <span class="anotada">
+        <img src="../capturas/primeros-pasos/12-menu-oculto.png" alt="Pantalla de Inicio con el menú de la izquierda escondido. Arriba a la izquierda, el botón para mostrar u ocultar el menú, junto a la palabra Inicio">
+        <span class="marca" style="left:3.6%;top:14.2%">1</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span>El botón para mostrar u ocultar el menú.</span></li>
+    </ol>
+  </li>
+  <li>
+    <strong>Conozca los estados del reporte</strong>
+    <p>Cada reporte mensual pasa por varios <strong>estados</strong>, como muestra el diagrama del inicio de esta guía. El sistema muestra el estado con una etiqueta de color:</p>
+    <ul>
+      <li><strong>Borrador</strong> (gris claro): su establecimiento lo está llenando. Solo en este estado se pueden cambiar las cantidades.</li>
+      <li><strong>Enviado</strong> (gris): ya llegó a la DDRISS y espera que alguien lo revise.</li>
+      <li><strong>En revisión</strong> (celeste): una persona de la DDRISS lo está revisando.</li>
+      <li><strong>Corrección solicitada</strong> (anaranjado): la DDRISS lo devolvió para que usted corrija algo (guía <a href="corregir-reporte-devuelto.html">10</a>).</li>
+      <li><strong>Aprobado</strong> (azul): la DDRISS lo dio por bueno.</li>
+      <li><strong>Cerrado</strong> (azul oscuro): el mes se cerró. Sus datos cuentan en los indicadores y ya no se cambian, salvo con una rectificación (guía <a href="solicitar-rectificacion.html">12</a>).</li>
+      <li><strong>Rectificación</strong> (amarillo): la DDRISS está aplicando una corrección autorizada a un reporte cerrado. Al terminar, vuelve a <em>Cerrado</em>.</li>
+    </ul>
+  </li>
+</ol>
+
+<h2>Si algo sale mal</h2>
+<div class="problemas">
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">Usted</span><p>No ve el menú de la izquierda.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Está oculto. Presione el botón de arriba a la izquierda, junto al nombre de la pantalla (paso 4). En un celular o en una ventana angosta el menú siempre empieza oculto y se abre con ese botón.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">Usted</span><p>En el menú no está una opción que necesita.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>El menú depende de su rol. Revise su rol en <span class="ui">Mi perfil</span> (guía <a href="mi-perfil.html">4</a>). Si cree que su rol no es el correcto, avise al administrador del sistema de su DDRISS.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Una tarjeta del resumen muestra un mensaje en rojo y el enlace <span class="ui">Reintentar</span>.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>No se pudieron traer esos datos, casi siempre por la conexión a internet. Revísela y presione <span class="ui">Reintentar</span>.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Su sesión se cerró por inactividad. Inicie sesión de nuevo.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Pasaron 30 minutos sin usar el sistema. Vuelva a entrar (guía <a href="iniciar-sesion.html">1</a>).</p></div>
+  </div>
+</div>
+</main>
+<script src="../assets/js/indice.js"></script>
+<script src="../assets/js/manual.js"></script>
+</body>
+</html>

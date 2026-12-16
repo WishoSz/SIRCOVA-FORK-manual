@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editar, desactivar y restaurar usuarios · Manual de SIRCOVA</title>
+<link rel="icon" href="../assets/img/sircova.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/manual.css">
+</head>
+<body data-raiz="../" data-tipo="tarea" data-id="editar-usuarios">
+<main>
+<!-- Capturas: node _herramientas/guiones/26-28-usuarios.mjs (desde manual/), fases «registrar» (160), «editar» (165) y «desactivar» (166, 169 y 170) -->
+<h2>El proceso de un vistazo</h2>
+<figure class="diagrama">
+  <div class="lienzo">
+<!-- diagrama:svg -->
+<svg viewBox="0 0 856 370" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="editar-usuarios-title editar-usuarios-desc" font-family="'IBM Plex Sans', system-ui, sans-serif">
+  <title id="editar-usuarios-title">Editar, desactivar y restaurar usuarios</title>
+  <desc id="editar-usuarios-desc">Usted abre Administración, Usuarios, y busca a la persona. Para cambiar sus datos, su establecimiento o su rol, presiona Editar y luego Guardar cambios. Si ya no trabaja, presiona los tres puntos y Desactivar: ya no puede entrar y su historial se conserva. Si regresa, presiona los tres puntos y Restaurar: vuelve a entrar con su contraseña.</desc>
+  <defs>
+    <marker id="editar-usuarios-flecha" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5f6e7d"/></marker>
+    <marker id="editar-usuarios-flecha-acento" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6fa6"/></marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#ffffff"/>
+
+  <!-- Flechas (antes que los nodos) -->
+  <path d="M156 164 L184 164" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#editar-usuarios-flecha)"/>
+  <path d="M250 116 L250 84 Q250 76 258 76 L350 76" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#editar-usuarios-flecha)"/>
+  <path d="M316 164 L350 164" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#editar-usuarios-flecha)"/>
+  <path d="M250 212 L250 244 Q250 252 258 252 L350 252" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#editar-usuarios-flecha)"/>
+  <path d="M540 76 L566 76" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#editar-usuarios-flecha)"/>
+  <path d="M540 164 L566 164" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#editar-usuarios-flecha)"/>
+  <path d="M540 252 L566 252" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#editar-usuarios-flecha)"/>
+
+  <!-- Etiquetas de flechas y notas -->
+  
+  
+
+  <!-- Nodos -->
+  <rect x="16" y="128" width="140" height="72" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="86" y="152" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Abra</text>
+  <text x="86" y="169" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Usuarios</text>
+  <text x="86" y="187" fill="#5f6e7d" font-size="12" text-anchor="middle">busque a la persona</text>
+
+  <polygon points="250,116 316,164 250,212 184,164" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="250" y="161" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">¿Qué</text>
+  <text x="250" y="178" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">necesita?</text>
+
+  <rect x="350" y="40" width="190" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="445" y="64" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">«Editar»</text>
+  <text x="445" y="82" fill="#5f6e7d" font-size="12" text-anchor="middle">datos, establecimiento</text>
+  <text x="445" y="98" fill="#5f6e7d" font-size="12" text-anchor="middle">o rol</text>
+
+  <rect x="350" y="128" width="190" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="445" y="160" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">⋮ › «Desactivar»</text>
+  <text x="445" y="178" fill="#5f6e7d" font-size="12" text-anchor="middle">ya no trabaja aquí</text>
+
+  <rect x="350" y="216" width="190" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="445" y="248" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">⋮ › «Restaurar»</text>
+  <text x="445" y="266" fill="#5f6e7d" font-size="12" text-anchor="middle">vuelve a trabajar</text>
+
+  <rect x="566" y="40" width="190" height="72" rx="20" fill="rgba(90,160,208,0.12)" stroke="#2f6fa6" stroke-width="1.4"/>
+  <text x="661" y="73" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">«Guardar</text>
+  <text x="661" y="90" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">cambios»</text>
+
+  <rect x="566" y="128" width="190" height="72" rx="20" fill="rgba(90,160,208,0.12)" stroke="#2f6fa6" stroke-width="1.4"/>
+  <text x="661" y="160" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Ya no puede entrar</text>
+  <text x="661" y="178" fill="#5f6e7d" font-size="12" text-anchor="middle">su historial se conserva</text>
+
+  <rect x="566" y="216" width="190" height="72" rx="20" fill="rgba(90,160,208,0.12)" stroke="#2f6fa6" stroke-width="1.4"/>
+  <text x="661" y="248" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Vuelve a entrar</text>
+  <text x="661" y="266" fill="#5f6e7d" font-size="12" text-anchor="middle">con su contraseña</text>
+
+  <!-- Leyenda -->
+  <line x1="16" y1="330" x2="840" y2="330" stroke="rgba(44,70,96,0.12)" stroke-width="1"/>
+  <rect x="16" y="344" width="28" height="14" rx="7" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="52" y="355" fill="#5f6e7d" font-size="12">Inicio o fin</text>
+  <rect x="148.8" y="344" width="28" height="14" rx="2" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="184.8" y="355" fill="#5f6e7d" font-size="12">Lo que usted hace</text>
+  <polygon points="315.1,351 329.1,344 343.1,351 329.1,358" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="351.1" y="355" fill="#5f6e7d" font-size="12">Lo que decide usted</text>
+</svg>
+<!-- /diagrama:svg -->
+  </div>
+  <span class="deslizar">Deslice el diagrama hacia los lados para verlo completo.</span>
+  <figcaption>Busque a la persona. Edite sus datos, desactive su cuenta si ya no trabaja, o restáurela si regresa.</figcaption>
+</figure>
+
+<h2>Antes de empezar</h2>
+<ul class="requisitos">
+  <li>Entrar con la cuenta del <strong>Administrador</strong>.</li>
+  <li>Saber que solo ve las cuentas de su DDRISS.</li>
+  <li>Saber que no puede cambiar su propio rol ni desactivar su propia cuenta: eso lo hace otro administrador.</li>
+</ul>
+
+<h2>Paso a paso</h2>
+<ol class="pasos">
+  <li>
+    <strong>Busque a la persona</strong>
+    <p>En el menú de la izquierda, abra <span class="ui">Administración</span> y elija <span class="ui">Usuarios</span>. Use el buscador o los filtros para encontrarla:</p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/administracion/160-usuarios-lista.png" alt="Pantalla Usuarios con el buscador Buscar por nombre o usuario, los filtros Todos los roles, Centro de Salud San Pedro Sacatepéquez y Todos los estados, el botón Limpiar filtros y una tabla con dos cuentas: cs1202, Activa, con los botones Editar y de acciones, y cs1202.anterior, Desactivada, solo con el botón de acciones. Abajo dice Mostrando 1 a 2 de 2 y Filas por página 20">
+        <span class="marca" style="left:24.6%;top:41.5%">1</span>
+        <span class="marca" style="left:40%;top:41.5%">2</span>
+        <span class="marca" style="left:84.6%;top:55.2%">3</span>
+        <span class="marca" style="left:87.5%;top:66.1%">4</span>
+        <span class="marca" style="left:93.1%;top:79%">5</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span>Escriba parte del nombre o del usuario. La lista cambia sola.</span></li>
+      <li><span class="n">2</span><span>Los filtros: por rol, por establecimiento y por estado. En establecimiento, <span class="ui">Sede de la DDRISS</span> muestra al personal sin establecimiento. <span class="ui">Limpiar filtros</span> los quita todos.</span></li>
+      <li><span class="n">3</span><span><span class="ui">Estado</span>: <em>Activa</em>, <em>Desactivada</em> o, además, <em>Bloqueada</em> (guía <a href="desbloquear-cuenta.html">28</a>).</span></li>
+      <li><span class="n">4</span><span><span class="ui">Editar</span>: para cambiar sus datos (paso 2). Solo sale en las cuentas activas.</span></li>
+      <li><span class="n">5</span><span>Los tres puntos: <span class="ui">Desactivar</span> o <span class="ui">Restaurar</span>, según el estado, y las opciones de la guía <a href="desbloquear-cuenta.html">28</a>.</span></li>
+    </ol>
+  </li>
+  <li>
+    <strong>Cambie sus datos, su establecimiento o su rol</strong>
+    <p>En la fila de la persona, presione <span class="ui">Editar</span>:</p>
+    <figure class="captura" style="max-width:752px">
+      <span class="anotada">
+        <img src="../capturas/administracion/165-editar-usuario.png" alt="Formulario Editar usuario de Ana Lucía Pérez Gómez, ana.perez. Datos del empleado: Nombres, Apellidos, CUI (DPI) Registrado con el botón Reemplazar CUI, Cargo Enfermera auxiliar, Correo, Teléfono, Establecimiento Centro de Salud San Pedro Sacatepéquez y Municipio San Pedro Sacatepéquez. Cuenta de acceso: Nombre de usuario ana.perez y Rol Personal del establecimiento. Botones Guardar cambios y Cancelar">
+        <span class="marca" style="left:33.9%;top:16.9%">1</span>
+        <span class="marca" style="left:59.8%;top:39.4%">2</span>
+        <span class="marca" style="left:33.9%;top:44.5%">3</span>
+        <span class="marca" style="left:21.9%;top:59.6%">4</span>
+        <span class="marca" style="left:59.5%;top:80.7%">5</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span>La persona y su usuario. El nombre de usuario no se puede cambiar.</span></li>
+      <li><span class="n">2</span><span>Cambie lo que necesite: nombres, apellidos, cargo, correo o teléfono.</span></li>
+      <li><span class="n">3</span><span>El CUI no se muestra. Si se registró mal, presione <span class="ui">Reemplazar CUI</span> y escriba el correcto.</span></li>
+      <li><span class="n">4</span><span><span class="ui">Establecimiento</span>: si la persona se trasladó. El municipio cambia solo.</span></li>
+      <li><span class="n">5</span><span><span class="ui">Rol</span>: si cambió de puesto. En su propia cuenta no se puede cambiar.</span></li>
+    </ol>
+    <p>Presione <span class="ui">Guardar cambios</span>. El sistema vuelve a la lista y dice, por ejemplo, <em>«Se guardaron los cambios de Ana Lucía Pérez Gómez.»</em> Si no cambió nada, dice <em>«No hay cambios que guardar.»</em></p>
+    <div class="aviso nota"><span class="t">Nota</span><p>Si cambia el rol o el establecimiento, el sistema cierra la sesión que la persona tenga abierta. Ella solo tiene que volver a entrar, con la misma contraseña.</p></div>
+  </li>
+  <li>
+    <strong>Desactive la cuenta de quien ya no trabaja</strong>
+    <p>Cuando una persona deja de trabajar en la DDRISS o en su establecimiento, desactive su cuenta. En su fila, presione los tres puntos y elija <span class="ui">Desactivar</span>:</p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/administracion/166-menu-acciones.png" alt="Fila de Ana Lucía Pérez Gómez, ana.perez, Activa, con el menú de acciones abierto: Desactivar y Restablecer contraseña">
+        <span class="marca" style="left:84.3%;top:45.1%">1</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span><span class="ui">Desactivar</span>. En su propia fila no aparece.</span></li>
+    </ol>
+    <p>El sistema le explica qué pasa:</p>
+    <figure class="captura" style="max-width:412px">
+      <img src="../capturas/administracion/169-desactivar-cuenta.png" alt="Diálogo ¿Desactivar la cuenta ana.perez? No podrá iniciar sesión y su sesión abierta se cerrará. Sus acciones pasadas siguen en la bitácora. Botones Cancelar y Desactivar">
+    </figure>
+    <p>Presione <span class="ui">Desactivar</span>. El sistema dice, por ejemplo, <em>«Se desactivó la cuenta ana.perez.»</em> y la cuenta pasa a <em>Desactivada</em>. Lo que la persona hizo en el sistema no se borra.</p>
+  </li>
+  <li>
+    <strong>Restaure la cuenta si la persona regresa</strong>
+    <p>Busque la cuenta: en el filtro de estado, elija <span class="ui">Desactivadas</span>. En su fila, presione los tres puntos:</p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/administracion/170-restaurar-cuenta.png" alt="Tabla con tres cuentas del Centro de Salud San Pedro Sacatepéquez: cs1202 Activa, cs1202.anterior Desactivada y ana.perez Desactivada, con su menú de acciones abierto y la opción Restaurar">
+        <span class="marca" style="left:77.3%;top:74.7%">1</span>
+        <span class="marca" style="left:84.3%;top:88.5%">2</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span>La cuenta dice <em>Desactivada</em> y no tiene el botón <span class="ui">Editar</span>.</span></li>
+      <li><span class="n">2</span><span><span class="ui">Restaurar</span>.</span></li>
+    </ol>
+    <p>El sistema dice, por ejemplo, <em>«Se restauró la cuenta ana.perez.»</em> La persona entra con la misma contraseña que tenía. Si no la recuerda, restablézcala (guía <a href="desbloquear-cuenta.html">28</a>). Ahora ya puede editar la cuenta, si hace falta.</p>
+  </li>
+</ol>
+
+<h2>Si algo sale mal</h2>
+<div class="problemas">
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">Usted</span><p>No encuentro a la persona.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Presione <span class="ui">Limpiar filtros</span> y búsquela otra vez, por su nombre o por su usuario. Si sigue sin aparecer, no tiene cuenta en su DDRISS: regístrela (guía <a href="registrar-personal.html">26</a>).</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">Usted</span><p>No veo el botón <span class="ui">Editar</span>.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>La cuenta está desactivada. Restáurela primero (paso 4).</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>No puede cambiar su propio rol.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>En su propia cuenta, la lista <span class="ui">Rol</span> está en gris. Pida el cambio a otro administrador de la DDRISS.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Para el rol Personal del establecimiento, el empleado debe tener un establecimiento.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Elija el establecimiento de la persona, o elija otro rol si ahora trabaja en la sede de la DDRISS.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Ya hay un empleado con ese correo.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Ese correo ya es de otra persona. Revise que esté bien escrito o use otro.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Hay cambios sin guardar</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Quiso salir sin guardar. Presione <span class="ui">Seguir editando</span> y luego <span class="ui">Guardar cambios</span>, o <span class="ui">Salir sin guardar</span> si no quiere los cambios.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">Usted</span><p>La persona dice que el sistema la sacó.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Pasa cuando se le cambia el rol o el establecimiento. Pídale que vuelva a entrar con su misma contraseña.</p></div>
+  </div>
+</div>
+</main>
+<script src="../assets/js/indice.js"></script>
+<script src="../assets/js/manual.js"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Consultar y atender las alertas · diagrama</title>
+  <!-- Fuente del diagrama de la guía guias/alertas.html. Colores de SIRCOVA (PLAN.md, sección 9).
+       Sin fuentes externas: IBM Plex Sans la pone la página del manual (aquí cae a la del sistema).
+       Para actualizar la guía: node _herramientas/insertar-diagramas.js -->
+  <style>
+    body { margin: 0; padding: 32px; background: #f5f8fb; font-family: "IBM Plex Sans", system-ui, sans-serif; }
+    .lienzo { max-width: 920px; margin: 0 auto; background: #fff; border: 1px solid #e0e7ef; border-radius: 12px; padding: 16px; }
+    svg { display: block; width: 100%; height: auto; }
+  </style>
+</head>
+<body>
+<div class="lienzo">
+<!-- diagrama:svg -->
+<svg viewBox="0 0 856 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="alertas-title alertas-desc" font-family="'IBM Plex Sans', system-ui, sans-serif">
+  <title id="alertas-title">Consultar y atender las alertas</title>
+  <desc id="alertas-desc">La campana de arriba a la derecha y la tarjeta Alertas de Inicio muestran cuántas alertas activas tiene. Usted abre Alertas, lee el mensaje y presiona Ver para ir a la pantalla donde se resuelve. Al hacer lo que pide la alerta, por ejemplo enviar el reporte, la alerta se quita sola. Si ya resolvió el asunto por otro medio, presiona Marcar como atendida y la alerta queda Atendida a su nombre.</desc>
+  <defs>
+    <marker id="alertas-flecha" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5f6e7d"/></marker>
+    <marker id="alertas-flecha-acento" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6fa6"/></marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#ffffff"/>
+
+  <!-- Flechas (antes que los nodos) -->
+  <path d="M166 88 L190 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#alertas-flecha)"/>
+  <path d="M340 88 L364 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#alertas-flecha)"/>
+  <path d="M514 88 L538 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#alertas-flecha)"/>
+  <path d="M688 88 L712 88" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#alertas-flecha-acento)"/>
+  <path d="M439 120 L439 192" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#alertas-flecha)"/>
+  <path d="M514 224 L538 224" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#alertas-flecha)"/>
+
+  <!-- Etiquetas de flechas y notas -->
+  
+  <text x="430" y="152" fill="#5f6e7d" font-size="12" font-style="italic" text-anchor="end">si ya lo resolvió</text>
+  <text x="430" y="167" fill="#5f6e7d" font-size="12" font-style="italic" text-anchor="end">por otro medio</text>
+
+  <!-- Nodos -->
+  <rect x="16" y="56" width="150" height="64" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="91" y="84" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Vea la campana</text>
+  <text x="91" y="102" fill="#5f6e7d" font-size="12" text-anchor="middle">o la tarjeta Alertas</text>
+
+  <rect x="190" y="56" width="150" height="64" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="265" y="84" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Abra Alertas</text>
+  <text x="265" y="102" fill="#5f6e7d" font-size="12" text-anchor="middle">menú de la izquierda</text>
+
+  <rect x="364" y="56" width="150" height="64" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="439" y="84" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Lea el mensaje</text>
+  <text x="439" y="102" fill="#5f6e7d" font-size="12" text-anchor="middle">y presione «Ver»</text>
+
+  <rect x="538" y="56" width="150" height="64" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="613" y="84" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Haga lo que pide</text>
+  <text x="613" y="102" fill="#5f6e7d" font-size="12" text-anchor="middle">por ejemplo, enviar</text>
+
+  <rect x="712" y="52" width="128" height="72" rx="20" fill="rgba(90,160,208,0.12)" stroke="#2f6fa6" stroke-width="1.4"/>
+  <text x="776" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">La alerta</text>
+  <text x="776" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">se quita sola</text>
+  <text x="776" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">en menos de 1 hora</text>
+
+  <rect x="364" y="192" width="150" height="64" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="439" y="221" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">«Marcar como</text>
+  <text x="439" y="238" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">atendida»</text>
+
+  <rect x="538" y="192" width="180" height="64" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="628" y="220" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Queda «Atendida»</text>
+  <text x="628" y="238" fill="#5f6e7d" font-size="12" text-anchor="middle">a su nombre</text>
+
+  <!-- Leyenda -->
+  <line x1="16" y1="290" x2="840" y2="290" stroke="rgba(44,70,96,0.12)" stroke-width="1"/>
+  <rect x="16" y="304" width="28" height="14" rx="7" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="52" y="315" fill="#5f6e7d" font-size="12">Inicio o fin</text>
+  <rect x="148.8" y="304" width="28" height="14" rx="2" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="184.8" y="315" fill="#5f6e7d" font-size="12">Lo que usted hace</text>
+  <line x1="311.1" y1="311" x2="339.1" y2="311" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#alertas-flecha-acento)"/>
+  <text x="347.1" y="315" fill="#5f6e7d" font-size="12">Camino esperado</text>
+</svg>
+<!-- /diagrama:svg -->
+</div>
+</body>
+</html>

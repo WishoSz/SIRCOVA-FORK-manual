@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gestionar las vacunas y sus dosis · Manual de SIRCOVA</title>
+<link rel="icon" href="../assets/img/sircova.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/manual.css">
+</head>
+<body data-raiz="../" data-tipo="tarea" data-id="vacunas">
+<main>
+<!-- Capturas: node _herramientas/guiones/31-vacunas.mjs (desde manual/), capturas 190 y 192 a 196 (no hay 191) -->
+<h2>El proceso de un vistazo</h2>
+<figure class="diagrama">
+  <div class="lienzo">
+<!-- diagrama:svg -->
+<svg viewBox="0 0 856 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="vacunas-title vacunas-desc" font-family="'IBM Plex Sans', system-ui, sans-serif">
+  <title id="vacunas-title">Gestionar las vacunas y sus dosis</title>
+  <desc id="vacunas-desc">Usted abre Administración, Vacunas. Si la vacuna no existe, presiona Registrar vacuna, escribe su código y su nombre, y agrega sus dosis. Si ya existe, presiona los tres puntos de su fila y Editar para cambiar sus datos o sus dosis. Las vacunas son un catálogo nacional. Una vacuna nueva sale en el formulario del reporte solo cuando se publica su esquema de captura.</desc>
+  <defs>
+    <marker id="vacunas-flecha" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5f6e7d"/></marker>
+    <marker id="vacunas-flecha-acento" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6fa6"/></marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#ffffff"/>
+
+  <!-- Flechas (antes que los nodos) -->
+  <path d="M156 88 L174 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#vacunas-flecha)"/>
+  <path d="M306 88 L336 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#vacunas-flecha)"/>
+  <path d="M240 136 L240 208 Q240 216 248 216 L336 216" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#vacunas-flecha)"/>
+  <path d="M496 88 L518 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#vacunas-flecha)"/>
+  <path d="M496 216 L518 216" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#vacunas-flecha)"/>
+  <path d="M674 88 L696 88" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#vacunas-flecha-acento)"/>
+  <path d="M674 216 L760 216 Q768 216 768 208 L768 124" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#vacunas-flecha-acento)"/>
+
+  <!-- Etiquetas de flechas y notas -->
+  <rect x="308.6" y="64" width="24.8" height="16" rx="2" fill="#ffffff"/>
+  <text x="321" y="76" fill="#5f6e7d" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">NO</text>
+  <rect x="275.6" y="192" width="24.8" height="16" rx="2" fill="#ffffff"/>
+  <text x="288" y="204" fill="#5f6e7d" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SÍ</text>
+  
+
+  <!-- Nodos -->
+  <rect x="16" y="52" width="140" height="72" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="86" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Abra</text>
+  <text x="86" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Vacunas</text>
+  <text x="86" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">Administración</text>
+
+  <polygon points="240,40 306,88 240,136 174,88" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="240" y="85" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">¿Ya</text>
+  <text x="240" y="102" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">existe?</text>
+
+  <rect x="336" y="52" width="160" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="416" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">«Registrar</text>
+  <text x="416" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">vacuna»</text>
+  <text x="416" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">arriba a la derecha</text>
+
+  <rect x="336" y="180" width="160" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="416" y="212" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">⋮ › «Editar»</text>
+  <text x="416" y="230" fill="#5f6e7d" font-size="12" text-anchor="middle">en su fila</text>
+
+  <rect x="518" y="52" width="156" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="596" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Código, nombre</text>
+  <text x="596" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">y dosis</text>
+  <text x="596" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">trazadora si aplica</text>
+
+  <rect x="518" y="180" width="156" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="596" y="204" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Cambie datos</text>
+  <text x="596" y="221" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">o dosis</text>
+  <text x="596" y="239" fill="#5f6e7d" font-size="12" text-anchor="middle">el código es fijo</text>
+
+  <rect x="696" y="52" width="144" height="72" rx="20" fill="rgba(90,160,208,0.12)" stroke="#2f6fa6" stroke-width="1.4"/>
+  <text x="768" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Guarde</text>
+  <text x="768" y="94" fill="#5f6e7d" font-size="12" text-anchor="middle">después publique</text>
+  <text x="768" y="110" fill="#5f6e7d" font-size="12" text-anchor="middle">su esquema</text>
+
+  <!-- Leyenda -->
+  <line x1="16" y1="290" x2="840" y2="290" stroke="rgba(44,70,96,0.12)" stroke-width="1"/>
+  <rect x="16" y="304" width="28" height="14" rx="7" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="52" y="315" fill="#5f6e7d" font-size="12">Inicio o fin</text>
+  <rect x="148.8" y="304" width="28" height="14" rx="2" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="184.8" y="315" fill="#5f6e7d" font-size="12">Lo que usted hace</text>
+  <polygon points="315.1,311 329.1,304 343.1,311 329.1,318" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="351.1" y="315" fill="#5f6e7d" font-size="12">Lo que decide usted</text>
+  <line x1="489.20000000000005" y1="311" x2="517.2" y2="311" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#vacunas-flecha-acento)"/>
+  <text x="525.2" y="315" fill="#5f6e7d" font-size="12">Camino esperado</text>
+</svg>
+<!-- /diagrama:svg -->
+  </div>
+  <span class="deslizar">Deslice el diagrama hacia los lados para verlo completo.</span>
+  <figcaption>Registre la vacuna con sus dosis, o edítela si ya existe. Una vacuna nueva sale en el reporte cuando se publica su esquema de captura.</figcaption>
+</figure>
+
+<h2>Antes de empezar</h2>
+<ul class="requisitos">
+  <li>Entrar con la cuenta del <strong>Administrador</strong> o del <strong>revisor de la DDRISS</strong>.</li>
+  <li>Saber que las vacunas son un <strong>catálogo nacional</strong>: lo que usted cambie aquí aplica a todas las DDRISS.</li>
+  <li>Para una vacuna nueva, tener a la mano sus dosis en orden: primeras dosis, segundas, refuerzos.</li>
+</ul>
+
+<h2>Paso a paso</h2>
+<ol class="pasos">
+  <li>
+    <strong>Abra Vacunas</strong>
+    <p>En el menú de la izquierda, abra <span class="ui">Administración</span> y elija <span class="ui">Vacunas</span>. Para ver solo las que se usan, elija <span class="ui">Activas</span> en el filtro:</p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/administracion/190-vacunas.png" alt="Página Vacunas: la tarjeta Vacunas y dosis, Catálogo nacional: los cambios aplican a todas las DDRISS, con el botón Registrar vacuna; la búsqueda y el filtro Activas; y la tabla con las columnas Orden, Código, Nombre, Dosis, Estado y Acciones. Las primeras filas son Hepatitis B (recién nacido), BCG, Polio, Hexavalente con las dosis D1, D2, D3 y R1, y Rotavirus">
+        <span class="marca" style="left:36.9%;top:39.3%">1</span>
+        <span class="marca" style="left:81.7%;top:35.8%">2</span>
+        <span class="marca" style="left:66.9%;top:87.7%">3</span>
+        <span class="marca" style="left:91.3%;top:87.7%">4</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span>Catálogo nacional: los cambios aplican a todas las DDRISS.</span></li>
+      <li><span class="n">2</span><span><span class="ui">Registrar vacuna</span>: para agregar una (paso 2).</span></li>
+      <li><span class="n">3</span><span>Las dosis activas, en orden. La del círculo con ✓ completa el esquema; las de fondo gris son trazadoras.</span></li>
+      <li><span class="n">4</span><span>Los tres puntos: <span class="ui">Editar</span> y <span class="ui">Desactivar</span> (pasos 3 y 4).</span></li>
+    </ol>
+    <p>El <span class="ui">Orden</span> es el lugar de la vacuna en los informes.</p>
+  </li>
+  <li>
+    <strong>Registre una vacuna nueva</strong>
+    <p>Presione <span class="ui">Registrar vacuna</span>. En la tarjeta <span class="ui">Datos de la vacuna</span>, escriba el código y el nombre:</p>
+    <figure class="captura" style="max-width:752px">
+      <span class="anotada">
+        <img src="../capturas/administracion/193-registrar-vacuna.png" alt="Formulario Registrar vacuna, tarjeta Datos de la vacuna: Catálogo nacional: la vacuna queda para todas las DDRISS. Código MENINGO, con la ayuda Letras sin tildes, números y guion bajo. Se guarda en mayúsculas y no se puede cambiar después; Orden en el informe vacío, con la ayuda Vacío: al final del informe; Nombre Meningococo; y Descripción vacía">
+        <span class="marca" style="left:14.9%;top:42.4%">1</span>
+        <span class="marca" style="left:70.8%;top:42.4%">2</span>
+        <span class="marca" style="left:15.9%;top:64.9%">3</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span><span class="ui">Código</span>: corto, sin tildes ni espacios, como <em>MENINGO</em>. No se puede cambiar después.</span></li>
+      <li><span class="n">2</span><span><span class="ui">Orden en el informe</span>: déjelo vacío para ponerla al final.</span></li>
+      <li><span class="n">3</span><span><span class="ui">Nombre</span>: como lo conoce el personal.</span></li>
+    </ol>
+    <p>Más abajo, en la tarjeta <span class="ui">Dosis</span>, arme la lista de dosis. Presione <span class="ui">Agregar dosis</span> por cada una:</p>
+    <figure class="captura" style="max-width:752px">
+      <span class="anotada">
+        <img src="../capturas/administracion/194-dosis-nueva.png" alt="Tarjeta Dosis de la vacuna nueva con tres dosis: Dosis 1, D1, tipo Dosis, nombre Primera dosis; Dosis 2, D2, con la marca Completa el esquema, tipo Dosis, nombre Segunda dosis y la casilla Trazadora marcada; Dosis 3, R1, tipo Refuerzo, nombre Primer refuerzo. Cada dosis tiene flechas para subir y bajar y un bote de basura. Debajo, los botones Agregar dosis, Registrar vacuna y Cancelar">
+        <span class="marca" style="left:25%;top:26.3%">1</span>
+        <span class="marca" style="left:56.2%;top:26.3%">2</span>
+        <span class="marca" style="left:42.4%;top:44.2%">3</span>
+        <span class="marca" style="left:96.4%;top:51.6%">4</span>
+        <span class="marca" style="left:24.9%;top:81.6%">5</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span>El tipo: <span class="ui">Única</span>, <span class="ui">Dosis</span> o <span class="ui">Refuerzo</span>. El sistema le pone el código (D1, D2, R1…).</span></li>
+      <li><span class="n">2</span><span>El nombre. El sistema sugiere uno, como <em>Primera dosis</em>; puede cambiarlo.</span></li>
+      <li><span class="n">3</span><span><em>Completa el esquema</em>: la calcula el sistema. Es la última dosis que no es refuerzo.</span></li>
+      <li><span class="n">4</span><span><span class="ui">Trazadora</span>: márquela en la dosis que se sigue mes a mes en el 5C. Puede haber más de una.</span></li>
+      <li><span class="n">5</span><span><span class="ui">Agregar dosis</span>: agrega otra al final. Use las flechas para ordenarlas y el bote de basura para quitar una.</span></li>
+    </ol>
+    <p>Presione <span class="ui">Registrar vacuna</span>. El sistema dice <em>«Vacuna MENINGO registrada. Falta crear su esquema de captura para que aparezca en el formulario.»</em></p>
+    <div class="aviso importante"><span class="t">Importante</span><p>La vacuna nueva todavía <strong>no sale en el reporte</strong> del personal. Para que salga, cree y publique su esquema de captura (guía <a href="esquemas-captura.html">33</a>).</p></div>
+  </li>
+  <li>
+    <strong>Edite una vacuna o sus dosis</strong>
+    <p>En la fila de la vacuna, presione los tres puntos y <span class="ui">Editar</span>. Arriba puede cambiar el nombre, el orden en el informe y la descripción, y presionar <span class="ui">Guardar cambios</span>; el código queda fijo. Abajo están sus dosis:</p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/administracion/195-dosis-hexavalente.png" alt="Tarjeta Dosis de la Hexavalente: Cada cambio se guarda al confirmarlo. La dosis que completa el esquema la calcula el sistema. Botón Agregar dosis. Tabla con las columnas Orden, Código, Nombre, Marcas, Estado y Acciones: D1 Primera dosis, D2 Segunda dosis, D3 Tercera dosis con las marcas Completa el esquema y Trazadora, y R1 Primer refuerzo, con su menú abierto: Editar y Desactivar">
+        <span class="marca" style="left:79%;top:12.4%">1</span>
+        <span class="marca" style="left:67.8%;top:63.4%">2</span>
+        <span class="marca" style="left:78.2%;top:87.6%">3</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span><span class="ui">Agregar dosis</span>: la nueva va al final.</span></li>
+      <li><span class="n">2</span><span>Las marcas de cada dosis: <em>Completa el esquema</em> y <em>Trazadora</em>.</span></li>
+      <li><span class="n">3</span><span>El menú de una dosis: <span class="ui">Editar</span> (nombre y trazadora) y <span class="ui">Desactivar</span>.</span></li>
+    </ol>
+    <p>Al presionar <span class="ui">Agregar dosis</span>, elija el tipo; el sistema muestra el código que le dará y sugiere el nombre:</p>
+    <figure class="captura" style="max-width:408px">
+      <span class="anotada">
+        <img src="../capturas/administracion/196-agregar-dosis.png" alt="Diálogo Agregar dosis: La dosis va al final de la vacuna. El código y el orden los genera el sistema. Tipo Refuerzo, Código: R2, Nombre Segundo refuerzo y la casilla Trazadora sin marcar. Botones Cancelar y Guardar">
+        <span class="marca" style="left:18.6%;top:29.1%">1</span>
+        <span class="marca" style="left:28.4%;top:47.7%">2</span>
+        <span class="marca" style="left:33.3%;top:74.2%">3</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span>El tipo de la dosis.</span></li>
+      <li><span class="n">2</span><span>El código que le dará el sistema.</span></li>
+      <li><span class="n">3</span><span>Márquela si es trazadora.</span></li>
+    </ol>
+    <p>Presione <span class="ui">Guardar</span>. El sistema dice, por ejemplo, <em>«Dosis R2 agregada.»</em></p>
+    <div class="aviso nota"><span class="t">Nota</span><p>Los cambios de las dosis se guardan en cuanto usted los confirma; no hace falta presionar <span class="ui">Guardar cambios</span>. Una dosis desactivada no se borra y su código no se vuelve a usar; los reportes anteriores la conservan.</p></div>
+  </li>
+  <li>
+    <strong>Desactive una vacuna que ya no se aplica</strong>
+    <p>En su fila, presione los tres puntos y <span class="ui">Desactivar</span>. El sistema le pide confirmar:</p>
+    <figure class="captura" style="max-width:412px">
+      <img src="../capturas/administracion/192-desactivar-vacuna.png" alt="Diálogo ¿Desactivar la vacuna HEXA · Hexavalente? No se ofrecerá en reportes nuevos; los reportes anteriores la conservan. Botones Cancelar y Desactivar">
+    </figure>
+    <p>Presione <span class="ui">Desactivar</span>. Si se vuelve a aplicar, elija <span class="ui">Inactivas</span> en el filtro, presione los tres puntos y <span class="ui">Reactivar</span>.</p>
+  </li>
+</ol>
+
+<h2>Si algo sale mal</h2>
+<div class="problemas">
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">Usted</span><p>Registré la vacuna, pero el personal no la ve en su reporte.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Falta su esquema de captura. Créelo y publíquelo (guía <a href="esquemas-captura.html">33</a>).</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Una vacuna con dosis única no lleva otras dosis, solo refuerzos.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Si la vacuna tiene una <span class="ui">Única</span>, las demás deben ser <span class="ui">Refuerzo</span>. Si tiene varias dosis, use <span class="ui">Dosis</span> en todas.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Los refuerzos van después de las dosis.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Con las flechas, baje los refuerzos al final de la lista.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Ya hay una vacuna con ese código.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Búsquela con <span class="ui">Todos los estados</span> en el filtro: si está inactiva, reactívela en lugar de registrar otra. Lo mismo si el sistema dice que ya hay una con ese nombre.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>El código de la vacuna debe empezar con una letra y solo puede tener letras sin tildes, números y guion bajo.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Quite los espacios, tildes y guiones. Por ejemplo, <em>HEPB_PED</em> en lugar de <em>Hep B-ped</em>.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>La vacuna ya tiene una dosis con ese nombre.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Cada dosis de una vacuna lleva un nombre distinto. Revise la lista: puede estar inactiva.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">Usted</span><p><span class="ui">Desactivar</span> sale en gris y dice <em>Es la única dosis activa</em>.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Una vacuna conserva al menos una dosis activa. Si ya no se aplica, desactive la vacuna completa (paso 4).</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Hay cambios sin guardar</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Quiso salir del formulario sin guardar. Presione <span class="ui">Seguir editando</span> para volver, o <span class="ui">Salir sin guardar</span> si no quiere los cambios.</p></div>
+  </div>
+</div>
+</main>
+<script src="../assets/js/indice.js"></script>
+<script src="../assets/js/manual.js"></script>
+</body>
+</html>

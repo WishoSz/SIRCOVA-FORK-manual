@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iniciar sesión · Manual de SIRCOVA</title>
+<link rel="icon" href="../assets/img/sircova.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/manual.css">
+</head>
+<body data-raiz="../" data-tipo="tarea" data-id="iniciar-sesion">
+<main>
+<!-- Capturas: node _herramientas/guiones/01-iniciar-sesion.mjs (desde manual/) -->
+<h2>El proceso de un vistazo</h2>
+<figure class="diagrama">
+  <div class="lienzo">
+<!-- diagrama:svg -->
+<svg viewBox="0 0 856 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="iniciar-sesion-title iniciar-sesion-desc" font-family="'IBM Plex Sans', system-ui, sans-serif">
+  <title id="iniciar-sesion-title">Iniciar sesión</title>
+  <desc id="iniciar-sesion-desc">Usted abre SIRCOVA, escribe su usuario y su contraseña y presiona Ingresar. Si los datos son correctos y su cuenta está habilitada, entra a la pantalla de Inicio con el menú de su rol. Si los datos no son correctos, los revisa y vuelve a intentar. Si su cuenta está bloqueada o desactivada, habla con el administrador del sistema.</desc>
+  <defs>
+    <marker id="is-flecha" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5f6e7d"/></marker>
+    <marker id="is-flecha-acento" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6fa6"/></marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#ffffff"/>
+
+  <!-- Flechas (antes que los nodos) -->
+  <line x1="144" y1="88" x2="172" y2="88" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#is-flecha)"/>
+  <line x1="340" y1="88" x2="368" y2="88" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#is-flecha)"/>
+  <line x1="496" y1="88" x2="532" y2="88" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#is-flecha)"/>
+  <line x1="660" y1="88" x2="696" y2="88" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#is-flecha-acento)"/>
+  <line x1="432" y1="136" x2="432" y2="192" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#is-flecha)"/>
+  <line x1="596" y1="136" x2="596" y2="192" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#is-flecha)"/>
+  <!-- Revise sus datos → vuelve a escribir (regreso) -->
+  <path d="M360 224 H264 Q256 224 256 216 V124" fill="none" stroke="#5f6e7d" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#is-flecha)"/>
+
+  <!-- Etiquetas de flechas -->
+  <rect x="502" y="64" width="24" height="16" rx="2" fill="#ffffff"/>
+  <text x="514" y="76" fill="#5f6e7d" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SÍ</text>
+  <rect x="666" y="64" width="24" height="16" rx="2" fill="#ffffff"/>
+  <text x="678" y="76" fill="#2f6fa6" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SÍ</text>
+  <rect x="440" y="156" width="28" height="16" rx="2" fill="#ffffff"/>
+  <text x="454" y="168" fill="#5f6e7d" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">NO</text>
+  <rect x="604" y="156" width="28" height="16" rx="2" fill="#ffffff"/>
+  <text x="618" y="168" fill="#5f6e7d" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">NO</text>
+
+  <!-- Inicio -->
+  <rect x="16" y="60" width="128" height="56" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="80" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Abra SIRCOVA</text>
+
+  <!-- Paso: escribir datos -->
+  <rect x="172" y="52" width="168" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="256" y="80" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Escriba su usuario</text>
+  <text x="256" y="97" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">y su contraseña</text>
+  <text x="256" y="115" fill="#5f6e7d" font-size="12" text-anchor="middle">botón Ingresar</text>
+
+  <!-- Pregunta 1 -->
+  <polygon points="432,40 496,88 432,136 368,88" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="432" y="85" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">¿Datos</text>
+  <text x="432" y="102" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">correctos?</text>
+
+  <!-- Pregunta 2 -->
+  <polygon points="596,40 660,88 596,136 532,88" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="596" y="85" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">¿Cuenta</text>
+  <text x="596" y="102" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">habilitada?</text>
+
+  <!-- Fin: dentro del sistema (foco) -->
+  <rect x="696" y="52" width="144" height="72" rx="20" fill="rgba(90,160,208,0.12)" stroke="#2f6fa6" stroke-width="1.4"/>
+  <text x="768" y="80" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Entra a la</text>
+  <text x="768" y="97" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">pantalla Inicio</text>
+  <text x="768" y="115" fill="#5f6e7d" font-size="12" text-anchor="middle">menú de su rol</text>
+
+  <!-- Paso: revisar datos -->
+  <rect x="360" y="192" width="144" height="64" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="432" y="219" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Revise sus datos</text>
+  <text x="432" y="238" fill="#5f6e7d" font-size="12" text-anchor="middle">y vuelva a intentar</text>
+
+  <!-- Fin: hablar con el administrador -->
+  <rect x="512" y="192" width="168" height="64" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="596" y="214" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Hable con el</text>
+  <text x="596" y="231" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">administrador</text>
+  <text x="596" y="248" fill="#5f6e7d" font-size="12" text-anchor="middle">bloqueada o desactivada</text>
+
+  <!-- Leyenda -->
+  <line x1="16" y1="280" x2="840" y2="280" stroke="rgba(44,70,96,0.12)" stroke-width="1"/>
+  <rect x="16" y="294" width="28" height="14" rx="7" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="52" y="305" fill="#5f6e7d" font-size="12">Inicio o fin</text>
+  <rect x="150" y="294" width="28" height="14" rx="2" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="186" y="305" fill="#5f6e7d" font-size="12">Lo que usted hace</text>
+  <polygon points="320,301 334,294 348,301 334,308" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="356" y="305" fill="#5f6e7d" font-size="12">Lo que revisa el sistema</text>
+  <line x1="532" y1="301" x2="560" y2="301" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#is-flecha-acento)"/>
+  <text x="568" y="305" fill="#5f6e7d" font-size="12">Camino esperado</text>
+  <line x1="696" y1="301" x2="724" y2="301" stroke="#5f6e7d" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#is-flecha)"/>
+  <text x="732" y="305" fill="#5f6e7d" font-size="12">Volver a intentar</text>
+</svg>
+<!-- /diagrama:svg -->
+  </div>
+  <span class="deslizar">Deslice el diagrama hacia los lados para verlo completo.</span>
+  <figcaption>Si sus datos son correctos y su cuenta está habilitada, usted entra directo a la pantalla de Inicio, con el menú de su rol.</figcaption>
+</figure>
+
+<h2>Antes de empezar</h2>
+<ul class="requisitos">
+  <li>Su <strong>usuario</strong> y su <strong>contraseña</strong>. Se los entrega el administrador del sistema de la DDRISS.</li>
+  <li>Una <strong>computadora con internet</strong> y un navegador, como Google Chrome, Microsoft Edge o Firefox.</li>
+  <li>La <strong>dirección de SIRCOVA</strong>. Guárdela en los favoritos del navegador para entrar más rápido la próxima vez.</li>
+</ul>
+<div class="aviso importante">
+  <span class="t">Su usuario es personal</span>
+  <p>No preste su usuario ni le diga a nadie su contraseña. Todo lo que se hace en el sistema queda registrado a nombre del usuario que lo hizo.</p>
+</div>
+
+<h2>Paso a paso</h2>
+<ol class="pasos">
+  <li>
+    <strong>Abra SIRCOVA</strong>
+    <p>Abra el navegador y entre a la dirección del sistema. A la izquierda verá el nombre SIRCOVA y, a la derecha, el cuadro <em>Iniciar sesión</em>.</p>
+    <figure class="captura">
+      <img src="../capturas/primeros-pasos/01-login.png" alt="Pantalla de inicio de sesión de SIRCOVA: a la izquierda, el nombre del sistema sobre fondo azul; a la derecha, el cuadro Iniciar sesión con los campos Usuario y Contraseña, el enlace ¿Olvidó su contraseña? y el botón Ingresar">
+    </figure>
+  </li>
+  <li>
+    <strong>Escriba su usuario y su contraseña</strong>
+    <p>Haga clic en cada campo y escriba sus datos. La contraseña se ve como puntos para que nadie la lea: es normal.</p>
+    <figure class="captura" style="max-width:480px">
+      <span class="anotada">
+        <img src="../capturas/primeros-pasos/02-formulario-lleno.png" alt="Cuadro Iniciar sesión lleno: en Usuario dice cs1201 y en Contraseña se ven puntos. A la derecha de la contraseña, el ícono de un ojo. Abajo, el botón Ingresar">
+        <span class="marca" style="left:83.2%;top:35.8%">1</span>
+        <span class="marca" style="left:62.8%;top:52.7%">2</span>
+        <span class="marca" style="left:85.8%;top:46.8%">3</span>
+        <span class="marca" style="left:83.2%;top:74.2%">4</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span><span class="ui">Usuario</span>: escriba su usuario tal como se lo dieron, sin espacios.</span></li>
+      <li><span class="n">2</span><span><span class="ui">Contraseña</span>: respete las mayúsculas y las minúsculas.</span></li>
+      <li><span class="n">3</span><span>El ojo muestra la contraseña para que revise lo que escribió. Tóquelo otra vez para ocultarla.</span></li>
+      <li><span class="n">4</span><span>El botón <span class="ui">Ingresar</span>.</span></li>
+    </ol>
+  </li>
+  <li>
+    <strong>Presione <span class="ui">Ingresar</span></strong>
+    <p>También puede presionar la tecla <span class="ui">Enter</span> del teclado.</p>
+    <div class="aviso nota">
+      <span class="t">Si le dieron una contraseña temporal</span>
+      <p>El sistema le pedirá que ponga una contraseña nueva antes de continuar. Siga la guía <a href="cambiar-contrasena.html">2. Cambiar la contraseña</a>.</p>
+    </div>
+  </li>
+  <li>
+    <strong>Listo: ya está dentro</strong>
+    <p>Verá la pantalla de <em>Inicio</em>, con un saludo y un resumen de lo que tiene pendiente.</p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/primeros-pasos/06-inicio.png" alt="Pantalla de Inicio del personal del establecimiento: a la izquierda, el menú con Inicio, Registro de producción, Mis reportes, Rectificaciones y Alertas; abajo a la izquierda, el nombre y el rol del usuario; al centro, el saludo Buenas noches y el resumen del reporte del mes">
+        <span class="marca" style="left:12.6%;top:27.8%">1</span>
+        <span class="marca" style="left:8.3%;top:90.4%">2</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span>El menú de la izquierda muestra solo las opciones de su rol. El de la imagen es el del personal del establecimiento.</span></li>
+      <li><span class="n">2</span><span>Su nombre y su rol. Al hacer clic aquí se abre el menú de su cuenta, donde está <span class="ui">Cerrar sesión</span>.</span></li>
+    </ol>
+    <p>Siga con la guía <a href="conocer-la-pantalla.html">3. Conocer la pantalla principal</a>.</p>
+  </li>
+</ol>
+<div class="aviso consejo">
+  <span class="t">Una sola sesión a la vez</span>
+  <p>Su usuario puede estar abierto en una sola computadora. Si entra en otra, la primera se cierra. Además, si deja el sistema sin usar por 30 minutos, se cierra solo: guarde su trabajo antes de levantarse de la computadora.</p>
+</div>
+
+<h2>Si algo sale mal</h2>
+<p>Los mensajes aparecen en rojo, dentro del cuadro <em>Iniciar sesión</em>:</p>
+<figure class="captura" style="max-width:480px">
+  <img src="../capturas/primeros-pasos/05-datos-incorrectos.png" alt="Cuadro Iniciar sesión con los campos marcados en rojo y el mensaje Usuario o contraseña incorrectos sobre el botón Ingresar">
+</figure>
+<div class="problemas">
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Escriba su usuario. · Escriba su contraseña.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Uno de los campos quedó vacío. Escriba el dato que falta y presione <span class="ui">Ingresar</span>.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Usuario o contraseña incorrectos.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Revise que el usuario esté bien escrito y que la tecla <span class="ui">Bloq Mayús</span> no esté encendida. El sistema borra la contraseña: escríbala otra vez. Use el ojo para ver lo que escribe. <strong>Cuidado:</strong> después de 5 intentos equivocados, la cuenta se bloquea por 15 minutos.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Su usuario ha sido bloqueado. Contáctese con su administrador de DDRISS o intente de nuevo en 15 minutos.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Se escribió mal la contraseña demasiadas veces. Espere 15 minutos y vuelva a intentar, o pida al administrador del sistema que desbloquee su cuenta. Si no recuerda la contraseña, vea el caso siguiente.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">Usted</span><p>No recuerda su contraseña.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Presione <span class="ui">¿Olvidó su contraseña?</span>. El sistema le indica que pida al administrador del sistema de su DDRISS que restablezca su contraseña. El administrador le dará una contraseña temporal; al entrar con ella, el sistema le pedirá una nueva (guía <a href="cambiar-contrasena.html">2</a>).</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Su cuenta está desactivada; contacte al administrador.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Su cuenta fue dada de baja. Comuníquese con el administrador del sistema de la DDRISS.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Su cuenta no tiene una DDRISS o un establecimiento asignado; contacte al administrador.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>A su cuenta le falta un dato que pone el administrador. Pídale que le asigne su establecimiento o su DDRISS.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Se inició sesión con su cuenta en otro equipo. Inicie sesión de nuevo para continuar aquí.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Alguien entró con su usuario en otra computadora. Si fue usted, vuelva a entrar aquí. Si no fue usted, cambie su contraseña (guía <a href="cambiar-contrasena.html">2</a>) y avise al administrador del sistema.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Su sesión se cerró por inactividad. Inicie sesión de nuevo.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Pasaron 30 minutos sin usar el sistema. Vuelva a entrar con su usuario y su contraseña.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Su contraseña fue restablecida. Inicie sesión con la contraseña temporal que le dé su administrador.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>El administrador le puso una contraseña nueva. Pídale la contraseña temporal y entre con ella.</p></div>
+  </div>
+</div>
+</main>
+<script src="../assets/js/indice.js"></script>
+<script src="../assets/js/manual.js"></script>
+</body>
+</html>

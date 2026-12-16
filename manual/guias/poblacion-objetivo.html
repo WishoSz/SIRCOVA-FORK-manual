@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Registrar o importar la población objetivo · Manual de SIRCOVA</title>
+<link rel="icon" href="../assets/img/sircova.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/manual.css">
+</head>
+<body data-raiz="../" data-tipo="tarea" data-id="poblacion-objetivo">
+<main>
+<!-- Capturas: node _herramientas/guiones/36-poblacion.mjs (desde manual/), capturas 240 a 244 -->
+<h2>El proceso de un vistazo</h2>
+<figure class="diagrama">
+  <div class="lienzo">
+<!-- diagrama:svg -->
+<svg viewBox="0 0 856 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="poblacion-objetivo-title poblacion-objetivo-desc" font-family="'IBM Plex Sans', system-ui, sans-serif">
+  <title id="poblacion-objetivo-title">Registrar o importar la población objetivo</title>
+  <desc id="poblacion-objetivo-desc">Usted abre Administración, Población y elige el año. Si tiene el Excel anual de población, presiona Importar desde Excel, elige el archivo, presiona Revisar, revisa la vista previa y presiona Confirmar importación. Si solo cambia un municipio, presiona Editar en su fila, escribe las cantidades y presiona Guardar. La población queda registrada para ese año y es la base de la cobertura.</desc>
+  <defs>
+    <marker id="poblacion-objetivo-flecha" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5f6e7d"/></marker>
+    <marker id="poblacion-objetivo-flecha-acento" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6fa6"/></marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#ffffff"/>
+
+  <!-- Flechas (antes que los nodos) -->
+  <path d="M156 88 L174 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#poblacion-objetivo-flecha)"/>
+  <path d="M306 88 L336 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#poblacion-objetivo-flecha)"/>
+  <path d="M240 136 L240 208 Q240 216 248 216 L336 216" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#poblacion-objetivo-flecha)"/>
+  <path d="M496 88 L518 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#poblacion-objetivo-flecha)"/>
+  <path d="M496 216 L518 216" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#poblacion-objetivo-flecha)"/>
+  <path d="M674 88 L696 88" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#poblacion-objetivo-flecha-acento)"/>
+  <path d="M674 216 L760 216 Q768 216 768 208 L768 124" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#poblacion-objetivo-flecha-acento)"/>
+
+  <!-- Etiquetas de flechas y notas -->
+  <rect x="308.6" y="64" width="24.8" height="16" rx="2" fill="#ffffff"/>
+  <text x="321" y="76" fill="#5f6e7d" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SÍ</text>
+  <rect x="275.6" y="192" width="24.8" height="16" rx="2" fill="#ffffff"/>
+  <text x="288" y="204" fill="#5f6e7d" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">NO</text>
+  
+
+  <!-- Nodos -->
+  <rect x="16" y="52" width="140" height="72" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="86" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Abra</text>
+  <text x="86" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Población</text>
+  <text x="86" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">y elija el año</text>
+
+  <polygon points="240,40 306,88 240,136 174,88" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="240" y="85" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">¿Tiene el</text>
+  <text x="240" y="102" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Excel?</text>
+
+  <rect x="336" y="52" width="160" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="416" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">«Importar</text>
+  <text x="416" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">desde Excel»</text>
+  <text x="416" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">elija el archivo</text>
+
+  <rect x="336" y="180" width="160" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="416" y="204" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">«Editar»</text>
+  <text x="416" y="222" fill="#5f6e7d" font-size="12" text-anchor="middle">en la fila del</text>
+  <text x="416" y="238" fill="#5f6e7d" font-size="12" text-anchor="middle">municipio</text>
+
+  <rect x="518" y="52" width="156" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="596" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">«Revisar» y</text>
+  <text x="596" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">«Confirmar»</text>
+  <text x="596" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">sin errores</text>
+
+  <rect x="518" y="180" width="156" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="596" y="204" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Escriba las</text>
+  <text x="596" y="221" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">cantidades</text>
+  <text x="596" y="239" fill="#5f6e7d" font-size="12" text-anchor="middle">y «Guardar»</text>
+
+  <rect x="696" y="52" width="144" height="72" rx="20" fill="rgba(90,160,208,0.12)" stroke="#2f6fa6" stroke-width="1.4"/>
+  <text x="768" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Población</text>
+  <text x="768" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">registrada</text>
+  <text x="768" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">base de la cobertura</text>
+
+  <!-- Leyenda -->
+  <line x1="16" y1="290" x2="840" y2="290" stroke="rgba(44,70,96,0.12)" stroke-width="1"/>
+  <rect x="16" y="304" width="28" height="14" rx="7" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="52" y="315" fill="#5f6e7d" font-size="12">Inicio o fin</text>
+  <rect x="148.8" y="304" width="28" height="14" rx="2" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="184.8" y="315" fill="#5f6e7d" font-size="12">Lo que usted hace</text>
+  <polygon points="315.1,311 329.1,304 343.1,311 329.1,318" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="351.1" y="315" fill="#5f6e7d" font-size="12">Lo que decide usted</text>
+  <line x1="489.20000000000005" y1="311" x2="517.2" y2="311" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#poblacion-objetivo-flecha-acento)"/>
+  <text x="525.2" y="315" fill="#5f6e7d" font-size="12">Camino esperado</text>
+</svg>
+<!-- /diagrama:svg -->
+  </div>
+  <span class="deslizar">Deslice el diagrama hacia los lados para verlo completo.</span>
+  <figcaption>La población de cada año se carga de una vez con el Excel del MSPAS, o municipio por municipio. Es la base para calcular la cobertura.</figcaption>
+</figure>
+
+<h2>Antes de empezar</h2>
+<ul class="requisitos">
+  <li>Entrar con la cuenta del <strong>Administrador</strong> o del <strong>revisor de la DDRISS</strong>.</li>
+  <li>Que el año exista en el calendario de periodos (guía <a href="periodos.html">35</a>).</li>
+  <li>Para importar: el <strong>Excel anual de población</strong> que envía Estadística, en formato <strong>.xlsx</strong>.</li>
+</ul>
+
+<h2>Paso a paso</h2>
+<ol class="pasos">
+  <li>
+    <strong>Abra Población</strong>
+    <p>En el menú de la izquierda, abra <span class="ui">Administración</span> y elija <span class="ui">Población</span>. Se ve la población del año, un municipio por fila y un grupo de edad por columna:</p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/administracion/240-poblacion.png" alt="Página Población. Tarjeta Población objetivo: Población anual que envía el MSPAS por municipio y grupo de edad; es el denominador de la cobertura. Selector de año en 2026 y botón Importar desde Excel. Tabla con la columna Municipio y una columna por grupo: Nacidos vivos, Menores de 1 año, De 1 a menos de 2 años, Niñas y niños de 4 años, De 1 a menos de 6 años, Mujeres de 15 a 49 años, Mujeres embarazadas esperadas y otras más a la derecha, que no caben. Filas Ayutla, Catarina, Comitancillo, Concepción Tutuapa, El Quetzal y El Rodeo">
+        <span class="marca" style="left:2.2%;top:9.5%">1</span>
+        <span class="marca" style="left:12%;top:40.2%">2</span>
+        <span class="marca" style="left:35.3%;top:40.2%">3</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span><span class="ui">Mostrar u ocultar el menú</span>: oculta el menú de la izquierda para que la tabla tenga más espacio.</span></li>
+      <li><span class="n">2</span><span>El año que se ve. Cámbielo aquí para ver otro.</span></li>
+      <li><span class="n">3</span><span><span class="ui">Importar desde Excel</span>: para cargar todo el año de una vez (paso 3).</span></li>
+    </ol>
+    <p>La tabla es muy ancha. Oculte el menú con el botón de la marca 1 y deslice la tabla hacia la derecha. La columna <span class="ui">Municipio</span> se queda fija y al final aparece el botón <span class="ui">Editar</span>:</p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/administracion/241-poblacion-derecha.png" alt="La misma página con el menú oculto y la tabla deslizada hasta el final: la columna Municipio sigue a la izquierda y se ven las columnas De 10 a 14 años, De 15 a 19 años, De 20 a 24 años, De 25 a 39 años, De 40 a 49 años, De 50 a 59 años, De 60 años y más, Población total, Mujeres de 10 a 54 años, Total de mujeres, Total de hombres y Acciones, con el botón Editar en cada fila. Los grupos sin registrar muestran una raya">
+        <span class="marca" style="left:11.5%;top:51.4%">1</span>
+        <span class="marca" style="left:95%;top:42.5%">2</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span><span class="ui">Municipio</span>: se queda fija mientras desliza la tabla.</span></li>
+      <li><span class="n">2</span><span><span class="ui">Editar</span>: para cambiar la población de ese municipio (paso 2). Una raya (—) es un grupo que no se ha registrado.</span></li>
+    </ol>
+    <div class="aviso nota"><span class="t">Nota</span><p>Si no oculta el menú, la tabla queda cortada a la derecha y hay que deslizar también la página. Para volver a ver el menú, presione otra vez el mismo botón.</p></div>
+  </li>
+  <li>
+    <strong>Corrija un municipio</strong>
+    <p>Presione <span class="ui">Editar</span> en la fila del municipio. Se abre una ventana con un campo por grupo:</p>
+    <figure class="captura" style="max-width:604px">
+      <span class="anotada">
+        <img src="../capturas/administracion/242-editar-poblacion.png" alt="Ventana Población de San Marcos 2026: Deje vacíos los grupos que el MSPAS no envió. Un grupo ya registrado se puede corregir, pero no vaciar. Campos en dos columnas: Nacidos vivos (columna N/V del 5C) 1494, Menores de 1 año 1450, De 1 a menos de 2 años 1421, Niñas y niños de 4 años 1378, De 1 a menos de 6 años 6960, Mujeres de 15 a 49 años 16240, Mujeres embarazadas esperadas 1595, y vacíos De 1 a 4 años, De 5 a 9 años, De 10 a 14 años, De 15 a 19 años, De 20 a 24 años, De 25 a 39 años, De 40 a 49 años, De 50 a 59 años, De 60 años y más, Población total, Mujeres de 10 a 54 años, Total de mujeres y Total de hombres. Fuente (opcional) Datos de prueba (ficticios). Botones Cancelar y Guardar">
+        <span class="marca" style="left:72.5%;top:37.2%">1</span>
+        <span class="marca" style="left:29%;top:85.1%">2</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span>Un grupo vacío: el MSPAS no lo envió. Puede dejarlo así o escribir la cantidad.</span></li>
+      <li><span class="n">2</span><span><span class="ui">Fuente</span> (opcional): de dónde salen los números, por ejemplo el nombre del archivo del MSPAS.</span></li>
+    </ol>
+    <p>Escriba las cantidades sin puntos ni comas y presione <span class="ui">Guardar</span>. El sistema dice, por ejemplo, <em>«Población de San Marcos guardada.»</em></p>
+    <div class="aviso importante"><span class="t">Importante</span><p>Un grupo que ya tiene número se puede <strong>corregir</strong>, pero no dejar vacío.</p></div>
+  </li>
+  <li>
+    <strong>Importe el año desde Excel</strong>
+    <p>Elija el año y presione <span class="ui">Importar desde Excel</span>. En la ventana, presione <span class="ui">Elegir archivo</span> y busque el Excel en su computadora. Luego presione <span class="ui">Revisar</span>. El sistema lee el archivo y muestra una <strong>vista previa</strong>, sin guardar nada todavía:</p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/administracion/243-importar-poblacion.png" alt="Ventana Importar población 2027: Suba el Excel anual de población de Estadística. Revise la vista previa antes de confirmar: con un solo error no se importa nada. Archivo (.xlsx) poblacion-2027-ejemplo.xlsx; Fuente (opcional) poblacion-2027-ejemplo.xlsx; botón Revisar. Resumen: 450 nuevos · 0 cambian · 0 iguales. Vista previa con las columnas Fila, Municipio y los grupos de edad: filas 4 San Marcos, 5 San Pedro Sacatepéquez, 6 San Antonio Sacatepéquez, 7 Comitancillo, 8 San Miguel Ixtahuacán y 9 Concepción Tutuapa con sus cantidades">
+        <span class="marca" style="left:15.5%;top:16.7%">1</span>
+        <span class="marca" style="left:62.5%;top:16.7%">2</span>
+        <span class="marca" style="left:24.5%;top:32%">3</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span><span class="ui">Archivo (.xlsx)</span>: el Excel que eligió.</span></li>
+      <li><span class="n">2</span><span><span class="ui">Fuente</span>: el sistema pone el nombre del archivo. Puede cambiarlo.</span></li>
+      <li><span class="n">3</span><span>El resumen: cuántos números son <em>nuevos</em>, cuántos <em>cambian</em> y cuántos quedan <em>iguales</em>.</span></li>
+    </ol>
+    <p>Revise la vista previa. Si un número cambia, se ve el nuevo y, debajo y tachado, el que había antes. Si el archivo tiene errores, se muestran en rojo con su fila y columna.</p>
+    <p>Baje hasta el final de la ventana y presione <span class="ui">Confirmar importación</span>:</p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/administracion/244-confirmar-importacion.png" alt="Final de la ventana de importación: la última fila de la vista previa, 33 La Blanca, y los botones Cancelar y Confirmar importación">
+      </span>
+    </figure>
+    <p><span class="ui">Confirmar importación</span> guarda todo el año; solo se puede presionar si no hay errores. El sistema dice, por ejemplo, <em>«Se importó la población de 2027: 450 grupos nuevos y 0 corregidos.»</em></p>
+    <div class="aviso nota"><span class="t">Nota</span><p>Si no ve completos los botones <span class="ui">Revisar</span> o <span class="ui">Confirmar importación</span>, deslice la ventana hacia la derecha.</p></div>
+    <div class="aviso importante"><span class="t">Importante</span><p>La importación es <strong>todo o nada</strong>: con un solo error no se guarda ningún número. Corrija el Excel, elíjalo otra vez y presione <span class="ui">Revisar</span>.</p></div>
+  </li>
+</ol>
+
+<h2>Si algo sale mal</h2>
+<div class="problemas">
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>No se reconoce el municipio «…»: elíjalo.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>El nombre del Excel no coincide con el del sistema. En esa fila de la vista previa, abra la lista que dice <span class="ui">Sin asignar</span> y elija el municipio correcto. La vista previa se revisa otra vez sola.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Falta el municipio … .</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>El Excel debe traer <strong>todos</strong> los municipios del departamento. Agregue la fila que falta, o asigne una fila sin reconocer a ese municipio.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>El TOTAL (…) no es la suma de los grupos de edad (…).</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>En esa fila del Excel, la columna TOTAL no cuadra con los grupos de edad. Corrija el número en el Excel y vuelva a revisarlo.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Falta la columna «…» / El encabezado «…» no se reconoce.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Use el formato del Excel de Estadística, sin cambiar los títulos de las columnas. La fila de títulos debe tener una celda que diga <em>MUNICIPIO</em>.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>El título del archivo dice 2026 y se importa a 2027.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Es un aviso: el Excel parece de otro año. Presione <span class="ui">Cancelar</span>, elija el año correcto en la página y vuelva a importar.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>El archivo debe ser un Excel (.xlsx).</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Abra el archivo en Excel y guárdelo como <em>Libro de Excel (.xlsx)</em>. No se aceptan .xls, .csv ni PDF.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Un grupo ya registrado no se puede dejar vacío.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Ese grupo ya tenía número. Escriba la cantidad correcta en lugar de borrarla.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>La cantidad debe ser un número entero entre 0 y 9,999,999.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Escriba solo números, sin puntos, comas ni espacios.</p></div>
+  </div>
+</div>
+</main>
+<script src="../assets/js/indice.js"></script>
+<script src="../assets/js/manual.js"></script>
+</body>
+</html>

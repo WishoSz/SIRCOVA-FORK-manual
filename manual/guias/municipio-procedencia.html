@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Registrar el municipio de procedencia · Manual de SIRCOVA</title>
+<link rel="icon" href="../assets/img/sircova.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/manual.css">
+</head>
+<body data-raiz="../" data-tipo="tarea" data-id="municipio-procedencia">
+<main>
+<!-- Capturas: node _herramientas/guiones/05-09-reporte-del-mes.mjs (desde manual/) -->
+<h2>El proceso de un vistazo</h2>
+<figure class="diagrama">
+  <div class="lienzo">
+<!-- diagrama:svg -->
+<svg viewBox="0 0 856 456" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="municipio-procedencia-title municipio-procedencia-desc" font-family="'IBM Plex Sans', system-ui, sans-serif">
+  <title id="municipio-procedencia-title">Registrar el municipio de procedencia</title>
+  <desc id="municipio-procedencia-desc">Por cada persona vacunada, usted se pregunta dónde vive. Si vive en el municipio de su establecimiento, la dosis va en la tarjeta A. Si vive en otro municipio del departamento, va en la tarjeta B, en la fila de ese municipio. Si vive en otro departamento o no se sabe, va en la tarjeta B, en la fila Migrantes / fuera de San Marcos. Así cada dosis cuenta donde corresponde.</desc>
+  <defs>
+    <marker id="municipio-procedencia-flecha" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5f6e7d"/></marker>
+    <marker id="municipio-procedencia-flecha-acento" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6fa6"/></marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#ffffff"/>
+
+  <!-- Flechas (antes que los nodos) -->
+  <path d="M156 88 L180 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#municipio-procedencia-flecha)"/>
+  <path d="M324 88 L344 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#municipio-procedencia-flecha)"/>
+  <path d="M252 136 L252 176" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#municipio-procedencia-flecha)"/>
+  <path d="M324 224 L344 224" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#municipio-procedencia-flecha)"/>
+  <path d="M252 272 L252 348 Q252 356 260 356 L344 356" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#municipio-procedencia-flecha)"/>
+  <path d="M540 88 L712 88 Q720 88 720 96 L720 188" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#municipio-procedencia-flecha-acento)"/>
+  <path d="M540 224 L600 224" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#municipio-procedencia-flecha-acento)"/>
+  <path d="M540 356 L712 356 Q720 356 720 348 L720 260" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#municipio-procedencia-flecha-acento)"/>
+
+  <!-- Etiquetas de flechas y notas -->
+  <rect x="319.6" y="64" width="24.8" height="16" rx="2" fill="#ffffff"/>
+  <text x="332" y="76" fill="#5f6e7d" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SÍ</text>
+  <rect x="255.6" y="150" width="24.8" height="16" rx="2" fill="#ffffff"/>
+  <text x="268" y="162" fill="#5f6e7d" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">NO</text>
+  <rect x="319.6" y="200" width="24.8" height="16" rx="2" fill="#ffffff"/>
+  <text x="332" y="212" fill="#5f6e7d" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SÍ</text>
+  <rect x="255.6" y="304" width="24.8" height="16" rx="2" fill="#ffffff"/>
+  <text x="268" y="316" fill="#5f6e7d" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">NO</text>
+  
+
+  <!-- Nodos -->
+  <rect x="16" y="56" width="140" height="64" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="86" y="85" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Una persona</text>
+  <text x="86" y="102" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">vacunada</text>
+
+  <polygon points="252,40 324,88 252,136 180,88" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="252" y="85" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">¿Vive en su</text>
+  <text x="252" y="102" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">municipio?</text>
+
+  <rect x="344" y="56" width="196" height="64" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="442" y="85" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Anótela en la</text>
+  <text x="442" y="102" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">tarjeta A</text>
+
+  <polygon points="252,176 324,224 252,272 180,224" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="252" y="221" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">¿Vive en el</text>
+  <text x="252" y="238" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">departamento?</text>
+
+  <rect x="344" y="192" width="196" height="64" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="442" y="221" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Tarjeta B, en la fila</text>
+  <text x="442" y="238" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">de su municipio</text>
+
+  <rect x="344" y="320" width="196" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="442" y="344" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Tarjeta B, en la fila</text>
+  <text x="442" y="362" fill="#5f6e7d" font-size="12" text-anchor="middle">«Migrantes / fuera</text>
+  <text x="442" y="378" fill="#5f6e7d" font-size="12" text-anchor="middle">de San Marcos»</text>
+
+  <rect x="600" y="188" width="240" height="72" rx="20" fill="rgba(90,160,208,0.12)" stroke="#2f6fa6" stroke-width="1.4"/>
+  <text x="720" y="221" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Así la dosis cuenta</text>
+  <text x="720" y="238" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">donde corresponde</text>
+
+  <!-- Leyenda -->
+  <line x1="16" y1="416" x2="840" y2="416" stroke="rgba(44,70,96,0.12)" stroke-width="1"/>
+  <rect x="16" y="430" width="28" height="14" rx="7" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="52" y="441" fill="#5f6e7d" font-size="12">Inicio</text>
+  <rect x="113.4" y="430" width="28" height="14" rx="7" fill="rgba(90,160,208,0.12)" stroke="#2f6fa6" stroke-width="1.4"/>
+  <text x="149.4" y="441" fill="#5f6e7d" font-size="12">Fin</text>
+  <rect x="193.10000000000002" y="430" width="28" height="14" rx="2" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="229.10000000000002" y="441" fill="#5f6e7d" font-size="12">Dónde la anota</text>
+  <polygon points="341.70000000000005,437 355.70000000000005,430 369.70000000000005,437 355.70000000000005,444" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="377.70000000000005" y="441" fill="#5f6e7d" font-size="12">Lo que usted revisa</text>
+  <line x1="515.8000000000001" y1="437" x2="543.8000000000001" y2="437" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#municipio-procedencia-flecha-acento)"/>
+  <text x="551.8000000000001" y="441" fill="#5f6e7d" font-size="12">Resultado</text>
+</svg>
+<!-- /diagrama:svg -->
+  </div>
+  <span class="deslizar">Deslice el diagrama hacia los lados para verlo completo.</span>
+  <figcaption>Lo que decide la tarjeta es dónde vive la persona, no dónde se vacunó.</figcaption>
+</figure>
+
+<h2>Antes de empezar</h2>
+<ul class="requisitos">
+  <li>El reporte del mes abierto en <em>Borrador</em> (guía <a href="crear-reporte.html">5</a>).</li>
+  <li>Saber, de cada persona vacunada, <strong>en qué municipio vive</strong>. Su registro de vacunación del mes lo indica.</li>
+</ul>
+<div class="aviso nota">
+  <span class="t">¿Para qué sirve?</span>
+  <p>La cobertura de vacunación se calcula por municipio. Si una persona de San Pedro Sacatepéquez se vacuna en su centro de salud, esa dosis debe contar para San Pedro Sacatepéquez, no para su municipio. En el reporte solo se escriben <strong>cantidades</strong>, nunca nombres ni datos de las personas.</p>
+</div>
+
+<h2>Paso a paso</h2>
+<ol class="pasos">
+  <li>
+    <strong>Separe las dosis según dónde vive cada persona</strong>
+    <ul>
+      <li>Vive en <strong>el municipio de su establecimiento</strong>: va en la <strong>tarjeta A</strong> (guía <a href="capturar-produccion.html">6</a>).</li>
+      <li>Vive en <strong>otro municipio del departamento</strong>: va en la <strong>tarjeta B</strong>, en la fila de ese municipio.</li>
+      <li>Vive en <strong>otro departamento o en otro país</strong>, o <strong>no se sabe</strong> dónde vive: va en la tarjeta B, en la fila <strong>Migrantes / fuera de San Marcos</strong>, la última de la lista.</li>
+    </ul>
+  </li>
+  <li>
+    <strong>Baje hasta la tarjeta B de la vacuna</strong>
+    <p>Abra la vacuna con su botón y baje, debajo de la tarjeta A, hasta la tarjeta B: <em>«Dosis aplicadas a personas de otros municipios»</em>. Tiene una fila por municipio, en orden alfabético, y una columna por cada dosis (y por grupo de edad, si la vacuna lo pide).</p>
+  </li>
+  <li>
+    <strong>Escriba la cantidad en la fila del municipio</strong>
+    <p>Busque la fila del municipio donde vive la persona y escriba cuántas dosis aplicó en la columna que corresponde. En el ejemplo, en BCG se vacunaron 3 niños de San Pedro Sacatepéquez y 1 de San Cristóbal Cucho:</p>
+    <figure class="captura" style="max-width:808px">
+      <span class="anotada">
+        <img src="../capturas/registro/09-procedencia.png" alt="Tarjeta B de BCG: Dosis aplicadas a personas de otros municipios. Se atribuyen al municipio de procedencia al calcular la cobertura. Solo cantidades, sin datos personales. Tabla con la columna Municipio de procedencia, la columna Dosis única y el Total. Filas en orden alfabético: Río Blanco, San Antonio Sacatepéquez, San Cristóbal Cucho con 1, San José Ojetenam, San Lorenzo, San Miguel Ixtahuacán, San Pablo, San Pedro Sacatepéquez con 3, San Rafael Pie de la Cuesta, Sibinal y Sipacapa; la lista sigue hacia abajo. Las demás casillas están vacías">
+        <span class="marca" style="left:53.6%;top:5.3%">1</span>
+        <span class="marca" style="left:79.2%;top:70.1%">2</span>
+        <span class="marca" style="left:79.2%;top:35.1%">3</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span>La tarjeta B.</span></li>
+      <li><span class="n">2</span><span>3 dosis en la fila de San Pedro Sacatepéquez.</span></li>
+      <li><span class="n">3</span><span>1 dosis en la fila de San Cristóbal Cucho.</span></li>
+    </ol>
+    <p>Las filas de los municipios de donde no vino nadie se dejan <strong>vacías</strong>. En la tarjeta B no hace falta escribir 0 en todas las filas.</p>
+  </li>
+  <li>
+    <strong>Si escribe en una fila, complete esa dosis</strong>
+    <p>Cuando una vacuna tiene varias columnas para una misma dosis (por ejemplo, la primera dosis en <em>&lt; 1 año</em> y en <em>De 1 a &lt; 6 años</em>), y usted escribe una cantidad en una de ellas, escriba también las demás columnas de esa dosis en esa fila, con 0 si no hubo. Si deja alguna vacía, la validación lo marca como error.</p>
+  </li>
+  <li>
+    <strong>Revise el total y guarde</strong>
+    <p>La columna <em>Total</em> de cada fila y la fila <em>Total</em> de abajo se suman solas. Si la vacuna tiene tarjeta C, recuerde que su total incluye las dosis de la tarjeta B. Al terminar, guarde (guía <a href="guardar-borrador.html">8</a>).</p>
+  </li>
+</ol>
+<div class="aviso nota">
+  <span class="t">Cuando la tarjeta B tiene una sola fila, «Otros municipios»</span>
+  <p>Algunos formularios no separan los municipios, igual que el 5C en papel, y lo dicen así: <em>«Este esquema registra juntas las dosis de otros municipios, como en el 5C.»</em>. En ese caso escriba en la fila <strong>Otros municipios</strong> la suma de todas las personas que no viven en su municipio.</p>
+</div>
+
+<h2>Si algo sale mal</h2>
+<div class="problemas">
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Faltan valores en Hexavalente: 1 combinaciones sin registrar. (Al validar, con la casilla vacía de la tarjeta B en rojo.)</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>En una fila de la tarjeta B escribió una cantidad en una columna, pero dejó vacía otra columna de la misma dosis. Escriba 0 en la casilla vacía, o borre la fila completa si se equivocó de municipio.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">Usted</span><p>La persona vive en otro departamento, por ejemplo en Quetzaltenango.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Use la fila <strong>Migrantes / fuera de San Marcos</strong>, al final de la tarjeta B.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">Usted</span><p>Escribió en la tarjeta A dosis de personas de otro municipio.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Réstelas de la casilla de la tarjeta A y escríbalas en la fila del municipio en la tarjeta B. Después guarde.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Esta vacuna no tiene municipios de procedencia para registrar.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>El formulario de esa vacuna no pide procedencia. Anote todas las dosis en la tarjeta A.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Una fila de la tarjeta B tiene un ícono de aviso y, al pasar el mouse, un texto que termina en <em>«Corrija o vacíe sus casillas; al guardarla vacía, la fila desaparece.»</em></p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Esa fila ya no se usa en este formulario (por ejemplo, el municipio se desactivó). Pase sus cantidades a la fila correcta, borre las casillas de esa fila y guarde.</p></div>
+  </div>
+</div>
+</main>
+<script src="../assets/js/indice.js"></script>
+<script src="../assets/js/manual.js"></script>
+</body>
+</html>

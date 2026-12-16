@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consultar la auditoría · Manual de SIRCOVA</title>
+<link rel="icon" href="../assets/img/sircova.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/manual.css">
+</head>
+<body data-raiz="../" data-tipo="tarea" data-id="auditoria">
+<main>
+<!-- Capturas: node _herramientas/guiones/37-auditoria.mjs (desde manual/), capturas 250 a 252 -->
+<h2>El proceso de un vistazo</h2>
+<figure class="diagrama">
+  <div class="lienzo">
+<!-- diagrama:svg -->
+<svg viewBox="0 0 856 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="auditoria-title auditoria-desc" font-family="'IBM Plex Sans', system-ui, sans-serif">
+  <title id="auditoria-title">Consultar la auditoría</title>
+  <desc id="auditoria-desc">Usted abre Administración, Auditoría. Pone los filtros: las fechas, el usuario, el módulo, el tipo de acción o el elemento afectado, y presiona Aplicar. Si encuentra el registro, presiona Ver cambios en su fila para ver el valor anterior y el nuevo. Si no lo encuentra, cambia los filtros y vuelve a aplicar. Si necesita la lista en un archivo, presiona Exportar resultados.</desc>
+  <defs>
+    <marker id="auditoria-flecha" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5f6e7d"/></marker>
+    <marker id="auditoria-flecha-acento" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6fa6"/></marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#ffffff"/>
+
+  <!-- Flechas (antes que los nodos) -->
+  <path d="M166 88 L190 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#auditoria-flecha)"/>
+  <path d="M354 88 L378 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#auditoria-flecha)"/>
+  <path d="M530 88 L556 88" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#auditoria-flecha-acento)"/>
+  <path d="M700 88 L724 88" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#auditoria-flecha-acento)"/>
+  <path d="M454 136 L454 192" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#auditoria-flecha)"/>
+  <path d="M364 224 L280 224 Q272 224 272 216 L272 124" fill="none" stroke="#5f6e7d" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#auditoria-flecha)"/>
+
+  <!-- Etiquetas de flechas y notas -->
+  <rect x="530.6" y="64" width="24.8" height="16" rx="2" fill="#ffffff"/>
+  <text x="543" y="76" fill="#2f6fa6" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SÍ</text>
+  <rect x="457.6" y="156" width="24.8" height="16" rx="2" fill="#ffffff"/>
+  <text x="470" y="168" fill="#5f6e7d" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">NO</text>
+  
+
+  <!-- Nodos -->
+  <rect x="16" y="52" width="150" height="72" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="91" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Abra</text>
+  <text x="91" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Auditoría</text>
+  <text x="91" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">Administración</text>
+
+  <rect x="190" y="52" width="164" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="272" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Ponga los filtros</text>
+  <text x="272" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">y «Aplicar»</text>
+  <text x="272" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">fechas, usuario, módulo</text>
+
+  <polygon points="454,40 530,88 454,136 378,88" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="454" y="85" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">¿Encontró</text>
+  <text x="454" y="102" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">el registro?</text>
+
+  <rect x="556" y="52" width="144" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="628" y="84" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">«Ver cambios»</text>
+  <text x="628" y="102" fill="#5f6e7d" font-size="12" text-anchor="middle">en su fila</text>
+
+  <rect x="724" y="52" width="116" height="72" rx="20" fill="rgba(90,160,208,0.12)" stroke="#2f6fa6" stroke-width="1.4"/>
+  <text x="782" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Sabe quién</text>
+  <text x="782" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">y cuándo</text>
+  <text x="782" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">cambió algo</text>
+
+  <rect x="364" y="192" width="180" height="64" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="454" y="220" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Cambie los filtros</text>
+  <text x="454" y="238" fill="#5f6e7d" font-size="12" text-anchor="middle">u otra página</text>
+
+  <!-- Leyenda -->
+  <line x1="16" y1="290" x2="840" y2="290" stroke="rgba(44,70,96,0.12)" stroke-width="1"/>
+  <rect x="16" y="304" width="28" height="14" rx="7" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="52" y="315" fill="#5f6e7d" font-size="12">Inicio o fin</text>
+  <rect x="148.8" y="304" width="28" height="14" rx="2" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="184.8" y="315" fill="#5f6e7d" font-size="12">Lo que usted hace</text>
+  <polygon points="315.1,311 329.1,304 343.1,311 329.1,318" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="351.1" y="315" fill="#5f6e7d" font-size="12">Lo que decide usted</text>
+  <line x1="489.20000000000005" y1="311" x2="517.2" y2="311" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#auditoria-flecha-acento)"/>
+  <text x="525.2" y="315" fill="#5f6e7d" font-size="12">Camino esperado</text>
+  <line x1="639.7" y1="311" x2="667.7" y2="311" stroke="#5f6e7d" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#auditoria-flecha)"/>
+  <text x="675.7" y="315" fill="#5f6e7d" font-size="12">Volver a intentar</text>
+</svg>
+<!-- /diagrama:svg -->
+  </div>
+  <span class="deslizar">Deslice el diagrama hacia los lados para verlo completo.</span>
+  <figcaption>La bitácora guarda cada acción del sistema: quién la hizo, cuándo y qué cambió. Nadie la puede editar ni borrar.</figcaption>
+</figure>
+
+<h2>Antes de empezar</h2>
+<ul class="requisitos">
+  <li>Entrar con la cuenta del <strong>Administrador</strong>. Solo él puede ver la bitácora.</li>
+  <li>Tener una idea de lo que busca: más o menos <strong>cuándo</strong> pasó y en qué <strong>parte del sistema</strong> (usuarios, configuración, reportes, rectificaciones…).</li>
+</ul>
+
+<h2>Paso a paso</h2>
+<ol class="pasos">
+  <li>
+    <strong>Abra la bitácora y ponga los filtros</strong>
+    <p>En el menú de la izquierda, abra <span class="ui">Administración</span> y elija <span class="ui">Auditoría</span>. Al entrar se ven los últimos 30 días. Arriba están los filtros:</p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/administracion/250-auditoria-filtros.png" alt="Página Bitácora del sistema: Cada acción sobre usuarios, reportes, catálogos y configuraciones queda registrada y no se puede editar. Botón Exportar resultados. Filtros: Desde 01/11/2026, Hasta 15/12/2026, Usuario Todos los usuarios, Módulo Configuración, Tipo de acción Todas las acciones, Elemento afectado Población objetivo, Id del elemento vacío con el ejemplo 255, y los botones Aplicar y Limpiar. Filtros activos: Fecha 01/11/2026 a 15/12/2026, Módulo Configuración y Elemento Población objetivo, cada uno con una X. Accesos rápidos: Hoy, Últimos 7 días y Solo rectificaciones">
+        <span class="marca" style="left:81.5%;top:33.3%">1</span>
+        <span class="marca" style="left:10%;top:47.3%">2</span>
+        <span class="marca" style="left:58%;top:47.3%">3</span>
+        <span class="marca" style="left:81.5%;top:47.3%">4</span>
+        <span class="marca" style="left:39.5%;top:62.2%">5</span>
+        <span class="marca" style="left:89.5%;top:68.3%">6</span>
+        <span class="marca" style="left:71.5%;top:81.3%">7</span>
+        <span class="marca" style="left:42%;top:90%">8</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span><span class="ui">Exportar resultados</span>: descarga en Excel lo que muestran los filtros (paso 3).</span></li>
+      <li><span class="n">2</span><span><span class="ui">Desde</span> y <span class="ui">Hasta</span>: las fechas en que pasó.</span></li>
+      <li><span class="n">3</span><span><span class="ui">Usuario</span>: quién lo hizo. Puede buscarlo por su nombre.</span></li>
+      <li><span class="n">4</span><span><span class="ui">Módulo</span>: la parte del sistema, por ejemplo <em>Usuarios</em>, <em>Configuración</em> o <em>Rectificación</em>.</span></li>
+      <li><span class="n">5</span><span><span class="ui">Elemento afectado</span>: qué se cambió, por ejemplo <em>Población objetivo</em>. Al lado puede poner su número en <span class="ui">Id del elemento</span>.</span></li>
+      <li><span class="n">6</span><span><span class="ui">Aplicar</span> busca con los filtros; <span class="ui">Limpiar</span> los quita todos.</span></li>
+      <li><span class="n">7</span><span><span class="ui">Filtros activos</span>: los que se están usando. La X quita uno.</span></li>
+      <li><span class="n">8</span><span><span class="ui">Accesos rápidos</span>: <span class="ui">Hoy</span>, <span class="ui">Últimos 7 días</span> o <span class="ui">Solo rectificaciones</span>, con un solo clic.</span></li>
+    </ol>
+    <p>Elija los filtros que necesite y presione <span class="ui">Aplicar</span>. También puede elegir el <span class="ui">Tipo de acción</span>, por ejemplo <em>Edición</em> o <em>Desactivación</em>.</p>
+  </li>
+  <li>
+    <strong>Revise la lista y vea qué cambió</strong>
+    <p>Debajo de los filtros sale la lista, del registro más reciente al más antiguo. Presione <span class="ui">Ver cambios</span> en una fila para ver qué valor había antes y cuál quedó:</p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/administracion/251-auditoria-detalle.png" alt="Resumen: 3,696 registros entre el 01/11/2026 y el 15/12/2026 · del más reciente al más antiguo; 4 usuarios · 0 rectificaciones. Tabla con las columnas Fecha y hora, Usuario, Acción, Elemento afectado y Detalle. Primera fila: 29/11/2026 21:44, Carlos Enrique López Fuentes, Administrador, Edición en Configuración, Población objetivo #5950, Ocultar cambios. Debajo, el detalle: Campo cantidad, Valor anterior 6000, Valor nuevo 1501">
+        <span class="marca" style="left:52%;top:10.5%">1</span>
+        <span class="marca" style="left:40.5%;top:46%">2</span>
+        <span class="marca" style="left:57.5%;top:46%">3</span>
+        <span class="marca" style="left:77.5%;top:49%">4</span>
+        <span class="marca" style="left:74%;top:89.5%">5</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span>Cuántos registros encontró y entre qué fechas.</span></li>
+      <li><span class="n">2</span><span><span class="ui">Usuario</span>: quién lo hizo y con qué rol.</span></li>
+      <li><span class="n">3</span><span><span class="ui">Acción</span>: qué hizo (creación, edición, desactivación…) y en qué módulo.</span></li>
+      <li><span class="n">4</span><span><span class="ui">Ver cambios</span> abre el detalle; <span class="ui">Ocultar cambios</span> lo cierra.</span></li>
+      <li><span class="n">5</span><span>El <span class="ui">Valor anterior</span> y el <span class="ui">Valor nuevo</span> de cada dato que cambió.</span></li>
+    </ol>
+    <p>Si la fila dice <span class="ui">Ver detalle</span>, ese registro no guarda valores, por ejemplo un inicio de sesión. El detalle también muestra desde qué dirección y con qué navegador se hizo el cambio (<span class="ui">IP</span> y <span class="ui">Agente</span>).</p>
+    <p>Al final de la lista puede pasar de página o ver más filas a la vez:</p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/administracion/252-auditoria-paginas.png" alt="Pie de la lista: Mostrando 1 a 10 de 3696; Filas por página 10; botones Anterior, 1, 2, …, 370 y Siguiente">
+        <span class="marca" style="left:49.5%;top:75%">1</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span><span class="ui">Filas por página</span> y, a la derecha, las páginas con <span class="ui">Anterior</span> y <span class="ui">Siguiente</span>.</span></li>
+    </ol>
+  </li>
+  <li>
+    <strong>Exporte la lista, si la necesita</strong>
+    <p>Presione <span class="ui">Exportar resultados</span>. El sistema descarga un Excel llamado, por ejemplo, <em>bitacora-2026-12-15.xlsx</em>, con <strong>todos</strong> los registros de los filtros, no solo la página que se ve.</p>
+    <div class="aviso nota"><span class="t">Nota</span><p>La exportación también queda anotada en la bitácora.</p></div>
+  </li>
+</ol>
+
+<h2>Si algo sale mal</h2>
+<div class="problemas">
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>No hay registros con estos filtros.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Los filtros son muy estrechos. Amplíe las fechas o quite algún filtro con su X, y vuelva a buscar.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>La fecha desde no puede ser posterior a la fecha hasta.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Revise las fechas: <span class="ui">Desde</span> debe ser antes que <span class="ui">Hasta</span>.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>No se pudo exportar: El resultado tiene 12,345 registros; acote los filtros para exportar 10,000 o menos.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>El Excel admite hasta 10,000 registros. Acorte las fechas o elija un módulo o un usuario, y vuelva a exportar.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">Usted</span><p>Hay filas que dicen «Intento:» y un nombre.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Son intentos fallidos de entrar, o una cuenta que se bloqueó por fallar 5 veces. Si se repiten para la misma cuenta, hable con esa persona (guía <a href="desbloquear-cuenta.html">28</a>).</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">Usted</span><p>Quiero borrar o corregir un registro de la bitácora.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>No se puede: la bitácora es la prueba de lo que pasó. Si algo se cambió por error, corríjalo en su pantalla; esa corrección también quedará anotada.</p></div>
+  </div>
+</div>
+</main>
+<script src="../assets/js/indice.js"></script>
+<script src="../assets/js/manual.js"></script>
+</body>
+</html>

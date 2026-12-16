@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desbloquear una cuenta o restablecer su contraseña · Manual de SIRCOVA</title>
+<link rel="icon" href="../assets/img/sircova.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/manual.css">
+</head>
+<body data-raiz="../" data-tipo="tarea" data-id="desbloquear-cuenta">
+<main>
+<!-- Capturas: node _herramientas/guiones/26-28-usuarios.mjs (desde manual/), fases «bloquear» (167 y 168) y «registrar» (163) -->
+<h2>El proceso de un vistazo</h2>
+<figure class="diagrama">
+  <div class="lienzo">
+<!-- diagrama:svg -->
+<svg viewBox="0 0 856 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="desbloquear-cuenta-title desbloquear-cuenta-desc" font-family="'IBM Plex Sans', system-ui, sans-serif">
+  <title id="desbloquear-cuenta-title">Desbloquear una cuenta o restablecer su contraseña</title>
+  <desc id="desbloquear-cuenta-desc">Una persona no puede entrar. Usted la busca en Administración, Usuarios. Si recuerda su contraseña y su cuenta dice Bloqueada, presiona los tres puntos y Desbloquear: la persona entra de nuevo con su contraseña. Si no la recuerda, presiona los tres puntos y Restablecer contraseña: el sistema muestra una contraseña temporal que usted le entrega; al entrar, la persona escoge una nueva.</desc>
+  <defs>
+    <marker id="desbloquear-cuenta-flecha" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5f6e7d"/></marker>
+    <marker id="desbloquear-cuenta-flecha-acento" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6fa6"/></marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#ffffff"/>
+
+  <!-- Flechas (antes que los nodos) -->
+  <path d="M166 88 L192 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#desbloquear-cuenta-flecha)"/>
+  <path d="M368 88 L400 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#desbloquear-cuenta-flecha)"/>
+  <path d="M280 136 L280 208 Q280 216 288 216 L400 216" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#desbloquear-cuenta-flecha)"/>
+  <path d="M590 88 L614 88" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#desbloquear-cuenta-flecha-acento)"/>
+  <path d="M590 216 L614 216" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#desbloquear-cuenta-flecha-acento)"/>
+
+  <!-- Etiquetas de flechas y notas -->
+  <rect x="371.6" y="64" width="24.8" height="16" rx="2" fill="#ffffff"/>
+  <text x="384" y="76" fill="#5f6e7d" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SÍ</text>
+  <rect x="303.6" y="192" width="24.8" height="16" rx="2" fill="#ffffff"/>
+  <text x="316" y="204" fill="#5f6e7d" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">NO</text>
+  
+
+  <!-- Nodos -->
+  <rect x="16" y="52" width="150" height="72" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="91" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">No puede</text>
+  <text x="91" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">entrar</text>
+  <text x="91" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">búsquela en Usuarios</text>
+
+  <polygon points="280,40 368,88 280,136 192,88" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="280" y="85" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">¿Recuerda su</text>
+  <text x="280" y="102" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">contraseña?</text>
+
+  <rect x="400" y="52" width="190" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="495" y="84" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">⋮ › «Desbloquear»</text>
+  <text x="495" y="102" fill="#5f6e7d" font-size="12" text-anchor="middle">si dice Bloqueada</text>
+
+  <rect x="614" y="52" width="226" height="72" rx="20" fill="rgba(90,160,208,0.12)" stroke="#2f6fa6" stroke-width="1.4"/>
+  <text x="727" y="85" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Entra con</text>
+  <text x="727" y="102" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">su contraseña</text>
+
+  <rect x="400" y="180" width="190" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="495" y="213" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">⋮ › «Restablecer</text>
+  <text x="495" y="230" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">contraseña»</text>
+
+  <rect x="614" y="180" width="226" height="72" rx="20" fill="rgba(90,160,208,0.12)" stroke="#2f6fa6" stroke-width="1.4"/>
+  <text x="727" y="204" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Entréguele la temporal</text>
+  <text x="727" y="222" fill="#5f6e7d" font-size="12" text-anchor="middle">al entrar escoge</text>
+  <text x="727" y="238" fill="#5f6e7d" font-size="12" text-anchor="middle">una nueva</text>
+
+  <!-- Leyenda -->
+  <line x1="16" y1="290" x2="840" y2="290" stroke="rgba(44,70,96,0.12)" stroke-width="1"/>
+  <rect x="16" y="304" width="28" height="14" rx="7" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="52" y="315" fill="#5f6e7d" font-size="12">Inicio o fin</text>
+  <rect x="148.8" y="304" width="28" height="14" rx="2" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="184.8" y="315" fill="#5f6e7d" font-size="12">Lo que usted hace</text>
+  <polygon points="315.1,311 329.1,304 343.1,311 329.1,318" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="351.1" y="315" fill="#5f6e7d" font-size="12">Lo que decide usted</text>
+  <line x1="489.20000000000005" y1="311" x2="517.2" y2="311" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#desbloquear-cuenta-flecha-acento)"/>
+  <text x="525.2" y="315" fill="#5f6e7d" font-size="12">Camino esperado</text>
+</svg>
+<!-- /diagrama:svg -->
+  </div>
+  <span class="deslizar">Deslice el diagrama hacia los lados para verlo completo.</span>
+  <figcaption>Si la persona recuerda su contraseña, desbloquee su cuenta. Si no la recuerda, restablézcala y entréguele la contraseña temporal.</figcaption>
+</figure>
+
+<h2>Antes de empezar</h2>
+<ul class="requisitos">
+  <li>Entrar con la cuenta del <strong>Administrador</strong>.</li>
+  <li>Saber por qué no puede entrar la persona. Después de <strong>5 intentos</strong> con una contraseña equivocada, su cuenta se bloquea por 15 minutos y el sistema le dice <em>«Su usuario ha sido bloqueado…»</em>.</li>
+  <li>Confirmar que quien pide el cambio es la persona dueña de la cuenta, antes de darle una contraseña.</li>
+</ul>
+
+<h2>Paso a paso</h2>
+<ol class="pasos">
+  <li>
+    <strong>Busque la cuenta</strong>
+    <p>En el menú de la izquierda, abra <span class="ui">Administración</span> y elija <span class="ui">Usuarios</span>. Busque a la persona por su nombre o su usuario, o elija <span class="ui">Bloqueadas</span> en el filtro de estado. En su fila, presione los tres puntos:</p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/administracion/167-cuenta-bloqueada.png" alt="Tabla de Usuarios con la cuenta ana.perez en estado Activa y Bloqueada, y su menú de acciones abierto con las opciones Desactivar, Desbloquear y Restablecer contraseña">
+        <span class="marca" style="left:80.6%;top:9.5%">1</span>
+        <span class="marca" style="left:84.3%;top:76.9%">2</span>
+        <span class="marca" style="left:84.3%;top:88.1%">3</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span>En <span class="ui">Estado</span>, la cuenta bloqueada dice <em>Bloqueada</em>, en rojo.</span></li>
+      <li><span class="n">2</span><span><span class="ui">Desbloquear</span>: si la persona recuerda su contraseña (paso 2). Solo sale mientras la cuenta está bloqueada.</span></li>
+      <li><span class="n">3</span><span><span class="ui">Restablecer contraseña</span>: si no la recuerda (paso 3).</span></li>
+    </ol>
+  </li>
+  <li>
+    <strong>Si recuerda su contraseña, desbloquee la cuenta</strong>
+    <p>Elija <span class="ui">Desbloquear</span>. El sistema dice, por ejemplo, <em>«Se desbloqueó la cuenta ana.perez.»</em> y quita la marca <em>Bloqueada</em>. Avise a la persona que ya puede entrar con su contraseña.</p>
+    <div class="aviso consejo"><span class="t">Consejo</span><p>Si la persona prefiere esperar, la cuenta se desbloquea sola a los 15 minutos.</p></div>
+  </li>
+  <li>
+    <strong>Si no la recuerda, restablezca su contraseña</strong>
+    <p>Elija <span class="ui">Restablecer contraseña</span>. El sistema le pide confirmar:</p>
+    <figure class="captura" style="max-width:412px">
+      <img src="../capturas/administracion/168-restablecer-contrasena.png" alt="Diálogo ¿Restablecer la contraseña de ana.perez? La contraseña actual dejará de funcionar. El sistema generará una temporal que la persona deberá cambiar al iniciar sesión. Botones Cancelar y Restablecer">
+    </figure>
+    <p>Presione <span class="ui">Restablecer</span>. El sistema muestra la contraseña temporal, igual que al registrar a la persona:</p>
+    <figure class="captura" style="max-width:412px">
+      <img src="../capturas/administracion/163-contrasena-temporal.png" alt="Diálogo Contraseña temporal: Esta contraseña no se volverá a mostrar. Entréguela a la persona de forma segura; deberá cambiarla al iniciar sesión. Usuario ana.perez, la contraseña tapada con puntos, el botón Copiar y el botón Ya la anoté">
+    </figure>
+    <p>Anótela o presione <span class="ui">Copiar</span>, y después <span class="ui">Ya la anoté</span>. En la captura la contraseña está tapada; en su pantalla se ve completa.</p>
+    <div class="aviso importante"><span class="t">Importante</span><p>La contraseña temporal <strong>no se vuelve a mostrar</strong>. Restablecer también quita el bloqueo y cierra la sesión que la persona tenga abierta.</p></div>
+  </li>
+  <li>
+    <strong>Entréguele la contraseña temporal</strong>
+    <p>Désela en persona o por un medio privado, no en un grupo. Al entrar con ella, el sistema le pedirá que escoja una contraseña nueva (guía <a href="cambiar-contrasena.html">2</a>).</p>
+  </li>
+</ol>
+
+<h2>Si algo sale mal</h2>
+<div class="problemas">
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">Usted</span><p>No veo <span class="ui">Desbloquear</span> en los tres puntos.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>La cuenta ya no está bloqueada: pasaron los 15 minutos o alguien más la desbloqueó. La persona ya puede entrar. Si no recuerda la contraseña, restablézcala (paso 3).</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>La cuenta no está bloqueada.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Se desbloqueó mientras usted tenía la lista abierta. Vuelva a abrir <span class="ui">Usuarios</span> para ver el estado actual.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>La cuenta está desactivada; restáurela antes de restablecer su contraseña.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Si la persona sigue trabajando, restaure su cuenta (guía <a href="editar-usuarios.html">27</a>, paso 4) y después restablezca la contraseña.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">Usted</span><p>No veo <span class="ui">Restablecer contraseña</span> en mi propia cuenta.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Su propia contraseña la cambia usted con <span class="ui">Cambiar contraseña</span> (guía <a href="cambiar-contrasena.html">2</a>).</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">Usted</span><p>La persona perdió la contraseña temporal.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Restablézcala otra vez (paso 3). La temporal anterior deja de funcionar.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>No se pudo copiar</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Su navegador no permitió copiar. Anote la contraseña a mano antes de presionar <span class="ui">Ya la anoté</span>.</p></div>
+  </div>
+</div>
+</main>
+<script src="../assets/js/indice.js"></script>
+<script src="../assets/js/manual.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+# Lo que no se publica en Vercel (el Root Directory del proyecto es manual/).
+# Herramientas de producción, originales de los diagramas y memoria del proyecto.
+_herramientas
+diagramas
+PLAN.md
+AVANCE.md
+DESCUBRIMIENTOS.md
+LEEME.md
+PruebasAceptación.md
+PruebasIntegracionManuales.md

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exportar los indicadores a Excel · Manual de SIRCOVA</title>
+<link rel="icon" href="../assets/img/sircova.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/manual.css">
+</head>
+<body data-raiz="../" data-tipo="tarea" data-id="exportar-indicadores">
+<main>
+<!-- Capturas: node _herramientas/guiones/19-23-consulta.mjs (desde manual/), parte «Guía 19» (100-exportar) -->
+<h2>El proceso de un vistazo</h2>
+<figure class="diagrama">
+  <div class="lienzo">
+<!-- diagrama:svg -->
+<svg viewBox="0 0 856 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="exportar-indicadores-title exportar-indicadores-desc" font-family="'IBM Plex Sans', system-ui, sans-serif">
+  <title id="exportar-indicadores-title">Exportar los indicadores a Excel</title>
+  <desc id="exportar-indicadores-desc">Usted abre Indicadores y deja en pantalla la tabla que quiere guardar: el mes, la vacuna, la pestaña y los municipios. Presiona Exportar Excel, arriba a la derecha. El archivo se descarga con lo mismo que se ve en pantalla y queda en la carpeta de descargas de su computadora.</desc>
+  <defs>
+    <marker id="exportar-indicadores-flecha" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5f6e7d"/></marker>
+    <marker id="exportar-indicadores-flecha-acento" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6fa6"/></marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#ffffff"/>
+
+  <!-- Flechas (antes que los nodos) -->
+  <path d="M186 88 L214 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#exportar-indicadores-flecha)"/>
+  <path d="M404 88 L432 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#exportar-indicadores-flecha)"/>
+  <path d="M612 88 L640 88" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#exportar-indicadores-flecha-acento)"/>
+
+  <!-- Etiquetas de flechas y notas -->
+  
+  
+
+  <!-- Nodos -->
+  <rect x="16" y="52" width="170" height="72" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="101" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Abra</text>
+  <text x="101" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Indicadores</text>
+  <text x="101" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">guía 19</text>
+
+  <rect x="214" y="52" width="190" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="309" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Deje la tabla</text>
+  <text x="309" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">como la quiere</text>
+  <text x="309" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">mes, pestaña, municipios</text>
+
+  <rect x="432" y="52" width="180" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="522" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Presione</text>
+  <text x="522" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">«Exportar Excel»</text>
+  <text x="522" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">arriba a la derecha</text>
+
+  <rect x="640" y="52" width="200" height="72" rx="20" fill="rgba(90,160,208,0.12)" stroke="#2f6fa6" stroke-width="1.4"/>
+  <text x="740" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">El archivo queda</text>
+  <text x="740" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">en Descargas</text>
+  <text x="740" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">lo mismo que ve en pantalla</text>
+
+  <!-- Leyenda -->
+  <line x1="16" y1="170" x2="840" y2="170" stroke="rgba(44,70,96,0.12)" stroke-width="1"/>
+  <rect x="16" y="184" width="28" height="14" rx="7" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="52" y="195" fill="#5f6e7d" font-size="12">Inicio o fin</text>
+  <rect x="148.8" y="184" width="28" height="14" rx="2" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="184.8" y="195" fill="#5f6e7d" font-size="12">Lo que usted hace</text>
+  <line x1="311.1" y1="191" x2="339.1" y2="191" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#exportar-indicadores-flecha-acento)"/>
+  <text x="347.1" y="195" fill="#5f6e7d" font-size="12">Camino esperado</text>
+</svg>
+<!-- /diagrama:svg -->
+  </div>
+  <span class="deslizar">Deslice el diagrama hacia los lados para verlo completo.</span>
+  <figcaption>Deje en pantalla la tabla que quiere guardar y presione «Exportar Excel». El archivo sale con lo mismo que usted ve.</figcaption>
+</figure>
+
+<h2>Antes de empezar</h2>
+<ul class="requisitos">
+  <li>Tener en pantalla la tabla de indicadores que quiere guardar (guía <a href="consultar-indicadores.html">19</a>). El botón <span class="ui">Exportar Excel</span> solo aparece cuando hay una tabla.</li>
+  <li>Tener en la computadora un programa que abra archivos de Excel, como Excel o LibreOffice.</li>
+</ul>
+
+<h2>Paso a paso</h2>
+<ol class="pasos">
+  <li>
+    <strong>Deje la tabla como la quiere</strong>
+    <p>En <span class="ui">Indicadores</span>, elija el año, el mes, la vacuna y la pestaña. Si solo quiere algunos municipios, elija la red, el distrito o los municipios.</p>
+    <p>El archivo saldrá con <strong>lo mismo que se ve en la tabla</strong>: si eligió una red, solo tendrá los municipios de esa red.</p>
+  </li>
+  <li>
+    <strong>Presione <span class="ui">Exportar Excel</span></strong>
+    <p>Está arriba a la derecha, junto a <span class="ui">Calcular indicadores</span>:</p>
+    <figure class="captura" style="max-width:520px">
+      <span class="anotada">
+        <img src="../capturas/consulta/100-exportar.png" alt="Parte derecha del encabezado de Indicadores con los botones Exportar Excel y Calcular indicadores">
+        <span class="marca" style="left:35%;top:66%">1</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span><span class="ui">Exportar Excel</span>. Quien no puede calcular, como las Autoridades, solo ve este botón.</span></li>
+    </ol>
+    <p>Mientras se prepara el archivo, el botón dice <em>«Exportando…»</em>. Después, el navegador lo descarga.</p>
+  </li>
+  <li>
+    <strong>Abra el archivo</strong>
+    <p>El archivo queda en la carpeta <span class="ui">Descargas</span> de su computadora (o donde su navegador guarde los archivos). Su nombre dice qué tiene: por ejemplo, <em>indicadores-avance-AVANCE_HEXA3-2026-08.xlsx</em> es la pestaña <span class="ui">Avance</span> de agosto de 2026.</p>
+    <p>Por dentro tiene dos hojas:</p>
+    <ul>
+      <li><strong>Información</strong>: la DDRISS, el indicador, el mes de corte, los municipios que incluye, quién lo generó y cuándo, y los avisos que había en pantalla.</li>
+      <li>Una hoja con <strong>la tabla</strong>, con el nombre de la pestaña (por ejemplo, <em>Avance</em>): las mismas columnas que en pantalla, con la fila del total de la DDRISS primero.</li>
+    </ul>
+  </li>
+</ol>
+<div class="aviso nota">
+  <span class="t">La pestaña Producción también se exporta</span>
+  <p>En la pestaña <span class="ui">Producción</span>, el botón <span class="ui">Exportar Excel</span> guarda la tabla de producción con los filtros de esa pestaña.</p>
+</div>
+<div class="aviso consejo">
+  <span class="t">El archivo es una copia de ese momento</span>
+  <p>Si después se vuelven a calcular los indicadores, por ejemplo al cerrar un mes, el archivo no cambia. Expórtelo otra vez para tener las cifras nuevas.</p>
+</div>
+
+<h2>Si algo sale mal</h2>
+<div class="problemas">
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">Usted</span><p>No aparece el botón <span class="ui">Exportar Excel</span>.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>La pantalla no tiene una tabla, sino un aviso como <em>«Este mes todavía no tiene indicadores calculados.»</em> Elija un mes con cálculo u otra pestaña (guía <a href="consultar-indicadores.html">19</a>).</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>No se pudo exportar: …</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Presione <span class="ui">Exportar Excel</span> otra vez. Si vuelve a salir, revise su conexión a internet y espere unos minutos.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">Usted</span><p>No encuentro el archivo.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Busque en la carpeta <span class="ui">Descargas</span>. En el navegador, el ícono de descargas (una flecha hacia abajo, arriba a la derecha) muestra los últimos archivos descargados.</p></div>
+  </div>
+</div>
+</main>
+<script src="../assets/js/indice.js"></script>
+<script src="../assets/js/manual.js"></script>
+</body>
+</html>

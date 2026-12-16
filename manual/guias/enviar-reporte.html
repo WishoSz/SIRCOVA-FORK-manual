@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revisar las validaciones y enviar el reporte · Manual de SIRCOVA</title>
+<link rel="icon" href="../assets/img/sircova.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/manual.css">
+</head>
+<body data-raiz="../" data-tipo="tarea" data-id="enviar-reporte">
+<main>
+<!-- Capturas: node _herramientas/guiones/05-09-reporte-del-mes.mjs (desde manual/) -->
+<h2>El proceso de un vistazo</h2>
+<figure class="diagrama">
+  <div class="lienzo">
+<!-- diagrama:svg -->
+<svg viewBox="0 0 856 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="enviar-reporte-title enviar-reporte-desc" font-family="'IBM Plex Sans', system-ui, sans-serif">
+  <title id="enviar-reporte-title">Revisar las validaciones y enviar el reporte</title>
+  <desc id="enviar-reporte-desc">Con el borrador guardado, usted presiona Validar reporte en el panel de la derecha. Si hay errores, los corrige, guarda y valida de nuevo. Las advertencias no impiden enviar. Sin errores, presiona Enviar a revisión y confirma con Enviar. El reporte queda Enviado y la DDRISS lo revisa.</desc>
+  <defs>
+    <marker id="enviar-reporte-flecha" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5f6e7d"/></marker>
+    <marker id="enviar-reporte-flecha-acento" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6fa6"/></marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#ffffff"/>
+
+  <!-- Flechas (antes que los nodos) -->
+  <path d="M152 88 L176 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#enviar-reporte-flecha)"/>
+  <path d="M336 88 L360 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#enviar-reporte-flecha)"/>
+  <path d="M488 88 L512 88" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#enviar-reporte-flecha)"/>
+  <path d="M676 88 L700 88" fill="none" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#enviar-reporte-flecha-acento)"/>
+  <path d="M424 136 L424 192" fill="none" stroke="#5f6e7d" stroke-width="1.4" marker-end="url(#enviar-reporte-flecha)"/>
+  <path d="M344 224 L264 224 Q256 224 256 216 L256 124" fill="none" stroke="#5f6e7d" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#enviar-reporte-flecha)"/>
+
+  <!-- Etiquetas de flechas y notas -->
+  <rect x="487.6" y="64" width="24.8" height="16" rx="2" fill="#ffffff"/>
+  <text x="500" y="76" fill="#5f6e7d" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">NO</text>
+  <rect x="427.6" y="156" width="24.8" height="16" rx="2" fill="#ffffff"/>
+  <text x="440" y="168" fill="#5f6e7d" font-size="11" font-weight="600" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SÍ</text>
+  <text x="594" y="146" fill="#5f6e7d" font-size="12" font-style="italic" text-anchor="middle">Las advertencias</text>
+  <text x="594" y="161" fill="#5f6e7d" font-size="12" font-style="italic" text-anchor="middle">no impiden enviar</text>
+
+  <!-- Nodos -->
+  <rect x="16" y="56" width="136" height="64" rx="20" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="84" y="85" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Guarde el</text>
+  <text x="84" y="102" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">borrador</text>
+
+  <rect x="176" y="52" width="160" height="72" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="256" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Presione «Validar</text>
+  <text x="256" y="93" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">reporte»</text>
+  <text x="256" y="111" fill="#5f6e7d" font-size="12" text-anchor="middle">panel de la derecha</text>
+
+  <polygon points="424,40 488,88 424,136 360,88" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="424" y="85" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">¿Hay</text>
+  <text x="424" y="102" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">errores?</text>
+
+  <rect x="512" y="56" width="164" height="64" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="594" y="84" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">«Enviar a revisión»</text>
+  <text x="594" y="102" fill="#5f6e7d" font-size="12" text-anchor="middle">y luego «Enviar»</text>
+
+  <rect x="700" y="52" width="140" height="72" rx="20" fill="rgba(90,160,208,0.12)" stroke="#2f6fa6" stroke-width="1.4"/>
+  <text x="770" y="76" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Enviado</text>
+  <text x="770" y="94" fill="#5f6e7d" font-size="12" text-anchor="middle">la DDRISS</text>
+  <text x="770" y="110" fill="#5f6e7d" font-size="12" text-anchor="middle">lo revisa</text>
+
+  <rect x="344" y="192" width="160" height="64" rx="6" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="424" y="220" fill="#1f3247" font-size="14" font-weight="600" text-anchor="middle">Corrija y guarde</text>
+  <text x="424" y="238" fill="#5f6e7d" font-size="12" text-anchor="middle">y valide de nuevo</text>
+
+  <!-- Leyenda -->
+  <line x1="16" y1="280" x2="840" y2="280" stroke="rgba(44,70,96,0.12)" stroke-width="1"/>
+  <rect x="16" y="294" width="28" height="14" rx="7" fill="#f5f8fb" stroke="rgba(44,70,96,0.35)" stroke-width="1"/>
+  <text x="52" y="305" fill="#5f6e7d" font-size="12">Inicio o fin</text>
+  <rect x="148.8" y="294" width="28" height="14" rx="2" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="184.8" y="305" fill="#5f6e7d" font-size="12">Lo que usted hace</text>
+  <polygon points="315.1,301 329.1,294 343.1,301 329.1,308" fill="#ffffff" stroke="#2c4660" stroke-width="1"/>
+  <text x="351.1" y="305" fill="#5f6e7d" font-size="12">Lo que revisa el sistema</text>
+  <line x1="518.7" y1="301" x2="546.7" y2="301" stroke="#2f6fa6" stroke-width="1.8" marker-end="url(#enviar-reporte-flecha-acento)"/>
+  <text x="554.7" y="305" fill="#5f6e7d" font-size="12">Camino esperado</text>
+  <line x1="669.2" y1="301" x2="697.2" y2="301" stroke="#5f6e7d" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#enviar-reporte-flecha)"/>
+  <text x="705.2" y="305" fill="#5f6e7d" font-size="12">Volver a intentar</text>
+</svg>
+<!-- /diagrama:svg -->
+  </div>
+  <span class="deslizar">Deslice el diagrama hacia los lados para verlo completo.</span>
+  <figcaption>Los errores impiden enviar; las advertencias solo avisan. Una vez enviado, el reporte ya no se puede cambiar, salvo que la DDRISS lo devuelva.</figcaption>
+</figure>
+
+<h2>Antes de empezar</h2>
+<ul class="requisitos">
+  <li>Todas las vacunas del reporte <strong>llenas</strong> (guías <a href="capturar-produccion.html">6</a> y <a href="municipio-procedencia.html">7</a>). La barra de abajo dice, por ejemplo, <em>«Vacunas con todas las casillas llenas: 9 de 9»</em>.</li>
+  <li>El borrador <strong>guardado</strong>: la barra dice <em>«Guardado a las…»</em> o <em>«Último cambio:…»</em>, no <em>«Cambios sin guardar»</em> (guía <a href="guardar-borrador.html">8</a>).</li>
+  <li>Su <strong>registro de vacunación</strong> a mano, para revisar lo que el sistema le señale.</li>
+</ul>
+
+<h2>Paso a paso</h2>
+<ol class="pasos">
+  <li>
+    <strong>Suba al inicio de la página</strong>
+    <p>El panel <em>Validación automática</em> está a la derecha del formulario (en pantallas angostas, debajo). Antes de validar, suba hasta arriba de la página con la rueda del mouse, para ver el título del panel y su botón.</p>
+    <div class="aviso importante">
+      <span class="t">Si el botón no responde, suba hasta arriba</span>
+      <p>En pantallas grandes, cuando usted baja en la página, la parte de arriba del panel (con el botón <span class="ui">Validar reporte</span>) queda escondida debajo de la barra de arriba, la que muestra la fecha. Ahí el botón no responde al clic. Suba hasta arriba de la página y presiónelo otra vez.</p>
+    </div>
+  </li>
+  <li>
+    <strong>Presione <span class="ui">Validar reporte</span></strong>
+    <p>El sistema revisa lo <strong>guardado</strong> con las reglas de la DDRISS. En unos segundos el panel muestra los resultados y, debajo del título, <em>«Validada a las»</em> y la hora. El botón cambia a <span class="ui">Validar de nuevo</span>.</p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/registro/13-validacion.png" alt="Reporte de diciembre de 2026 con la vacuna Hexavalente abierta. El botón de Rotavirus tiene un punto rojo. A la derecha, el panel Validación automática, validada a las 11:58 p. m., con el botón Validar de nuevo y dos resultados: un recuadro rojo Error · impide enviar: Faltan valores en Rotavirus: 1 combinaciones sin registrar; y un recuadro amarillo Advertencia: La producción de Hexavalente varía 59 % respecto al promedio de los últimos 3 meses. Abajo, la barra dice Corrija los errores para poder enviar">
+        <span class="marca" style="left:92.4%;top:21.7%">1</span>
+        <span class="marca" style="left:74%;top:39.9%">2</span>
+        <span class="marca" style="left:74%;top:60.1%">3</span>
+        <span class="marca" style="left:44.8%;top:96.6%">4</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span><span class="ui">Validar de nuevo</span> y la hora de la última validación.</span></li>
+      <li><span class="n">2</span><span>Un <strong>error</strong> (rojo, <em>«Error · impide enviar»</em>). Dice qué pasa, en qué vacuna y qué regla lo encontró.</span></li>
+      <li><span class="n">3</span><span>Una <strong>advertencia</strong> (amarilla). No impide enviar.</span></li>
+      <li><span class="n">4</span><span>La barra explica por qué todavía no se puede enviar.</span></li>
+    </ol>
+  </li>
+  <li>
+    <strong>Corrija los errores</strong>
+    <p>Haga clic en el recuadro del error: el sistema abre esa vacuna y pone el cursor en la casilla que hay que corregir, marcada en rojo. Arriba, el botón de la vacuna con errores tiene un punto rojo (en la imagen, Rotavirus).</p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/registro/14-casilla-vacia.png" alt="Reporte con la vacuna Rotavirus abierta: su botón tiene un punto rojo. En la tarjeta A, la fila Primera dosis tiene 24 y la casilla de Segunda dosis está vacía con borde rojo. A la derecha, el panel de validación con el error de Rotavirus y la advertencia de Hexavalente">
+        <span class="marca" style="left:58.7%;top:91.5%">1</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span>La casilla que falta, en rojo.</span></li>
+    </ol>
+    <p>Escriba la cantidad correcta (o 0) y presione <span class="ui">Guardar borrador</span>. Como ya había validado, al guardar el sistema <strong>valida otra vez solo</strong>.</p>
+  </li>
+  <li>
+    <strong>Revise que diga <em>Sin errores</em></strong>
+    <p>Cuando no quedan errores, el panel muestra <em>«Sin errores»</em> en verde y el botón <span class="ui">Enviar a revisión</span>, en la barra de abajo, se pone azul oscuro.</p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/registro/15-sin-errores.png" alt="Reporte con Rotavirus ya completo: Primera dosis 24 y Segunda dosis 22. En el panel de la derecha, un recuadro verde Sin errores, la advertencia amarilla de Hexavalente y el texto 1 resultados corregidos desde la última validación. La parte de arriba del panel queda escondida debajo de la barra de arriba. Abajo, la barra dice Guardado a las 23:58 y el botón Enviar a revisión está azul oscuro">
+        <span class="marca" style="left:93%;top:11.7%">1</span>
+        <span class="marca" style="left:74%;top:25.6%">2</span>
+        <span class="marca" style="left:93.2%;top:91.9%">3</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span><em>Sin errores</em>.</span></li>
+      <li><span class="n">2</span><span>La advertencia sigue: hay que revisarla (paso 5).</span></li>
+      <li><span class="n">3</span><span><span class="ui">Enviar a revisión</span>, ya disponible.</span></li>
+    </ol>
+    <p>Note que en esta imagen la parte de arriba del panel quedó escondida debajo de la barra de arriba: es lo que explica el aviso del paso 1.</p>
+  </li>
+  <li>
+    <strong>Revise las advertencias</strong>
+    <p>Una advertencia avisa de algo raro que puede estar bien. Por ejemplo, <em>«La producción de Hexavalente varía 59 % respecto al promedio de los últimos 3 meses.»</em> quiere decir que este mes se aplicaron muchas más o muchas menos dosis que de costumbre. Compare con su registro:</p>
+    <ul>
+      <li>Si encontró un error de escritura, corríjalo y guarde.</li>
+      <li>Si la cantidad es correcta (por ejemplo, hubo una jornada de vacunación), puede enviar así. La estadígrafa de la DDRISS verá la advertencia al revisar.</li>
+    </ul>
+  </li>
+  <li>
+    <strong>Presione <span class="ui">Enviar a revisión</span> y confirme</strong>
+    <p>El sistema pregunta si quiere enviar. Si hay advertencias, le recuerda cuántas:</p>
+    <figure class="captura" style="max-width:440px">
+      <img src="../capturas/registro/16-confirmar-envio.png" alt="Ventana ¿Enviar a revisión? con el texto Después de enviarlo ya no podrá editar el reporte, y Se enviará con 1 advertencia; la estadígrafa las verá. Botones Cancelar y Enviar">
+    </figure>
+    <p>Presione <span class="ui">Enviar</span>. Si quiere revisar algo más, presione <span class="ui">Cancelar</span>.</p>
+  </li>
+  <li>
+    <strong>Listo: el reporte quedó <em>Enviado</em></strong>
+    <p>Arriba a la derecha aparece por unos segundos <em>«Reporte enviado a revisión.»</em>. El reporte ahora solo se puede consultar:</p>
+    <figure class="captura">
+      <span class="anotada">
+        <img src="../capturas/registro/17-enviado.png" alt="Reporte de diciembre de 2026 enviado. Arriba a la derecha, los pasos con Borrador marcado como hecho y Enviado resaltado. Debajo de la lista Mes, un aviso gris con un candado: Solo consulta. El reporte está en «Enviado»: solo se puede consultar. Las casillas ya no se pueden editar y no hay barra de botones abajo">
+        <span class="marca" style="left:79%;top:19.4%">1</span>
+        <span class="marca" style="left:46.3%;top:28.3%">2</span>
+      </span>
+    </figure>
+    <ol class="leyenda-marcas">
+      <li><span class="n">1</span><span>El estado: <em>Enviado</em>.</span></li>
+      <li><span class="n">2</span><span><em>«Solo consulta»</em>: las cantidades ya no se pueden cambiar.</span></li>
+    </ol>
+    <p>Ahora la DDRISS lo revisa. Puede seguir su estado en <span class="ui">Mis reportes</span> (guía <a href="mis-reportes.html">11</a>). Si se lo devuelven, siga la guía <a href="corregir-reporte-devuelto.html">10</a>.</p>
+  </li>
+</ol>
+<div class="aviso nota">
+  <span class="t">La validación no se guarda al salir</span>
+  <p>Si recarga la página o vuelve a abrir el reporte otro día, el panel vuelve a decir <span class="ui">Validar reporte</span> y <span class="ui">Enviar a revisión</span> queda gris. Presione <span class="ui">Validar reporte</span> otra vez antes de enviar.</p>
+</div>
+<div class="aviso consejo">
+  <span class="t">¿Ya pasó la fecha límite?</span>
+  <p>Si su reporte ya estaba creado, todavía puede enviarlo mientras la DDRISS no cierre el mes. La fecha límite se ve en rojo, con <em>«venció hace…»</em> y los días de atraso: envíelo cuanto antes.</p>
+</div>
+
+<h2>Si algo sale mal</h2>
+<div class="problemas">
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">Usted</span><p>Presiona <span class="ui">Validar reporte</span> o <span class="ui">Validar de nuevo</span> y no pasa nada.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>El botón está escondido debajo de la barra de arriba. Suba hasta arriba de la página con la rueda del mouse y presiónelo otra vez (paso 1).</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Guarde los cambios antes de enviar. · Valide el reporte antes de enviar. · Corrija los errores para poder enviar.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Son los motivos por los que <span class="ui">Enviar a revisión</span> está gris, en la barra de abajo. Haga lo que dice: guardar (guía <a href="guardar-borrador.html">8</a>), validar (paso 2) o corregir los errores (paso 3).</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Los resultados son de lo guardado. Guarde el borrador para validar los cambios.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Cambió cantidades después de validar. Presione <span class="ui">Guardar borrador</span>: el sistema valida otra vez solo.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Faltan valores en Rotavirus: 1 combinaciones sin registrar.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Hay casillas vacías en esa vacuna. Haga clic en el error para ir a la casilla, escriba la cantidad o 0 y guarde. Si la casilla está en la tarjeta B, vea la guía <a href="municipio-procedencia.html">7</a>.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>El total declarado de Hexavalente (147) no coincide con la suma del detalle (150).</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>El total de la tarjeta C no es igual a la suma de las tarjetas A y B. Revise con su registro cuál está mal, corríjalo y guarde.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>Una advertencia, por ejemplo: La producción de Hexavalente varía 59 % respecto al promedio de los últimos 3 meses. · Segunda dosis de Hexavalente supera a Primera dosis en más de 20 %.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Revise esa cantidad con su registro. Si está bien, puede enviar: las advertencias no impiden el envío.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>El reporte tiene 1 error de validación. Corríjalo para poder enviarlo.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>Al enviar, el sistema volvió a revisar y encontró un error. El panel ya muestra el error: corríjalo, guarde y envíe otra vez.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>El reporte cambió desde que lo abrió; recárguelo. (con el botón <span class="ui">Recargar reporte</span>)</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>El reporte se guardó desde otra pestaña o desde otra cuenta de su establecimiento. Presione <span class="ui">Recargar reporte</span>, revise las cantidades, valide y envíe otra vez.</p></div>
+  </div>
+  <div class="problema">
+    <div class="problema-mensaje"><span class="etq">El sistema dice</span><p>El mes ya está cerrado.</p></div>
+    <div class="problema-solucion"><span class="etq">Qué hacer</span><p>La DDRISS cerró el mes antes de que usted enviara. Comuníquese con la DDRISS.</p></div>
+  </div>
+</div>
+</main>
+<script src="../assets/js/indice.js"></script>
+<script src="../assets/js/manual.js"></script>
+</body>
+</html>
