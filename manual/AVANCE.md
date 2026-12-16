@@ -136,3 +136,8 @@ El reporte de septiembre de `cs1202` (250) pasó a `revisor2` y volvió a `estad
 ## Hallazgos para reportar al repositorio original
 
 Están en `DESCUBRIMIENTOS.md`, con el detalle de cada uno, cómo reproducirlo, el arreglo sugerido y cómo lo maneja el manual. Ahí se agregan los nuevos.
+
+## Publicación (2026-12-15)
+
+- Publicado en Vercel: https://manual-sircova.vercel.app (Root Directory `manual`, preset «Other», sin variables). Revisado: las 213 rutas publicadas cargan, lo excluido por `.vercelignore` da 404, el sitio no pide inicio de sesión y en celular (390 px) no se desborda.
+- Código QR en `_herramientas/qr/`: `qr-manual-sircova.png` (solo el código) y `qr-manual-sircova-tarjeta.png` (con título y dirección, para imprimir). Corrección de errores alta (H); comprobado que se lee y abre la dirección.
