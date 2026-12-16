@@ -19,10 +19,10 @@ Un criterio se cumple cuando, al seguir la guía en el sistema, se obtiene el re
 | Primeros pasos (todos los roles) | 1 a 4 | 4 | 4 | Probado el 15/12/2026 |
 | Personal del establecimiento | 5 a 13 | 11 | 11 | Probado el 15/12/2026 |
 | Revisor de la DDRISS | 14 a 18 | 10 | 10 | Probado el 15/12/2026 |
-| Consulta: revisor, Epidemiología, Administrador y Autoridades | 19 a 23 | 9 | 8 | Probado el 15/12/2026; falta D-05 (cuenta de Autoridades) |
+| Consulta: revisor, Epidemiología, Administrador y Autoridades | 19 a 23 | 9 | 9 | Probado el 15/12/2026 |
 | Epidemiología: indicadores y redes | 24 y 25 | 8 | 8 | Probado el 15/12/2026 |
 | Administrador: usuarios | 26 a 28 | 7 | 7 | Probado el 15/12/2026 |
-| Administrador: configuración | 29 a 37 | 19 | 13 | Probado el 15/12/2026; en F-10, F-12, F-15, F-19, F-24 y F-26 falta una parte |
+| Administrador: configuración | 29 a 37 | 19 | 19 | Probado el 15/12/2026 |
 
 ## 1. Primeros pasos
 
@@ -80,7 +80,7 @@ Guías compartidas por el revisor de la DDRISS, Epidemiología, el Administrador
 | ☑ | D-02 | Ve cuándo se calcularon los indicadores del mes y si el cálculo es parcial. | 19 | Comprobado al seguir la guía. El cálculo de D-03 quedó marcado como parcial. |
 | ☑ | D-03 | Calcula los indicadores de un mes (revisor, Epidemiología o Administrador). | 19 | Noviembre de 2026 calculado a las 14:48: 279 resultados, cálculo parcial. |
 | ☑ | D-04 | Compara la cobertura con la de otros años o meses. | 19 | Comprobado al seguir la guía. Es solo consulta. |
-| ☐ | D-05 | Las Autoridades solo consultan: no ven «Calcular indicadores». | 19 | Pendiente: falta entrar con una cuenta de Autoridades. |
+| ☑ | D-05 | Las Autoridades solo consultan: no ven «Calcular indicadores». | 19 | Cuenta `autoridad.nacional` (Autoridades), entrada a las 20:23: en «Indicadores» no aparece el botón «Calcular indicadores», que sí ven los otros roles. |
 | ☑ | D-06 | Exporta a Excel la tabla de indicadores que ve en pantalla. | 20 | Brecha de Hexavalente 3 de octubre de 2026 exportada a las 14:42. |
 | ☑ | D-07 | Ve el mapa de los municipios por cobertura, brecha, deserción o estado del reporte, y el detalle de un municipio. | 21 | Comprobado al seguir la guía. Es solo consulta. |
 | ☑ | D-08 | Genera un informe por periodo, nivel, vacuna y territorio, con o sin los meses que no están cerrados. | 22 | Se generaron, entre otros, «Población propia» de enero a diciembre de 2026 y «Acumulado anual» de 2026, por municipio. |
@@ -103,7 +103,7 @@ Cuenta `epidemiologia`, 15/12/2026, de 15:20 a 15:27. Las redes también las pue
 
 ## 6. Administrador
 
-Cuenta `admin.prueba`, 15/12/2026, de 15:51 a 16:00. Se registró una persona de prueba con la cuenta `pepealope` (Estadígrafa / revisor DDRISS) y se usó para todo el recorrido; al final quedó desactivada. Las guías 29 a 37 se probaron con la misma cuenta de 19:11 a 19:41, con datos de prueba creados para la ocasión (un municipio, un distrito, una casa materna, la vacuna «Perpetuasol», la dimensión «Inmunodeficiencia» y una regla). Para no tocar lo que usan otras pruebas, conviene usar vacunas, dimensiones y reglas de prueba, y no publicar versiones de los esquemas, las reglas ni los indicadores de la semilla. Para la importación de población hay un Excel de ejemplo con números inventados: `_herramientas/datos/poblacion-2027-ejemplo.xlsx`.
+Cuenta `admin.prueba`, 15/12/2026, de 15:51 a 16:00. Se registró una persona de prueba con la cuenta `pepealope` (Estadígrafa / revisor DDRISS) y se usó para todo el recorrido; al final quedó desactivada. Las guías 29 a 37 se probaron con la misma cuenta de 19:11 a 19:41, con datos de prueba creados para la ocasión (un municipio, un distrito, una casa materna, la vacuna «Perpetuasol», la dimensión «Inmunodeficiencia» y una regla). Las partes que faltaban se completaron de 20:10 a 20:17. Para no tocar lo que usan otras pruebas, conviene usar vacunas, dimensiones y reglas de prueba, y no publicar versiones de los esquemas, las reglas ni los indicadores de la semilla. Para la importación de población hay un Excel de ejemplo con números inventados: `_herramientas/datos/poblacion-2027-ejemplo.xlsx`.
 
 | | # | Criterio de aceptación | Guía | Evidencia u observación |
 |---|---|---|---|---|
@@ -116,23 +116,23 @@ Cuenta `admin.prueba`, 15/12/2026, de 15:51 a 16:00. Se registró una persona de
 | ☑ | F-07 | Restablece la contraseña de una cuenta y entrega la temporal. | 28 | Contraseña de `pepealope` restablecida a las 15:57; entró con la temporal y la cambió. |
 | ☑ | F-08 | Consulta el territorio: su DDRISS, los municipios y los distritos de salud, con los filtros de distritos. | 29 | Comprobado al seguir la guía. Es solo consulta. |
 | ☑ | F-09 | Registra un distrito de salud (el sistema le da el código) y le cambia el nombre. | 29 | Distrito `DS-1216-02` (Catarina) registrado a las 19:13 y renombrado a las 19:13. También se registró y renombró un municipio de prueba (código 1279) a las 19:11–19:12. |
-| ☐ | F-10 | Desactiva y reactiva un municipio o un distrito; el sistema no deja desactivar un distrito con establecimientos activos. | 29 | Desactivación comprobada: el municipio 1279 a las 19:12 y el distrito `DS-1216-02` a las 19:14. Falta reactivar uno de los dos; no aparece en la bitácora. |
+| ☑ | F-10 | Desactiva y reactiva un municipio o un distrito; el sistema no deja desactivar un distrito con establecimientos activos. | 29 | Municipio 1279 desactivado a las 19:12, reactivado a las 20:10 y desactivado otra vez a las 20:16. Distrito `DS-1216-02` desactivado a las 19:14 y reactivado a las 20:10. |
 | ☑ | F-11 | Registra un establecimiento con su ubicación, sus datos y sus marcas; el sistema le da el código. | 30 | Casa materna de prueba `CM-1220-01` registrada a las 19:19. |
-| ☐ | F-12 | Edita un establecimiento, lo desactiva y lo reactiva; el sistema no deja desactivar uno con cuentas activas. | 30 | `CM-1220-01`: dirección cambiada y desactivada a las 19:21. Falta reactivarla; no aparece en la bitácora. |
+| ☑ | F-12 | Edita un establecimiento, lo desactiva y lo reactiva; el sistema no deja desactivar uno con cuentas activas. | 30 | `CM-1220-01`: dirección cambiada y desactivada a las 19:21, reactivada a las 20:10. |
 | ☑ | F-13 | Registra una vacuna con su código, su nombre y sus dosis en orden. | 31 | Vacuna de prueba `PEPS` «Perpetuasol» registrada a las 19:24. |
 | ☑ | F-14 | Edita una vacuna, le agrega una dosis y desactiva y reactiva una vacuna o una dosis. | 31 | `PEPS`: dosis D2 editada y dosis D3 agregada a las 19:24; vacuna desactivada y reactivada a las 19:25. |
-| ☐ | F-15 | Registra una dimensión con sus valores, la edita, le agrega un valor y la desactiva y reactiva. | 32 | Dimensión de prueba `inmudef` «Inmunodeficiencia» registrada con sus valores a las 19:27; la etiqueta de un valor y la descripción se editaron a las 19:28. Falta agregarle un valor y desactivarla y reactivarla; no aparecen en la bitácora. |
+| ☑ | F-15 | Registra una dimensión con sus valores, la edita, le agrega un valor y la desactiva y reactiva. | 32 | Dimensión de prueba `inmudef` «Inmunodeficiencia» registrada con sus valores a las 19:27; la etiqueta de un valor y la descripción se editaron a las 19:28. A las 20:11 se le agregó el valor «Perterifonia» y se cambió el orden de los valores. No se pudo desactivar porque la usa el esquema vigente de «Perpetuasol» (regla del sistema; la guía lo explica en «Si algo sale mal»). Por eso se registró otra dimensión de prueba, `autonam` «Autonomia», que a las 20:13 se desactivó, se reactivó, recibió un valor nuevo, se editó y se desactivó otra vez. |
 | ☑ | F-16 | Crea el borrador del esquema de una vacuna, lo edita y lo revisa con la vista previa. | 33 | Borrador de `PEPS` creado a las 19:32. La vista previa es solo consulta. |
 | ☑ | F-17 | Publica el borrador desde un mes con su motivo; consulta el historial y compara dos versiones. | 33 | Versión 1 de `PEPS` publicada desde diciembre de 2026 y versión 2 desde enero de 2027, cada una con su motivo, a las 19:33; la 1 pasó a histórica. El historial y la comparación son solo consulta. |
-| ☑ | F-18 | Crea una regla de validación nueva con su severidad, sus vacunas, su mensaje y su motivo. | 34 | Regla de prueba `RANGO_01` «Prueba manual» creada a las 19:35. |
-| ☐ | F-19 | Publica una versión nueva de una regla, consulta su historial y la desactiva. | 34 | `RANGO_01` desactivada con su motivo a las 19:35. Falta publicar una versión nueva (de una regla de prueba, no de la semilla); no aparece en la bitácora. |
+| ☑ | F-18 | Crea una regla de validación nueva con su severidad, sus vacunas, su mensaje y su motivo. | 34 | Regla de prueba `SECUENCIA_DOSIS_01` «Prueba manual» creada a las 20:15 para la vacuna «Perpetuasol» (versión 1, vigente). |
+| ☑ | F-19 | Publica una versión nueva de una regla, consulta su historial y la desactiva. | 34 | Versión 4 de la regla de prueba `RANGO_01` publicada a las 19:35 (las versiones 1 a 3 eran de pruebas anteriores) y desactivada con su motivo a las 19:35. El historial es solo consulta. |
 | ☑ | F-20 | Abre un mes sin abrir con su fecha límite; los establecimientos ya pueden reportarlo. | 35 | Enero de 2027 abierto a las 19:37 con fecha límite 10/02/2027. |
 | ☑ | F-21 | Cambia la fecha límite de un mes; un mes en cierre con fecha de hoy o después vuelve a Abierto. | 35 | Fecha límite de diciembre de 2026 cambiada al 11/01/2027 a las 19:36 y la de enero de 2027 al 12/02/2027 a las 19:37. No se probó con un mes en cierre. |
 | ☑ | F-22 | Agrega un año al calendario; sus 12 meses quedan sin abrir. | 35 | Año 2024 agregado a las 19:38 (12 meses). Al probarlo se vio que no se puede crear 2028: el sistema solo deja hasta el año siguiente al actual. La guía ahora lo explica. |
 | ☑ | F-23 | Corrige la población de un municipio; un grupo ya registrado no se puede dejar vacío. | 36 | Población de Ayutla 2026 (dos grupos) y de San Antonio Sacatepéquez 2024 registrada a las 19:41. |
-| ☐ | F-24 | Importa la población de un año desde Excel con vista previa; con un solo error no se importa nada. | 36 | Falta: no aparece ninguna importación en la bitácora. Se puede probar con `_herramientas/datos/poblacion-2027-ejemplo.xlsx`. |
+| ☑ | F-24 | Importa la población de un año desde Excel con vista previa; con un solo error no se importa nada. | 36 | Población de 2024 importada a las 20:16 desde el Excel de ejemplo: 450 registros de los 30 municipios. La vista previa no deja registro en la bitácora. |
 | ☑ | F-25 | Filtra la bitácora por fechas, usuario, módulo o elemento y ve el valor anterior y el nuevo de un cambio. | 37 | Comprobado al seguir la guía. Es solo consulta. |
-| ☐ | F-26 | Exporta a Excel los registros de la bitácora que muestran los filtros. | 37 | Falta: la exportación queda anotada en la bitácora y no aparece. |
+| ☑ | F-26 | Exporta a Excel los registros de la bitácora que muestran los filtros. | 37 | Bitácora del 16/11/2026 al 15/12/2026 exportada a Excel a las 20:16 (7384 registros). |
 
 ## Observaciones encontradas
 

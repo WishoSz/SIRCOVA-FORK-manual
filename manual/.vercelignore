@@ -1,10 +1,22 @@
 # Lo que no se publica en Vercel (el Root Directory del proyecto es manual/).
-# Herramientas de producción, originales de los diagramas y memoria del proyecto.
+
+# Herramientas de producción: guiones de capturas, datos de ejemplo y revisores.
 _herramientas
+
+# Originales de los diagramas (ya van dibujados dentro de cada guía).
 diagramas
-PLAN.md
-AVANCE.md
-DESCUBRIMIENTOS.md
-LEEME.md
-PruebasAceptación.md
-PruebasIntegracionManuales.md
+
+# Memoria del proyecto y pruebas: PLAN, AVANCE, DESCUBRIMIENTOS, LEEME y los dos .md de pruebas.
+*.md
+
+# Capturas tomadas que ninguna guía usa.
+capturas/primeros-pasos/03-olvido-contrasena.png
+capturas/primeros-pasos/04-campos-vacios.png
+capturas/primeros-pasos/14-contrasena-vacia.png
+capturas/registro/12-aviso-guardado.png
+
+# Archivos que crean el sistema operativo o Python.
+__pycache__
+.DS_Store
+Thumbs.db
+desktop.ini

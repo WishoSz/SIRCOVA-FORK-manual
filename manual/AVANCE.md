@@ -62,7 +62,7 @@ Las pruebas se registran en `PruebasAceptación.md` (lista de comprobación por 
 - Cada texto se comparó con el código (mensajes, botones, permisos y lo que exporta cada botón) y con los archivos descargados (Excel y PDF). Las marcas se revisaron renderizadas a 1440 px; las de las figuras 90, 110, 120 y 121 se movieron a mano para no tapar texto.
 - Nuevos hallazgos: Informes trata de «tú» (punto 20, la guía 22 copia el texto como sale), el año 2010 en sus listas (punto 21) y un «Desde» posterior a «Hasta» que se corrige sin aviso (punto 22).
 - Para las autoridades nacionales (sin DDRISS), las guías 19, 21 y 22 avisan que primero aparece la lista «DDRISS».
-- Luis las siguió con `estadigrafa` el 2026-12-15, de 14:38 a 14:48, revisando sobre todo que el texto coincidiera con las pantallas y probando varias combinaciones de filtros: todo funcionó y quedaron «lista». Falta solo comprobar con una cuenta de Autoridades que no aparece «Calcular indicadores» (criterio D-05).
+- Luis las siguió con `estadigrafa` el 2026-12-15, de 14:38 a 14:48, revisando sobre todo que el texto coincidiera con las pantallas y probando varias combinaciones de filtros: todo funcionó y quedaron «lista». Con `autoridad.nacional` (20:23) comprobó que las Autoridades no ven «Calcular indicadores» (criterio D-05, PIM-15).
 
 ### Guías de Epidemiología (24–25)
 
@@ -101,7 +101,7 @@ Las pruebas se registran en `PruebasAceptación.md` (lista de comprobación por 
 - Hallazgos 29 y 30 de `DESCUBRIMIENTOS.md` (la página Población y la ventana de importación son más anchas que la pantalla); la guía 36 los explica.
 - Las marcas se revisaron renderizadas a 1440 px y las leyendas a 1440 y 1024 px (las dos alertas del revisor de desbordes en 1024 son el relleno de las etiquetas, no texto cortado).
 - La página del rol Revisor decía que en Administración solo consultaba esa configuración. Según los permisos (`backend/db/05_permisos_mysql.sql`, SPEC 16 y 17) también gestiona las vacunas, las dimensiones, los esquemas, los periodos y la población: se corrigió el aviso y se agregó el grupo «Configuración que comparte con el Administrador» (guías 31, 32, 33, 35 y 36).
-- Luis las probó el 2026-12-15 de 19:11 a 19:41 (PIM-12) y quedaron «lista». Quedaron sin probar algunas partes (F-10, F-12, F-15, F-19, F-24 y F-26 en `PruebasAceptación.md`).
+- Luis las probó el 2026-12-15 de 19:11 a 19:41 (PIM-12) y quedaron «lista». Las partes que faltaban (F-10, F-12, F-15, F-24 y F-26) las completó de 20:10 a 20:17 (PIM-14); los 19 criterios del Administrador cumplen.
 
 ### Ajustes de navegación pedidos por Luis (2026-12-15)
 
@@ -129,6 +129,7 @@ Una marca mide 30 px de pantalla (24 px más el borde blanco). En una figura a t
 - Rectificaciones: la 488 (CS-1227, julio) quedó Rechazada (guía 18). En la prueba de Luis, la 490 (CS-1202, agosto) quedó Aplicada y la 377 (CS-1206, junio), Rechazada. Sigue Pendiente la 186 (CS-1201, agosto; la pidió una cuenta del equipo, no capturarla).
 
 - Prueba de Luis de las guías 29–37 (`admin.prueba`, 2026-12-15, 19:11–19:41): municipio de prueba 1279 «MunicipioPruebaEditado» y distrito `DS-1216-02` «Distrito de salud especial para extranjeros en SM» (Catarina), los dos inactivos; casa materna `CM-1220-01` «Casa Materna Prueba» (El Quetzal), inactiva; `RED_03` reactivada (activa) y `RED_02` reactivada y desactivada otra vez; vacuna `PEPS` «Perpetuasol» (activa, con la dosis D3 agregada) con su esquema versión 2 vigente desde enero de 2027 (la 1, de diciembre de 2026, histórica); dimensión `inmudef` «Inmunodeficiencia» (activa); regla `RANGO_01` «Prueba manual» (histórica); diciembre de 2026 con fecha límite 11/01/2027; enero de 2027 Abierto hasta el 12/02/2027; año 2024 en el calendario (12 meses sin abrir); población 2026 de Ayutla (dos grupos) y 2024 de San Antonio Sacatepéquez (un grupo, cantidad 1).
+- Segunda ronda de Luis (`admin.prueba`, 2026-12-15, 20:10–20:17): `CM-1220-01` reactivada (activa; el sistema le creó dos alertas «Reporte sin enviar»); `DS-1216-02` reactivado (activo); municipio 1279 reactivado y desactivado otra vez (inactivo); «Inmunodeficiencia» con el valor nuevo `PERFO` «Perterifonia»; dimensión de prueba `autonam` «Autonomia» (inactiva, con tres valores); regla de prueba `SECUENCIA_DOSIS_01` «Prueba manual» vigente para `PEPS` (advertencia); población 2024 de los 30 municipios importada del Excel de ejemplo (450 registros); una exportación de la bitácora. `RANGO_01` es la versión 4 de un código que ya existía (las 1 a 3 son de pruebas anteriores).
 
 El reporte de septiembre de `cs1202` (250) pasó a `revisor2` y volvió a `estadigrafa` en la prueba de Luis: sigue En revisión con `estadigrafa`. `cs1205` (diciembre) sigue Enviado sin revisor.
 
