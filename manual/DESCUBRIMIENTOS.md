@@ -145,6 +145,33 @@ Se ajustaron dos guías el 2026-12-15:
 
 ---
 
+## 31. Arreglar el cálculo de indicadores para los datos históricos
+
+**Dónde:** Indicadores, al calcular los indicadores de los datos históricos, en el ambiente de preproducción.
+**Lo encontró:** Christian Ramírez (reportado a Luis el 2026-12-16).
+**Gravedad:** alta. Sin este cálculo no se pueden consultar ni comparar los indicadores del año histórico.
+**Estado:** por verificar. Todavía no se ha calculado nada en preproducción; esto es lo que reportó Christian, contado de memoria.
+
+### Qué pasa
+
+- En preproducción, los datos históricos de 2025 quedaron registrados en el año **2010**.
+- Al querer calcular los indicadores de esos datos, el sistema solo deja calcular **hasta junio**.
+- Para los demás meses, avisa que los meses anteriores **no están cerrados**.
+
+### Posible relación con lo que ya se vio en el Docker local (por confirmar)
+
+- En los datos de prueba del Docker local hay un **junio de 2010 cerrado**, que se preparó por SQL para la prueba manual del SPEC 39. La API no crea años antes de 2020. Ese mismo mes es el que hace aparecer 2010 en los filtros de año (hallazgos 18 y 21).
+- El cálculo de indicadores marca la corrida como parcial cuando algún mes de enero al mes de corte no está cerrado (HU-36).
+- Si los datos de 2025 se cargaron en 2010, sus meses pueden haber quedado sin el estado «Cerrado», o mezclados con ese junio de prueba. Eso explicaría el aviso.
+
+### Qué falta
+
+- Confirmar con Christian en qué año deben quedar los datos históricos: en 2025, o en 2010 a propósito.
+- Revisar el estado de los 12 meses de ese año en preproducción, solo consultando y sin tocar la base compartida.
+- Decidir el arreglo: mover los datos a 2025 con sus meses cerrados (el script `backend/db/11_comparacion_2025_mysql.js` ya prepara un 2025 ficticio en local) o permitir el cálculo de un año histórico completo.
+
+---
+
 ## Otros hallazgos más pequeños
 
 | # | Hallazgo | Dónde |

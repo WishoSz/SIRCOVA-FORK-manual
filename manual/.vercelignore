@@ -6,8 +6,9 @@ _herramientas
 # Originales de los diagramas (ya van dibujados dentro de cada guía).
 diagramas
 
-# Memoria del proyecto y pruebas: PLAN, AVANCE, DESCUBRIMIENTOS, LEEME y los dos .md de pruebas.
+# Memoria del proyecto y pruebas: PLAN, AVANCE, DESCUBRIMIENTOS, LEEME, los .md de pruebas y sus versiones en Word.
 *.md
+*.docx
 
 # Capturas tomadas que ninguna guía usa.
 capturas/primeros-pasos/03-olvido-contrasena.png
